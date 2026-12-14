@@ -1,0 +1,920 @@
+
+/* =========================================
+   FOREVER MY BELOVED YUUKA
+   IMPORTANT DAYS
+========================================= */
+
+:root {
+    --background: #FBF8F3;
+    --surface: #FFFCF8;
+    --text: #806B5A;
+    --muted: #A18D7B;
+    --border: #E5DED6;
+    --accent: #B58D86;
+
+    --rose: #E9B9BE;
+    --yellow: #EED9A1;
+    --lavender: #C9BEDF;
+    --mint: #BBD8C8;
+    --blue: #BDD4E8;
+    --peach: #EBC5AD;
+
+    --shadow: 0 8px 28px rgba(128, 107, 90, 0.055);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Inter", "Noto Serif JP", sans-serif;
+    line-height: 1.7;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* NAVIGATION */
+
+.top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: 58px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(251, 248, 243, 0.94);
+    border-bottom: 1px solid rgba(229, 222, 214, 0.8);
+    backdrop-filter: blur(14px);
+}
+
+.nav-back,
+.nav-home {
+    color: var(--text);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+}
+
+.nav-back span:first-child {
+    font-size: 20px;
+}
+
+.nav-label {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+}
+
+.nav-home {
+    font-size: 22px;
+}
+
+/* PAGE */
+
+.page-container {
+    width: min(100% - 40px, 940px);
+    margin: 0 auto;
+}
+
+.hero {
+    text-align: center;
+    padding: 76px 20px 48px;
+}
+
+.hero-eyebrow,
+.section-kicker {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+}
+
+.hero h1 {
+    margin: 12px 0 0;
+    font-family: "Noto Serif JP", serif;
+    font-size: clamp(34px, 6vw, 48px);
+    font-weight: 500;
+    letter-spacing: 0.035em;
+}
+
+.hero-japanese {
+    margin: 5px 0 0;
+    font-family: "Noto Serif JP", serif;
+    font-size: 15px;
+    letter-spacing: 0.12em;
+}
+
+.hero-description {
+    margin: 19px 0 0;
+    color: var(--muted);
+    font-family: "Noto Serif JP", serif;
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* SECTION HEADINGS */
+
+section {
+    margin-bottom: 76px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 26px;
+}
+
+.section-heading h2 {
+    margin: 7px 0 0;
+    font-family: "Noto Serif JP", serif;
+    font-size: 25px;
+    font-weight: 500;
+    letter-spacing: 0.035em;
+}
+
+.section-heading p {
+    margin: 3px 0 0;
+    color: var(--muted);
+    font-family: "Noto Serif JP", serif;
+    font-size: 12px;
+}
+
+/* TOGETHER CARD */
+
+.together-section {
+    max-width: 620px;
+    margin: 0 auto 76px;
+}
+
+.together-card {
+    padding: 34px 24px 25px;
+    text-align: center;
+    background: #F5EDE7;
+    border: 1px solid #EDE1D8;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.together-number {
+    margin-top: 9px;
+    font-family: "Noto Serif JP", serif;
+    font-size: clamp(54px, 10vw, 76px);
+    line-height: 1.2;
+    color: #A77E79;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+.together-label {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+}
+
+.together-divider {
+    width: 48px;
+    height: 1px;
+    margin: 24px auto;
+    background: #D9C6BA;
+}
+
+.anniversary-countdown {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.anniversary-countdown strong {
+    color: var(--text);
+    font-family: "Noto Serif JP", serif;
+    font-size: 28px;
+    font-weight: 500;
+}
+
+.anniversary-countdown strong small {
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.together-since {
+    margin: 20px 0 0;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 0.05em;
+}
+
+/* SEARCH */
+
+.search-section {
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.search-panel {
+    padding: 26px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.search-panel label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.date-search-row,
+.memory-search-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 24px;
+}
+
+.date-search-row input,
+.memory-search-row input {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 0 13px;
+    color: var(--text);
+    background: #FBF8F3;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    font-size: 12px;
+}
+
+.date-search-row input:focus,
+.memory-search-row input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(181, 141, 134, 0.1);
+}
+
+.date-search-row button {
+    flex-shrink: 0;
+    height: 44px;
+    padding: 0 19px;
+    border: none;
+    border-radius: 9px;
+    background: #B58D86;
+    color: white;
+    font-size: 11px;
+    transition: background 0.2s ease;
+}
+
+.date-search-row button:hover {
+    background: #9F7771;
+}
+
+.memory-search-row {
+    position: relative;
+    margin-bottom: 0;
+}
+
+.memory-search-row input {
+    padding-left: 39px;
+    padding-right: 40px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 14px;
+    z-index: 1;
+    color: var(--muted);
+    font-size: 22px;
+    line-height: 1;
+}
+
+#clear-search-button {
+    position: absolute;
+    right: 10px;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+    font-size: 19px;
+}
+
+.search-hint {
+    margin: 9px 0 0;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.search-results {
+    margin-top: 18px;
+    padding: 21px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+}
+
+.search-results-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.search-results-heading h3 {
+    margin: 0;
+    font-family: "Noto Serif JP", serif;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.search-results-heading span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.search-result-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    padding: 14px 4px;
+    text-align: left;
+    border: none;
+    border-top: 1px solid #EEE8E1;
+    background: transparent;
+    color: var(--text);
+}
+
+.search-result-item:hover {
+    background: #FBF8F3;
+}
+
+.search-result-color {
+    width: 7px;
+    min-width: 7px;
+    align-self: stretch;
+    border-radius: 10px;
+}
+
+.search-result-content {
+    min-width: 0;
+    flex: 1;
+}
+
+.search-result-date {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.search-result-title {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.search-result-japanese {
+    display: block;
+    color: var(--muted);
+    font-family: "Noto Serif JP", serif;
+    font-size: 11px;
+}
+
+.search-result-arrow {
+    color: var(--muted);
+    font-size: 18px;
+}
+
+/* CALENDAR */
+
+.calendar-section {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.calendar-card {
+    padding: 27px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    box-shadow: var(--shadow);
+}
+
+.calendar-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 23px;
+}
+
+.calendar-toolbar h3 {
+    margin: 0;
+    font-family: "Noto Serif JP", serif;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.month-button {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: #FBF8F3;
+    color: var(--text);
+    font-size: 22px;
+    line-height: 1;
+    transition: background 0.2s ease;
+}
+
+.month-button:hover {
+    background: #F0E5DE;
+}
+
+.calendar-weekdays,
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+}
+
+.calendar-weekdays {
+    margin-bottom: 8px;
+}
+
+.calendar-weekdays span {
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.calendar-day {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+    min-height: 65px;
+    padding: 7px 2px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text);
+    transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.calendar-day:hover {
+    background: #F7F0EA;
+}
+
+.calendar-day-number {
+    font-size: 12px;
+    line-height: 1.2;
+}
+
+.calendar-day.today .calendar-day-number {
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: #EEDFD7;
+    color: #8F6F68;
+    font-weight: 600;
+}
+
+.calendar-day.selected {
+    border-color: #B58D86;
+    background: #F7EFEB;
+}
+
+.calendar-day.selected .calendar-day-number {
+    font-weight: 600;
+}
+
+.calendar-day.empty {
+    pointer-events: none;
+}
+
+.calendar-event-dots {
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+    min-height: 6px;
+}
+
+.calendar-event-dot,
+.legend-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 19px;
+    margin-top: 23px;
+    padding-top: 18px;
+    border-top: 1px solid #EEE8E1;
+}
+
+.calendar-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.legend-dot.anniversary { background: var(--rose); }
+.legend-dot.birthday { background: var(--yellow); }
+.legend-dot.special { background: var(--lavender); }
+.legend-dot.milestone { background: var(--blue); }
+.legend-dot.travel { background: var(--mint); }
+
+/* SELECTED DATE */
+
+.selected-date-panel {
+    margin-top: 27px;
+    padding: 25px;
+    background: #F6F0EA;
+    border: 1px solid #EAE0D7;
+    border-radius: 15px;
+}
+
+.selected-date-heading {
+    margin-bottom: 17px;
+}
+
+.selected-date-heading .section-kicker {
+    font-size: 9px;
+}
+
+.selected-date-heading h3 {
+    margin: 4px 0 0;
+    font-family: "Noto Serif JP", serif;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.selected-date-heading p {
+    margin: 2px 0 0;
+    color: var(--muted);
+    font-family: "Noto Serif JP", serif;
+    font-size: 11px;
+}
+
+.selected-events {
+    display: grid;
+    gap: 12px;
+}
+
+.selected-event-card {
+    display: flex;
+    gap: 13px;
+    padding: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.selected-event-color {
+    width: 5px;
+    min-width: 5px;
+    border-radius: 10px;
+}
+
+.selected-event-content {
+    min-width: 0;
+}
+
+.event-category {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.selected-event-content h3 {
+    margin: 5px 0 1px;
+    font-family: "Noto Serif JP", serif;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.selected-event-content p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.selected-event-content .event-japanese-title {
+    font-family: "Noto Serif JP", serif;
+}
+
+.event-location {
+    color: var(--accent) !important;
+}
+
+.empty-state {
+    padding: 20px 12px;
+    text-align: center;
+    background: rgba(255, 252, 248, 0.75);
+    border: 1px dashed var(--border);
+    border-radius: 11px;
+}
+
+.empty-state p {
+    margin: 3px 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.empty-state p + p {
+    font-family: "Noto Serif JP", serif;
+    font-size: 11px;
+}
+
+/* MEMORY JOURNAL */
+
+.memory-grid,
+.future-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.memory-card,
+.future-card {
+    min-width: 0;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.memory-card-date,
+.future-card-date {
+    margin-bottom: 10px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+}
+
+.memory-category,
+.future-category {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    color: #6F6258;
+    font-size: 9px;
+    letter-spacing: 0.04em;
+}
+
+.memory-card h3,
+.future-card h3 {
+    margin: 12px 0 2px;
+    font-family: "Noto Serif JP", serif;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.memory-japanese-title,
+.future-card > p {
+    margin: 0;
+    color: var(--muted);
+    font-family: "Noto Serif JP", serif;
+    font-size: 11px;
+}
+
+.memory-description {
+    margin: 12px 0 0;
+    color: #948274;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.memory-location {
+    margin: 8px 0 0;
+    color: var(--accent);
+    font-size: 10px;
+}
+
+.memory-photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin-top: 15px;
+}
+
+.memory-photos img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* FUTURE */
+
+.future-card {
+    background: #F8F3EE;
+}
+
+.future-countdown {
+    margin-top: 18px;
+    color: #A77E79;
+    font-family: "Noto Serif JP", serif;
+    font-size: 27px;
+    font-weight: 500;
+}
+
+.future-countdown span {
+    display: block;
+    color: var(--muted);
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+}
+
+/* FOOTER */
+
+.page-footer {
+    padding: 34px 15px 48px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+}
+
+.page-footer p {
+    margin: 0;
+    font-family: "Noto Serif JP", serif;
+    font-size: 15px;
+}
+
+.page-footer span {
+    display: block;
+    margin-top: 4px;
+    color: var(--accent);
+    font-size: 11px;
+}
+
+.page-footer small {
+    display: block;
+    margin-top: 12px;
+    color: var(--muted);
+    font-family: "Noto Serif JP", serif;
+    font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .top-nav {
+        height: 54px;
+        padding: 0 19px;
+    }
+
+    .nav-label {
+        font-size: 8px;
+        letter-spacing: 0.12em;
+    }
+
+    .page-container {
+        width: min(100% - 28px, 940px);
+    }
+
+    .hero {
+        padding: 57px 10px 37px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    section {
+        margin-bottom: 58px;
+    }
+
+    .together-section {
+        margin-bottom: 58px;
+    }
+
+    .together-card {
+        padding: 29px 16px 23px;
+    }
+
+    .search-panel {
+        padding: 19px 15px;
+    }
+
+    .date-search-row {
+        gap: 7px;
+    }
+
+    .date-search-row button {
+        padding: 0 13px;
+        font-size: 10px;
+    }
+
+    .calendar-card {
+        padding: 18px 12px;
+    }
+
+    .calendar-weekdays,
+    .calendar-grid {
+        gap: 3px;
+    }
+
+    .calendar-day {
+        min-height: 53px;
+        border-radius: 8px;
+    }
+
+    .calendar-day-number {
+        font-size: 11px;
+    }
+
+    .calendar-event-dot {
+        width: 5px;
+        height: 5px;
+    }
+
+    .calendar-legend {
+        gap: 10px 13px;
+    }
+
+    .calendar-legend span {
+        font-size: 9px;
+    }
+
+    .selected-date-panel {
+        padding: 19px 14px;
+    }
+
+    .memory-grid,
+    .future-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .memory-card,
+    .future-card {
+        padding: 19px;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .calendar-day {
+        min-height: 46px;
+    }
+
+    .calendar-legend {
+        gap: 9px;
+    }
+
+    .calendar-legend span {
+        font-size: 8px;
+    }
+
+    .date-search-row button {
+        padding: 0 10px;
+    }
+
+}

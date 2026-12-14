@@ -6,3 +6,6 @@
 *.key
 *.zip
 node_modules/
+
+# Do not publish local notebook backups
+notebook/*.bin

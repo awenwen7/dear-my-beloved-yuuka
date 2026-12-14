@@ -1,0 +1,981 @@
+
+/* =========================================
+   1. ROOT — CREAM & SOFT BLUE
+========================================= */
+
+:root {
+    /* PAGE COLORS */
+    --game-bg: #FBF8F3;
+    --game-surface: #F3EAE1;
+    --game-card: #F5F0E9;
+
+    /* TEXT COLORS */
+    --game-text: #806B5A;
+    --game-muted: #A18D7B;
+
+    /* ACCENT COLORS */
+    --game-accent: #829EAE;
+    --game-purple: #B8A3B5;
+    --game-orange: #C5A675;
+
+    /* BORDER */
+    --game-border: #E5DED6;
+
+    /* CARTRIDGE */
+    --cartridge-body: #77736D;
+    --cartridge-top: #68645F;
+    --cartridge-dark: #56524D;
+    --cartridge-border: #918A81;
+    --cartridge-contact: #C5A675;
+}
+
+
+/* =========================================
+   2. GLOBAL
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+
+    background: var(--game-bg);
+    color: var(--game-text);
+
+    font-family:
+        "Noto Serif JP",
+        serif;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+button {
+    font: inherit;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--game-accent);
+    outline-offset: 5px;
+}
+
+
+/* =========================================
+   3. GAMES PAGE
+========================================= */
+
+.games-page {
+    min-height: 100vh;
+    padding: 0;
+
+    background: var(--game-bg);
+}
+
+
+/* =========================================
+   4. HERO COVER
+========================================= */
+
+.games-hero {
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    padding: 75px 30px 35px;
+
+    text-align: center;
+}
+
+.games-hero-image {
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 16 / 7;
+
+    overflow: hidden;
+
+    border-radius: 8px;
+
+    background: var(--game-surface);
+}
+
+.games-hero-image > img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.games-hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(35, 48, 58, 0.28);
+}
+
+.games-hero-content {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    text-align: center;
+}
+
+.eyebrow {
+    margin: 0 0 18px;
+
+    color: #FFFFFF;
+
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.games-hero h1 {
+    margin: 0;
+
+    color: #FFFFFF;
+
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 500;
+    letter-spacing: 5px;
+
+    text-shadow:
+        0 3px 18px rgba(0, 0, 0, 0.35);
+}
+
+.hero-description {
+    margin: 22px 0 0;
+
+    color: #FFFFFF;
+
+    font-size: 14px;
+    letter-spacing: 1px;
+    line-height: 1.9;
+
+    text-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+
+/* HERO DIVIDER */
+
+.hero-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-top: 30px;
+
+    color: var(--game-accent);
+    font-size: 16px;
+}
+
+.hero-divider::before,
+.hero-divider::after {
+    content: "";
+
+    width: 55px;
+    height: 1px;
+
+    background: rgba(130, 158, 174, 0.65);
+}
+
+
+/* =========================================
+   5. GAME COLLECTION
+========================================= */
+
+.game-collection {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+
+    padding: 55px 30px 100px;
+
+    overflow: hidden;
+
+    background: var(--game-surface);
+}
+
+/* 不使用原本的霓虹裝飾光暈 */
+
+.game-collection::before,
+.game-collection::after {
+    content: none;
+    display: none;
+}
+
+
+/* =========================================
+   6. COLLECTION HEADING
+========================================= */
+
+.collection-heading {
+    margin-bottom: 55px;
+
+    text-align: center;
+}
+
+.section-label {
+    margin: 0 0 13px;
+
+    color: var(--game-accent);
+
+    font-size: 9px;
+    letter-spacing: 4px;
+}
+
+.collection-heading h2 {
+    margin: 0;
+
+    color: var(--game-text);
+
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+.collection-heading > p:last-child {
+    margin-top: 13px;
+
+    color: var(--game-muted);
+
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   7. CARTRIDGE SHELF
+========================================= */
+
+.cartridge-shelf {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(150px, 1fr));
+
+    justify-items: center;
+
+    gap: 55px 45px;
+
+    max-width: 780px;
+
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   8. GAME CARTRIDGE BUTTON
+========================================= */
+
+.game-cartridge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 155px;
+
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    color: var(--game-text);
+
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* CARTRIDGE BODY */
+
+.cartridge-shell {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+
+    aspect-ratio: 21 / 31;
+
+    padding: 8px 8px 7px;
+
+    overflow: hidden;
+
+    background: var(--cartridge-body);
+
+    border: 1px solid var(--cartridge-border);
+
+    border-radius: 10px 10px 8px 8px;
+
+    box-shadow:
+        0 7px 18px rgba(65, 57, 49, 0.16),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease,
+        background 0.35s ease;
+}
+
+
+/* CARTRIDGE TOP */
+
+.cartridge-top {
+    position: relative;
+
+    flex: 0 0 12px;
+
+    width: 100%;
+
+    background: var(--cartridge-top);
+
+    border-radius: 4px 4px 0 0;
+}
+
+.cartridge-notch {
+    position: absolute;
+
+    top: 0;
+    left: 50%;
+
+    width: 30%;
+    height: 4px;
+
+    transform: translateX(-50%);
+
+    background: var(--cartridge-dark);
+
+    border-radius: 0 0 4px 4px;
+}
+
+
+/* CARTRIDGE ARTWORK */
+
+.cartridge-label {
+    position: relative;
+
+    flex: 1;
+
+    min-height: 0;
+
+    margin-top: 4px;
+    margin-bottom: 5px;
+
+    overflow: hidden;
+
+    background: #E9E5DE;
+
+    border: 2px solid rgba(60, 55, 50, 0.22);
+
+    border-radius: 3px;
+}
+
+.cartridge-label img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* CARTRIDGE BOTTOM */
+
+.cartridge-bottom {
+    position: relative;
+
+    flex: 0 0 8px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+}
+
+.cartridge-contact {
+    width: 32%;
+    height: 3px;
+
+    background: var(--cartridge-contact);
+
+    border-radius: 2px;
+}
+
+
+/* CARTRIDGE TITLE */
+
+.cartridge-name {
+    display: block;
+
+    margin-top: 17px;
+
+    color: var(--game-text);
+
+    font-size: 11px;
+    letter-spacing: 0.7px;
+    line-height: 1.6;
+
+    text-align: center;
+}
+
+
+/* CARTRIDGE HOVER */
+
+@media (hover: hover) {
+
+    .game-cartridge:hover .cartridge-shell {
+        transform: translateY(-7px);
+
+        border-color: var(--game-accent);
+
+        box-shadow:
+            0 0 0 1px rgba(130, 158, 174, 0.25),
+            0 0 20px rgba(130, 158, 174, 0.20),
+            0 12px 22px rgba(65, 57, 49, 0.16);
+    }
+
+}
+
+
+/* =========================================
+   9. CARTRIDGE TAP FEEDBACK
+========================================= */
+
+.game-cartridge:active .cartridge-shell {
+    transform: translateY(-3px);
+
+    border-color: var(--game-accent);
+
+    background: #8A9DA5;
+
+    box-shadow:
+        0 0 0 2px rgba(130, 158, 174, 0.18),
+        0 0 18px rgba(130, 158, 174, 0.25),
+        0 8px 18px rgba(65, 57, 49, 0.16);
+
+    transition:
+        transform 0.12s ease,
+        box-shadow 0.12s ease,
+        background 0.12s ease,
+        border-color 0.12s ease;
+}
+
+
+/* =========================================
+   10. LAUNCH SCREEN
+========================================= */
+
+.launch-screen {
+    position: fixed;
+    inset: 0;
+
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+
+    overflow: hidden;
+
+    background: rgba(61, 54, 48, 0.94);
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.4s ease,
+        visibility 0.4s ease;
+}
+
+.launch-screen.active {
+    opacity: 1;
+    visibility: visible;
+
+    pointer-events: auto;
+}
+
+.launch-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    gap: 22px;
+}
+
+
+/* =========================================
+   11. LAUNCH CARTRIDGE
+========================================= */
+
+.launch-cartridge {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 160px;
+    height: 236px;
+
+    flex: 0 0 auto;
+
+    padding: 11px 11px 9px;
+
+    overflow: hidden;
+
+    background: var(--cartridge-body);
+
+    border: 1px solid var(--cartridge-border);
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.22);
+
+    transform: none;
+    transition: none;
+}
+
+
+/* LAUNCH CARTRIDGE TOP */
+
+.launch-cartridge-top {
+    position: relative;
+
+    flex: 0 0 9px;
+
+    width: 100%;
+
+    background: var(--cartridge-top);
+
+    border-radius: 4px 4px 0 0;
+}
+
+.launch-cartridge-notch {
+    position: absolute;
+
+    top: 0;
+    left: 50%;
+
+    width: 30%;
+    height: 3px;
+
+    transform: translateX(-50%);
+
+    background: var(--cartridge-dark);
+
+    border-radius: 0 0 4px 4px;
+}
+
+
+/* LAUNCH CARTRIDGE ARTWORK */
+
+.launch-cartridge-label {
+    position: relative;
+
+    flex: 1;
+
+    min-height: 0;
+
+    margin-top: 3px;
+    margin-bottom: 4px;
+
+    overflow: hidden;
+
+    background: #E9E5DE;
+
+    border: 1px solid rgba(60, 55, 50, 0.22);
+
+    border-radius: 3px;
+}
+
+.launch-cartridge-label img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* LAUNCH CARTRIDGE BOTTOM */
+
+.launch-cartridge-bottom {
+    position: relative;
+
+    flex: 0 0 6px;
+
+    width: 100%;
+
+    border-radius: 2px;
+
+    background: var(--cartridge-contact);
+}
+
+
+/* =========================================
+   12. LAUNCH TITLE
+========================================= */
+
+.launch-title {
+    position: relative;
+    z-index: 1;
+
+    color: #FBF8F3;
+
+    font-size: 13px;
+    letter-spacing: 2px;
+
+    text-align: center;
+
+    opacity: 0;
+
+    transition: opacity 0.4s ease;
+}
+
+.launch-screen.active .launch-title {
+    opacity: 1;
+}
+
+
+/* =========================================
+   13. OPEN MEMORIES BUTTON
+========================================= */
+
+.open-memory-button {
+    position: relative;
+    z-index: 3;
+
+    padding: 11px 24px;
+
+    border: 1px solid var(--game-accent);
+
+    border-radius: 30px;
+
+    background: var(--game-accent);
+
+    color: #FFFFFF;
+
+    font-size: 11px;
+    letter-spacing: 1.5px;
+
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(5px);
+
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s ease,
+        background 0.3s ease,
+        border-color 0.3s ease,
+        visibility 0.4s ease;
+}
+
+.launch-screen.active .open-memory-button {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
+
+    transition-delay: 0.2s;
+}
+
+.open-memory-button span {
+    margin-left: 8px;
+
+    color: #FFFFFF;
+}
+
+.open-memory-button:hover {
+    background: #526D80;
+
+    border-color: #526D80;
+}
+
+
+/* =========================================
+   14. CLOSE BUTTON
+========================================= */
+
+.launch-close {
+    position: absolute;
+
+    top: 20px;
+    right: 25px;
+
+    z-index: 5;
+
+    width: 42px;
+    height: 42px;
+
+    padding: 0;
+
+    border: none;
+
+    background: transparent;
+
+    color: #FBF8F3;
+
+    font-family: sans-serif;
+    font-size: 34px;
+    font-weight: 300;
+
+    cursor: pointer;
+
+    opacity: 0;
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+.launch-screen.active .launch-close {
+    opacity: 1;
+}
+
+.launch-close:hover {
+    transform: rotate(90deg);
+}
+
+
+/* =========================================
+   15. BODY LOCK
+========================================= */
+
+body.launching {
+    overflow: hidden;
+}
+
+
+/* =========================================
+   16. MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+
+    /* COLLECTION */
+
+    .game-collection {
+        padding: 40px 18px 75px;
+    }
+
+    .collection-heading {
+        margin-bottom: 40px;
+    }
+
+    .collection-heading h2 {
+        font-size: 23px;
+    }
+
+
+    /* CARTRIDGE SHELF */
+
+    .cartridge-shelf {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        justify-items: center;
+
+        column-gap: 28px;
+        row-gap: 38px;
+
+        max-width: 340px;
+    }
+
+    .game-cartridge {
+        width: 105px;
+        max-width: 105px;
+    }
+
+    .cartridge-shell {
+        width: 105px;
+
+        aspect-ratio: 21 / 31;
+
+        flex-shrink: 0;
+    }
+
+    .cartridge-name {
+        margin-top: 13px;
+
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+
+    /* LAUNCH SCREEN */
+
+    .launch-cartridge {
+        width: 101.6px;
+        height: 150px;
+
+        aspect-ratio: 21 / 31;
+    }
+
+    .launch-close {
+        top: 12px;
+        right: 15px;
+    }
+
+
+    /* LAST CARTRIDGE CENTER */
+
+    .cartridge-shelf > .game-cartridge:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+    }
+
+}
+
+
+/* =========================================
+   17. SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+
+    .game-collection {
+        padding-right: 15px;
+        padding-left: 15px;
+    }
+
+    .cartridge-shelf {
+        column-gap: 18px;
+        row-gap: 32px;
+    }
+
+    .game-cartridge {
+        width: 98px;
+        max-width: 98px;
+    }
+
+    .cartridge-shell {
+        width: 98px;
+    }
+
+}
+
+
+/* =========================================
+   18. MOBILE HERO — FULL WIDTH
+========================================= */
+
+@media screen and (max-width: 650px) {
+
+    .games-hero {
+        width: 100%;
+        max-width: none;
+
+        padding: 55px 0 25px;
+    }
+
+    .games-hero-image {
+        width: 100%;
+
+        height: 190px;
+        max-height: 190px;
+
+        aspect-ratio: auto;
+
+        border-radius: 0;
+
+        overflow: hidden;
+
+        background: var(--game-surface);
+    }
+
+    .games-hero-image > img {
+        display: block;
+
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .games-hero-content {
+        padding: 15px;
+    }
+
+    .games-hero .eyebrow {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+
+    .games-hero h1 {
+        font-size: 34px;
+    }
+
+    .games-hero .hero-description {
+        margin-top: 12px;
+
+        font-size: 10px;
+        line-height: 1.7;
+    }
+
+}
+
+
+/* =========================================
+   19. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+    }
+
+}

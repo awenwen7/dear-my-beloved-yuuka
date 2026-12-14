@@ -2,5 +2,13 @@
 theme: null
 exclude:
   - README.md
-  - "*/*.html"
+  - "home/*.html"
+  - "navigation/*.html"
+  - "memories/*.html"
+  - "about/*.html"
+  - "account/*.html"
+  - "days/*.html"
+  - "weather/*.html"
+  - "player/*.html"
+  - "login/*.html"
   - "memories/*/*.html"

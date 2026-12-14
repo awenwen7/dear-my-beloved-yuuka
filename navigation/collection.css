@@ -1,0 +1,42 @@
+[hidden] {
+  display: none !important;
+}
+.site-header,
+.site-header *,
+.side-menu,
+.side-menu *,
+#account,
+#login,
+#aboutModal {
+  box-sizing: border-box;
+}
+.site-header,
+.side-menu,
+#account,
+#login,
+#aboutModal {
+  font-family: "Noto Serif JP", serif;
+  text-align: center;
+  letter-spacing: normal;
+}
+#account,
+#login {
+  margin: auto;
+}
+#account button,
+#login button {
+  font-family: inherit;
+}
+#account .member-avatar img {
+  height: 100%;
+  border-radius: 0;
+}
+#account,
+#login,
+.about-modal-content {
+  color: #705845;
+}
+#member-toggle svg {
+  max-width: 19px;
+  max-height: 19px;
+}

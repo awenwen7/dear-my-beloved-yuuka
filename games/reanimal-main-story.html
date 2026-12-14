@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#000000">
+
+    <title>REANIMAL: The Main Story | Wen & Yuuka</title>
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/reanimal-main-story.css">
+    <link rel="stylesheet" href="../css/navigation.css">
+
+</head>
+
+<body
+    data-nav-theme="reanimal"
+    data-nav-width="680px"
+    data-nav-root="../">
+
+    <!-- ========================================
+         01. PAGE HEADER
+    ========================================= -->
+
+    <header class="page-header">
+
+        <div class="page-header-inner">
+
+            <p class="page-eyebrow">
+                REANIMAL / 01
+            </p>
+
+            <h1>THE MAIN STORY</h1>
+
+            <p class="page-subtitle">
+                本編ストーリー
+            </p>
+
+        </div>
+
+    </header>
+
+    <!-- ========================================
+         02. MAIN CONTENT
+    ========================================= -->
+
+    <main class="main-content">
+
+        <div id="main-story-content">
+
+            <!-- ========================================
+                 03. OUR ADVENTURE
+            ========================================= -->
+
+            <section
+                class="adventure-section"
+                id="our-adventure">
+
+                <div class="section-heading">
+
+                    <p class="section-eyebrow">
+                        01 / OUR ADVENTURE
+                    </p>
+
+                </div>
+
+                <!-- STORY INTRODUCTION -->
+
+                <div class="story-intro">
+
+                    <!-- COVER IMAGE -->
+
+                    <div class="story-cover">
+
+                        <img
+                            id="story-cover-image"
+                            src="../images/reanimal/main-story.webp"
+                            alt="REANIMAL 本編ストーリー"
+                            draggable="false">
+
+                    </div>
+
+                    <!-- STORY INFORMATION -->
+
+                    <div class="story-info">
+
+                        <h2
+                            class="adventure-title"
+                            id="adventure-title">
+                            本編ストーリー
+                        </h2>
+
+                        <p
+                            class="adventure-subtitle"
+                            id="adventure-subtitle">
+                            THE MAIN STORY
+                        </p>
+
+                        <!-- CHAPTER LIST -->
+
+                        <div
+                            class="chapter-list"
+                            id="chapter-list">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ========================================
+                     04. ADVENTURE COLLECTION
+                ========================================= -->
+
+                <div
+                    class="media-collection"
+                    id="adventure-collection">
+
+                    <div class="collection-heading">
+
+                        <h3>OUR GAME COLLECTION</h3>
+
+                        <span
+                            class="collection-count"
+                            id="adventure-count">
+                            45 ITEMS
+                        </span>
+
+                    </div>
+
+                    <!-- PHOTO & VIDEO GRID -->
+
+                    <div
+                        class="media-grid"
+                        id="adventure-grid">
+                    </div>
+
+                    <!-- EMPTY STATE -->
+
+                    <div
+                        class="collection-empty"
+                        id="adventure-empty"
+                        hidden>
+
+                        <i class="fa-regular fa-image"></i>
+
+                        <p>COMING SOON</p>
+
+                    </div>
+
+                    <!-- COLLECTION PROGRESS -->
+
+                    <p
+                        class="collection-progress"
+                        id="adventure-progress">
+                        06 / 45
+                    </p>
+
+                    <!-- VIEW ALL -->
+
+                    <button
+                        class="collection-toggle"
+                        id="adventure-toggle"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="adventure-grid">
+
+                        <span class="toggle-text">
+                            VIEW ALL — 45 ITEMS
+                        </span>
+
+                        <i
+                            class="fa-solid fa-chevron-down"
+                            aria-hidden="true">
+                        </i>
+
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- ========================================
+             05. BACK TO REANIMAL
+        ========================================= -->
+
+        <div class="back-navigation">
+
+            <a
+                class="back-link"
+                href="reanimal.html">
+
+                <i
+                    class="fa-solid fa-arrow-left"
+                    aria-hidden="true">
+                </i>
+
+                <span>BACK TO REANIMAL</span>
+
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- ========================================
+         06. FOOTER
+    ========================================= -->
+
+    <footer class="page-footer">
+
+        <p>REANIMAL</p>
+
+        <span>WEN & YUUKA</span>
+
+    </footer>
+
+    <!-- ========================================
+         07. FULLSCREEN MEDIA LIGHTBOX
+    ========================================= -->
+
+    <dialog
+        class="media-lightbox"
+        id="media-lightbox"
+        aria-label="写真・動画の拡大表示">
+
+        <!-- LIGHTBOX HEADER -->
+
+        <header class="lightbox-header">
+
+            <!-- CHAPTER INFORMATION -->
+
+            <div
+                class="lightbox-chapter"
+                id="lightbox-chapter"
+                hidden>
+
+                <p
+                    class="lightbox-chapter-number"
+                    id="lightbox-chapter-number">
+                </p>
+
+                <h2
+                    class="lightbox-chapter-title"
+                    id="lightbox-chapter-title">
+                </h2>
+
+                <p
+                    class="lightbox-chapter-subtitle"
+                    id="lightbox-chapter-subtitle">
+                </p>
+
+            </div>
+
+            <!-- HEADER CONTROLS -->
+
+            <div class="lightbox-header-controls">
+
+                <button
+                    class="lightbox-music"
+                    id="lightbox-music"
+                    type="button"
+                    aria-label="BGMを再生"
+                    aria-pressed="false">
+
+                    <i
+                        class="fa-solid fa-volume-xmark"
+                        aria-hidden="true">
+                    </i>
+
+                </button>
+
+                <button
+                    class="lightbox-close"
+                    id="lightbox-close"
+                    type="button"
+                    aria-label="閉じる">
+
+                    <i
+                        class="fa-solid fa-xmark"
+                        aria-hidden="true">
+                    </i>
+
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- LIGHTBOX VIEWER -->
+
+        <div class="lightbox-viewer">
+
+            <!-- PREVIOUS -->
+
+            <button
+                class="lightbox-arrow lightbox-previous"
+                id="lightbox-previous"
+                type="button"
+                aria-label="前の画像・動画">
+
+                <i
+                    class="fa-solid fa-chevron-left"
+                    aria-hidden="true">
+                </i>
+
+            </button>
+
+            <!-- MEDIA STAGE -->
+
+            <div
+                class="lightbox-stage"
+                id="lightbox-stage">
+
+                <img
+                    class="lightbox-image"
+                    id="lightbox-image"
+                    alt=""
+                    draggable="false"
+                    hidden>
+
+                <video
+                    class="lightbox-video"
+                    id="lightbox-video"
+                    controls
+                    playsinline
+                    preload="metadata"
+                    hidden>
+                </video>
+
+            </div>
+
+            <!-- NEXT -->
+
+            <button
+                class="lightbox-arrow lightbox-next"
+                id="lightbox-next"
+                type="button"
+                aria-label="次の画像・動画">
+
+                <i
+                    class="fa-solid fa-chevron-right"
+                    aria-hidden="true">
+                </i>
+
+            </button>
+
+            <!-- MEDIA COUNTER -->
+
+            <div
+                class="lightbox-counter"
+                id="lightbox-counter"
+                aria-live="polite">
+
+                00 / 45
+
+            </div>
+
+        </div>
+
+        <!-- MEMORY NOTE -->
+
+        <div
+            class="lightbox-note"
+            id="lightbox-note"
+            hidden>
+
+            <i
+                class="fa-solid fa-pencil"
+                aria-hidden="true">
+            </i>
+
+            <p
+                class="lightbox-note-text"
+                id="lightbox-note-text">
+            </p>
+
+        </div>
+
+    </dialog>
+
+    <!-- ========================================
+         08. BACKGROUND MUSIC
+    ========================================= -->
+
+    <audio
+        id="reanimal-bgm"
+        src="../music/audio/reanimal-bgm2.mp3"
+        preload="metadata"
+        loop>
+    </audio>
+
+    <button
+        class="reanimal-music-toggle"
+        id="reanimal-music-toggle"
+        type="button"
+        aria-label="BGMを再生"
+        aria-pressed="false">
+
+        <i
+            class="fa-solid fa-volume-xmark"
+            aria-hidden="true">
+        </i>
+
+    </button>
+
+    <!-- ========================================
+         09. BACK TO TOP
+    ========================================= -->
+
+    <button
+        class="back-to-top"
+        type="button"
+        aria-label="ページの先頭へ">
+
+        <i
+            class="fa-solid fa-chevron-up"
+            aria-hidden="true">
+        </i>
+
+    </button>
+
+    <!-- ========================================
+         10. JAVASCRIPT
+    ========================================= -->
+
+    <script src="../js/reanimal-main-story.js"></script>
+    <script src="../js/navigation.js"></script>
+
+</body>
+
+</html>

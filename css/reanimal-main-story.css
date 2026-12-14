@@ -1,0 +1,1415 @@
+
+/* =========================================
+   REANIMAL — MAIN STORY
+   MAIN STYLESHEET
+========================================= */
+
+/* =========================================
+   01. ROOT & RESET
+========================================= */
+
+:root {
+    --reanimal-black: #000000;
+    --reanimal-dark: #080B10;
+    --reanimal-navy: #10151D;
+    --reanimal-red: #D41C2B;
+    --reanimal-white: #E5E8EC;
+    --reanimal-gray: #9299A3;
+    --reanimal-border: #25282D;
+
+    --font-main: Arial, sans-serif;
+    --content-width: 1200px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background: var(--reanimal-black);
+    color: var(--reanimal-white);
+    font-family: var(--font-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+button,
+input,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+::selection {
+    background: var(--reanimal-red);
+    color: var(--reanimal-white);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--reanimal-red);
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   02. PAGE HEADER
+========================================= */
+
+.page-header {
+    position: relative;
+    padding: 100px 24px 76px;
+    background: var(--reanimal-black);
+    text-align: center;
+}
+
+.page-header-inner {
+    max-width: var(--content-width);
+    margin: 0 auto;
+}
+
+.page-eyebrow {
+    margin-bottom: 18px;
+    color: var(--reanimal-white);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 5px;
+}
+
+.page-header h1 {
+    color: var(--reanimal-red);
+    font-size: clamp(38px, 7vw, 88px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -2px;
+}
+
+.page-subtitle {
+    margin-top: 20px;
+    color: var(--reanimal-white);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 5px;
+}
+
+
+/* =========================================
+   03. MAIN CONTENT
+========================================= */
+
+.main-content {
+    width: calc(100% - 80px);
+    max-width: var(--content-width);
+    margin: 0 auto;
+}
+
+.adventure-section {
+    padding-top: 36px;
+    padding-bottom: 70px;
+    border-top: 1px solid var(--reanimal-border);
+    scroll-margin-top: 90px;
+}
+
+.section-heading {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 32px;
+}
+
+.section-eyebrow {
+    color: var(--reanimal-white);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+
+/* =========================================
+   04. STORY INTRODUCTION
+========================================= */
+
+.story-intro {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 650px;
+    margin-bottom: 70px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.story-info {
+    position: relative;
+    z-index: 2;
+    width: 55%;
+    padding: 30px 0;
+}
+
+.adventure-title {
+    color: var(--reanimal-red);
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 900;
+    line-height: 1.3;
+    letter-spacing: 2px;
+}
+
+.adventure-subtitle {
+    margin-top: 8px;
+    color: var(--reanimal-white);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+
+/* =========================================
+   05. STORY COVER IMAGE
+========================================= */
+
+.story-cover {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 72%;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.story-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    animation: coverReveal 1.4s ease both;
+}
+
+.story-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to right,
+            #000000 0%,
+            rgba(0, 0, 0, 0.95) 12%,
+            rgba(0, 0, 0, 0.65) 32%,
+            rgba(0, 0, 0, 0.15) 65%,
+            transparent 100%
+        ),
+        linear-gradient(
+            to bottom,
+            #000000 0%,
+            transparent 22%,
+            transparent 72%,
+            #000000 100%
+        );
+}
+
+@keyframes coverReveal {
+    from {
+        opacity: 0;
+        transform: scale(1.04);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* =========================================
+   06. CHAPTER LIST
+========================================= */
+
+.chapter-list {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 510px;
+    margin-top: 30px;
+}
+
+.chapter-item {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    min-height: 64px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(229, 232, 236, 0.14);
+}
+
+.chapter-item:last-child {
+    border-bottom: none;
+}
+
+.chapter-number {
+    flex-shrink: 0;
+    min-width: 40px;
+    color: var(--reanimal-red);
+    font-size: 27px;
+    font-weight: 900;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.chapter-info,
+.chapter-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.chapter-title {
+    color: var(--reanimal-white);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.chapter-subtitle {
+    margin-top: 3px;
+    color: var(--reanimal-gray);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   07. MEDIA COLLECTION
+========================================= */
+
+.media-collection {
+    position: relative;
+    padding-top: 30px;
+    border-top: 1px solid var(--reanimal-border);
+    scroll-margin-top: 100px;
+}
+
+.collection-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.collection-heading h3 {
+    color: var(--reanimal-white);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.collection-count {
+    flex-shrink: 0;
+    color: var(--reanimal-red);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+
+/* =========================================
+   08. MEDIA GRID
+========================================= */
+
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.media-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    overflow: hidden;
+    background: var(--reanimal-navy);
+    border: 1px solid var(--reanimal-border);
+    border-radius: 0;
+    color: var(--reanimal-white);
+    text-align: left;
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.media-card img,
+.media-card video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition:
+        transform 0.45s ease,
+        filter 0.3s ease;
+}
+
+.media-card video {
+    pointer-events: none;
+}
+
+.media-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.6),
+        transparent 35%
+    );
+    pointer-events: none;
+}
+
+@media (hover: hover) {
+
+    .media-card:hover {
+        border-color: var(--reanimal-red);
+        box-shadow: 0 0 16px rgba(212, 28, 43, 0.12);
+    }
+
+    .media-card:hover img,
+    .media-card:hover video {
+        transform: scale(1.055);
+        filter: brightness(1.08);
+    }
+
+}
+
+
+/* =========================================
+   09. MEDIA CARD NUMBER
+========================================= */
+
+.media-number,
+.media-card-number {
+    position: absolute;
+    left: 12px;
+    bottom: 9px;
+    z-index: 2;
+    color: var(--reanimal-white);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   10. VIDEO PLAY ICON
+========================================= */
+
+.video-play-icon,
+.media-play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+
+    transform: translate(-50%, -50%);
+
+    background: rgba(0, 0, 0, 0.65);
+    border: 1px solid var(--reanimal-red);
+    border-radius: 50%;
+
+    color: var(--reanimal-red);
+    font-size: 18px;
+
+    pointer-events: none;
+    transition: background 0.3s ease;
+}
+
+.video-play-icon i,
+.media-play-icon i {
+    margin-left: 2px;
+}
+
+.media-card:hover .video-play-icon,
+.media-card:hover .media-play-icon {
+    background: rgba(0, 0, 0, 0.9);
+}
+
+
+/* =========================================
+   11. EMPTY COLLECTION
+========================================= */
+
+.collection-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 180px;
+    background: var(--reanimal-dark);
+    border: 1px solid var(--reanimal-border);
+    color: var(--reanimal-gray);
+}
+
+.collection-empty i {
+    font-size: 26px;
+}
+
+.collection-empty p {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+
+/* =========================================
+   12. COLLECTION PROGRESS
+========================================= */
+
+.collection-progress {
+    margin-top: 24px;
+    color: var(--reanimal-gray);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================
+   13. VIEW ALL / CLOSE COLLECTION
+========================================= */
+
+.collection-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    width: 100%;
+    max-width: 340px;
+    min-height: 48px;
+
+    margin: 18px auto 0;
+    padding: 14px 20px;
+
+    background: transparent;
+    border: 1px solid var(--reanimal-red);
+    border-radius: 0;
+
+    color: var(--reanimal-red);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+.collection-toggle:hover {
+    background: var(--reanimal-red);
+    color: var(--reanimal-white);
+}
+
+.collection-toggle i {
+    font-size: 10px;
+    transition: transform 0.3s ease;
+}
+
+.collection-toggle[aria-expanded="true"] i {
+    transform: rotate(180deg);
+}
+
+
+/* =========================================
+   14. COLLECTION ANIMATION
+========================================= */
+
+.collection-reveal,
+.is-revealing,
+.fade-in {
+    animation: collectionReveal 0.5s ease both;
+}
+
+@keyframes collectionReveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   15. FULLSCREEN MEDIA LIGHTBOX
+========================================= */
+
+.media-lightbox {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+
+    max-width: none;
+    max-height: none;
+
+    margin: 0;
+    padding: 24px 40px;
+
+    background: #000000;
+    border: none;
+    color: var(--reanimal-white);
+
+    overflow: hidden;
+    font-family: var(--font-main);
+}
+
+.media-lightbox[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.media-lightbox::backdrop {
+    background: #000000;
+}
+
+
+/* LIGHTBOX HEADER */
+
+.lightbox-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+
+    width: 100%;
+    max-width: 1400px;
+    flex-shrink: 0;
+}
+
+.lightbox-chapter {
+    flex: 1;
+    min-width: 0;
+}
+
+.lightbox-chapter-number {
+    margin-bottom: 5px;
+    color: var(--reanimal-red);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.lightbox-chapter-title {
+    color: var(--reanimal-white);
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.lightbox-chapter-subtitle {
+    margin-top: 4px;
+    color: var(--reanimal-gray);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+
+/* HEADER CONTROLS */
+
+.lightbox-header-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.lightbox-music,
+.lightbox-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    color: var(--reanimal-red);
+
+    transition: opacity 0.2s ease;
+}
+
+.lightbox-music {
+    font-size: 22px;
+}
+
+.lightbox-close {
+    font-size: 28px;
+}
+
+.lightbox-music:hover,
+.lightbox-close:hover {
+    opacity: 0.7;
+}
+
+
+/* LIGHTBOX VIEWER */
+
+.lightbox-viewer {
+    display: grid;
+
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    grid-template-rows: minmax(0, 1fr) auto;
+
+    grid-template-areas:
+        "previous stage next"
+        ". counter .";
+
+    align-items: center;
+    gap: 14px;
+
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 1400px;
+}
+
+
+/* MEDIA STAGE */
+
+.lightbox-stage {
+    grid-area: stage;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+    touch-action: pan-y;
+}
+
+.lightbox-image,
+.lightbox-video {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    background: #000000;
+}
+
+.lightbox-image {
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+
+/* PREVIOUS & NEXT */
+
+.lightbox-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 60px;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    color: var(--reanimal-red);
+    font-size: 28px;
+
+    transition: opacity 0.2s ease;
+}
+
+.lightbox-previous {
+    grid-area: previous;
+}
+
+.lightbox-next {
+    grid-area: next;
+}
+
+.lightbox-arrow:hover {
+    opacity: 0.7;
+}
+
+.lightbox-arrow:disabled {
+    opacity: 0.2;
+    cursor: default;
+}
+
+
+/* MEDIA COUNTER */
+
+.lightbox-counter {
+    grid-area: counter;
+
+    color: var(--reanimal-red);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================
+   16. MEMORY NOTE
+========================================= */
+
+.lightbox-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    width: 100%;
+    max-width: 1200px;
+    max-height: 22vh;
+    flex-shrink: 0;
+
+    padding: 18px 4px 4px;
+
+    border-top: 1px solid var(--reanimal-border);
+    overflow-y: auto;
+}
+
+.lightbox-note > i {
+    flex-shrink: 0;
+    margin-top: 5px;
+    color: var(--reanimal-red);
+    font-size: 15px;
+}
+
+.lightbox-note-text {
+    flex: 1;
+    min-width: 0;
+
+    color: var(--reanimal-white);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.8;
+
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   17. BACK NAVIGATION
+========================================= */
+
+.back-navigation {
+    margin-top: 65px;
+    padding: 45px 0;
+
+    border-top: 1px solid #252525;
+
+    text-align: center;
+}
+
+.back-link {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 14px 25px;
+
+    border: 1px solid var(--reanimal-red);
+
+    color: var(--reanimal-red);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.back-link i {
+    transition: transform 0.3s ease;
+}
+
+@media (hover: hover) {
+
+    .back-link:hover {
+        background: var(--reanimal-red);
+        color: var(--reanimal-white);
+    }
+
+    .back-link:hover i {
+        transform: translateX(-4px);
+    }
+
+}
+
+.back-link:active {
+    transform: scale(0.96);
+}
+
+/* =========================================
+   18. PAGE FOOTER
+========================================= */
+
+.page-footer {
+    padding: 32px 20px 45px;
+
+    background: #000000;
+    border-top: 1px solid var(--reanimal-border);
+
+    text-align: center;
+}
+
+.page-footer p {
+    color: var(--reanimal-red);
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 5px;
+}
+
+.page-footer span {
+    display: block;
+    margin-top: 8px;
+    color: var(--reanimal-gray);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+
+/* =========================================
+   19. BACK TO TOP
+========================================= */
+
+.back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 82px;
+    z-index: 90;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    background: rgba(0, 0, 0, 0.85);
+    border: 1px solid var(--reanimal-red);
+    border-radius: 50%;
+
+    color: var(--reanimal-red);
+    font-size: 15px;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease,
+        transform 0.3s ease;
+}
+
+.back-to-top.visible,
+.back-to-top.show,
+.back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   20. BACKGROUND MUSIC
+========================================= */
+
+.reanimal-music-toggle {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 90;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    background: rgba(0, 0, 0, 0.85);
+    border: 1px solid var(--reanimal-red);
+    border-radius: 50%;
+
+    color: var(--reanimal-red);
+    font-size: 16px;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+.reanimal-music-toggle:hover {
+    background: var(--reanimal-red);
+    color: var(--reanimal-white);
+}
+
+
+/* =========================================
+   21. TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .main-content {
+        width: calc(100% - 56px);
+    }
+
+    .page-header {
+        padding: 85px 24px 65px;
+    }
+
+    .story-info {
+        width: 62%;
+    }
+
+    .story-cover {
+        width: 78%;
+    }
+
+    .media-grid {
+        gap: 14px;
+    }
+
+}
+
+
+/* =========================================
+   22. MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    /* PAGE HEADER */
+
+    .page-header {
+        padding: 65px 20px 48px;
+    }
+
+    .page-eyebrow {
+        margin-bottom: 14px;
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .page-header h1 {
+        font-size: clamp(30px, 8vw, 54px);
+        letter-spacing: -1px;
+    }
+
+    .page-subtitle {
+        margin-top: 15px;
+        font-size: 12px;
+        letter-spacing: 3px;
+    }
+
+
+    /* MAIN CONTENT */
+
+    .main-content {
+        width: calc(100% - 36px);
+    }
+
+    .adventure-section {
+        padding-top: 24px;
+        padding-bottom: 45px;
+    }
+
+    .section-heading {
+        margin-bottom: 20px;
+    }
+
+    .section-eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+
+    /* STORY INTRODUCTION */
+
+    .story-intro {
+        display: block;
+        min-height: 0;
+        margin-bottom: 40px;
+    }
+
+    .story-info {
+        width: 100%;
+        padding: 20px 0;
+    }
+
+    .adventure-title {
+        font-size: 30px;
+        letter-spacing: 1px;
+    }
+
+    .adventure-subtitle {
+        margin-top: 6px;
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+
+    /* STORY COVER */
+
+    .story-cover {
+        width: 100%;
+        height: 100%;
+    }
+
+    .story-cover img {
+        object-position: 65% center;
+    }
+
+    .story-cover::after {
+        background:
+            linear-gradient(
+                to right,
+                rgba(0, 0, 0, 0.9) 0%,
+                rgba(0, 0, 0, 0.7) 50%,
+                rgba(0, 0, 0, 0.4) 100%
+            ),
+            linear-gradient(
+                to bottom,
+                #000000 0%,
+                transparent 20%,
+                transparent 75%,
+                #000000 100%
+            );
+    }
+
+
+    /* CHAPTER LIST */
+
+    .chapter-list {
+        max-width: none;
+        margin-top: 24px;
+    }
+
+    .chapter-item {
+        gap: 14px;
+        min-height: 58px;
+        padding: 10px 0;
+    }
+
+    .chapter-number {
+        min-width: 32px;
+        font-size: 23px;
+    }
+
+    .chapter-title {
+        font-size: 14px;
+    }
+
+    .chapter-subtitle {
+        font-size: 9px;
+        letter-spacing: 0.8px;
+    }
+
+
+    /* MEDIA COLLECTION */
+
+    .media-collection {
+        padding-top: 22px;
+    }
+
+    .collection-heading {
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    .collection-heading h3 {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .collection-count {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .media-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .media-number,
+    .media-card-number {
+        left: 8px;
+        bottom: 6px;
+        font-size: 10px;
+    }
+
+    .video-play-icon,
+    .media-play-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 13px;
+    }
+
+    .collection-progress {
+        margin-top: 18px;
+        font-size: 11px;
+    }
+
+    .collection-toggle {
+        max-width: 280px;
+        min-height: 44px;
+        margin-top: 14px;
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+
+    /* FULLSCREEN LIGHTBOX */
+
+    .media-lightbox {
+        padding: 18px 12px;
+    }
+
+    .media-lightbox[open] {
+        gap: 12px;
+    }
+
+    .lightbox-header {
+        gap: 10px;
+    }
+
+    .lightbox-chapter-number {
+        font-size: 10px;
+    }
+
+    .lightbox-chapter-title {
+        font-size: 19px;
+    }
+
+    .lightbox-chapter-subtitle {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .lightbox-header-controls {
+        gap: 4px;
+    }
+
+    .lightbox-music,
+    .lightbox-close {
+        width: 36px;
+        height: 36px;
+    }
+
+    .lightbox-music {
+        font-size: 18px;
+    }
+
+    .lightbox-close {
+        font-size: 24px;
+    }
+
+    .lightbox-viewer {
+        grid-template-columns: 44px minmax(0, 1fr) 44px;
+        grid-template-rows: minmax(0, 1fr) 44px;
+
+        grid-template-areas:
+            "stage stage stage"
+            "previous counter next";
+
+        gap: 8px;
+    }
+
+    .lightbox-stage {
+        width: 100%;
+        height: 100%;
+    }
+
+    .lightbox-arrow {
+        width: 44px;
+        height: 44px;
+        font-size: 21px;
+    }
+
+    .lightbox-counter {
+        font-size: 12px;
+    }
+
+
+    /* MEMORY NOTE */
+
+    .lightbox-note {
+        gap: 10px;
+        padding: 14px 4px 4px;
+        max-height: 25vh;
+    }
+
+    .lightbox-note > i {
+        font-size: 13px;
+    }
+
+    .lightbox-note-text {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+
+    /* BACK NAVIGATION */
+
+.back-navigation {
+    margin-top: 40px;
+    padding: 30px 0;
+}
+
+.back-link {
+    font-size: 10px;
+    padding: 12px 20px;
+}
+
+    /* FOOTER */
+
+    .page-footer {
+        padding: 28px 20px 40px;
+    }
+
+    .page-footer p {
+        font-size: 17px;
+    }
+
+    .page-footer span {
+        font-size: 9px;
+    }
+
+
+    /* FLOATING BUTTONS */
+
+    .reanimal-music-toggle {
+        right: 16px;
+        bottom: 16px;
+        width: 38px;
+        height: 38px;
+        font-size: 14px;
+    }
+
+    .back-to-top {
+        right: 16px;
+        bottom: 66px;
+        width: 38px;
+        height: 38px;
+        font-size: 13px;
+    }
+
+}
+
+
+/* =========================================
+   23. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .story-cover img,
+    .collection-reveal,
+    .is-revealing,
+    .fade-in {
+        animation: none;
+    }
+
+    .media-card,
+    .media-card img,
+    .media-card video,
+    .collection-toggle,
+    .collection-toggle i,
+    .lightbox-arrow,
+    .lightbox-music,
+    .lightbox-close,
+    .back-to-top,
+    .reanimal-music-toggle {
+        transition: none;
+    }
+
+    .media-card:hover img,
+    .media-card:hover video {
+        transform: none;
+    }
+
+}

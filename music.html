@@ -1,8 +1,1227 @@
 ---
 layout: null
-section: music
-label: "ふたりの音楽"
-english: "Music"
-icon: music-2
 ---
-{% include_relative memories/page.html %}
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+
+<title>Music Library | Forever My Beloved Yuuka</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="navigation/navigation.css?v=book1">
+<style>
+:root {
+    --bg: #FBF8F3;
+    --text: #806B5A;
+    --muted: #A18D7B;
+    --card: #F3E8E1;
+    --border: #E5DED6;
+    --accent: #B58D86;
+    --nav: #806B5A;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0 15px 45px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Noto Serif JP", serif;
+}
+
+/* Main layout */
+
+.container {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 66px 22px 70px;
+}
+
+.page-heading {
+    text-align: center;
+    margin-top: 8px;
+    margin-bottom: 18px;
+}
+.page-heading h1 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+.page-heading p {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* Player */
+
+.player-card {
+    margin-left: -22px;
+    margin-right: -22px;
+    padding: 27px 24px 25px;
+    background: #FFFDF9;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.now-playing {
+    margin-bottom: 20px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* Album cover and vinyl record */
+
+.album-wrapper {
+    position: relative;
+    width: 330px;
+    height: 210px;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.vinyl-record {
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    left: 140px;
+    top: 10px;
+    border-radius: 50%;
+    background:
+        repeating-radial-gradient(
+            circle,
+            #292725 0px,
+            #292725 2px,
+            #35312E 3px,
+            #292725 4px
+        );
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 0;
+}
+
+.album-cover {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 210px;
+    height: 210px;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 5px;
+    box-shadow: 0 5px 18px rgba(80, 60, 40, 0.12);
+    z-index: 1;
+}
+
+.vinyl-label {
+    position: absolute;
+    width: 62px;
+    height: 62px;
+    left: 64px;
+    top: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #D6D0CA;
+    z-index: 2;
+}
+
+.vinyl-hole {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #FBF8F3;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+    z-index: 3;
+}
+
+/* Vinyl rotation */
+
+@keyframes vinyl-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.vinyl-record {
+    animation: vinyl-spin 10s linear infinite;
+    animation-play-state: paused;
+}
+
+.vinyl-record.is-playing {
+    animation-play-state: running;
+}
+
+.song-title {
+    margin: 22px 0 5px;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.song-artist {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.progress-area {
+    margin-top: 24px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 5px;
+    appearance: none;
+    -webkit-appearance: none;
+    background: linear-gradient(
+        to right,
+        #806B5A 0%,
+        #806B5A var(--progress, 0%),
+        #E5DED6 var(--progress, 0%),
+        #E5DED6 100%
+    );
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Chrome / Safari */
+.progress-bar::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    background: #806B5A;
+    border: 2px solid #FBF8F3;
+    border-radius: 50%;
+}
+
+/* Firefox */
+.progress-bar::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    background: #806B5A;
+    border: 2px solid #FBF8F3;
+    border-radius: 50%;
+}
+
+.time-display {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* Player controls */
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+    margin-top: 20px;
+}
+
+.control-button {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.control-button svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Shuffle and Repeat */
+
+.side-control {
+    width: 26px;
+    height: 34px;
+    color: var(--muted);
+}
+
+.side-control svg {
+    width: 17px;
+    height: 17px;
+}
+
+.side-control.active svg {
+    stroke-width: 2.6;
+    transform: scale(1.15);
+}
+
+.side-control:hover {
+    color: var(--accent);
+}
+
+/* Repeat single */
+
+.repeat-one {
+    display: none;
+    position: absolute;
+    right: -7px;
+    bottom: 7px;
+    font-family: sans-serif;
+    font-size: 9px;
+    font-weight: 900;
+}
+
+#repeat-button.repeat-single .repeat-one {
+    display: block;
+}
+
+#previous-button,
+#next-button {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #D8C8BA;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+#previous-button svg,
+#next-button svg {
+    width: 16px;
+    height: 16px;
+    fill: #806B5A;
+    stroke: none;
+}
+
+#play-button {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--text);
+    color: white;
+}
+
+#play-button svg {
+    width: 19px;
+    height: 19px;
+    fill: currentColor;
+    stroke: none;
+}
+
+.control-button.active {
+    color: var(--accent);
+}
+
+.playback-options {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.playback-icon-button {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: #FFFDF9;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.playback-icon-button svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.playback-icon-button:hover {
+    border-color: var(--accent);
+}
+
+.playback-icon-button.active {
+    background: var(--text);
+    border-color: var(--text);
+    color: #FFFDF9;
+}
+
+#repeat-button.repeat-single .repeat-one {
+    display: block;
+}
+
+.volume-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 19px;
+    color: var(--muted);
+}
+
+.volume-area svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+}
+
+.volume-bar {
+    width: 100px;
+    height: 3px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+/* Song collection */
+
+.collection {
+    margin-top: 43px;
+}
+/* Playlist */
+.song-list {
+    margin-top: 43px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
+}
+
+.playlist-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 18px;
+}
+
+.playlist-tab {
+    padding: 8px 14px;
+    background: #FFFDF9;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.playlist-tab.active {
+    background: var(--card);
+    border-color: var(--accent);
+    color: var(--text);
+}
+
+.playlist-songs {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+}
+
+.section-heading span {
+    color: var(--muted);
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: 1.5px;
+}
+
+.search-box {
+    width: 100%;
+    height: 43px;
+    padding: 0 14px;
+    margin-bottom: 18px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+    background: #FFFDF9;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.search-box:focus {
+    border-color: var(--accent);
+}
+
+.search-box::placeholder {
+    color: #B6A79A;
+}
+
+/* Filters */
+
+.filter-area {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.filter-group {
+    width: 100%;
+}
+
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-group label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+}
+
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-button {
+    min-height: 35px;
+    padding: 7px 15px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: #FFFDF9;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter-button:hover {
+    border-color: var(--accent);
+}
+
+.filter-button.active {
+    background: var(--text);
+    border-color: var(--text);
+    color: #FFFDF9;
+}
+
+/* Song list */
+
+.song-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.song-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 11px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: #FAF6F1;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.song-item:hover {
+    border-color: #D8C8BA;
+}
+
+.song-item.playing {
+    border-color: #D8C3B3;
+    background: #EDE0D5;
+}
+
+.song-item img {
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.song-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.song-info h3 {
+    margin: 0 0 5px;
+    overflow: hidden;
+    font-size: 13px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.song-info p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.song-status {
+    padding-right: 7px;
+    color: var(--accent);
+    font-size: 11px;
+}
+
+.empty-message {
+    padding: 25px 10px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+
+    .container {
+        padding: 66px 17px 55px;
+    }
+
+    .page-heading h1 {
+        font-size: 22px;
+    }
+
+    .player-card {
+        margin-left: -17px;
+        margin-right: -17px;
+        padding: 23px 17px;
+    }
+
+        .album-wrapper {
+        width: 284px;
+        height: 190px;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .album-cover {
+        width: 190px;
+        height: 190px;
+    }
+
+    .vinyl-record {
+        width: 172px;
+        height: 172px;
+        left: 112px;
+        top: 9px;
+    }
+
+    .vinyl-label {
+        width: 56px;
+        height: 56px;
+        left: 58px;
+        top: 58px;
+    }
+
+    .filter-area {
+        gap: 9px;
+    }
+
+    .filter-select {
+        font-size: 11px;
+    }
+}
+</style>
+{% include_relative navigation/collection-head.html %}
+</head>
+
+<body data-section="music" data-page-title="Music Library" data-nav-color="#806B5A">
+<main class="container">
+
+    <header class="page-heading">
+        <h1>音楽 | MUSIC</h1>
+        <p>♡ OUR LITTLE MUSIC COLLECTION ♡</p>
+    </header>
+
+    <!-- Music Player -->
+    <section class="player-card">
+
+        <div class="now-playing">♡ NOW PLAYING ♡</div>
+
+        <div class="album-wrapper">
+
+    <div class="vinyl-record" id="vinyl-record">
+
+        <img
+            class="vinyl-label"
+            id="vinyl-label"
+            src="images/music-covers/odori-ko.webp"
+            alt="Vinyl label"
+        >
+        <span class="vinyl-hole"></span>
+    </div>
+
+    <img
+        class="album-cover"
+        id="album-cover"
+        src="images/music-covers/odori-ko.webp"
+        alt="Album cover"
+    >
+
+</div>
+        <h2 class="song-title" id="current-title">踊り子</h2>
+        <p class="song-artist" id="current-artist">Vaundy</p>
+
+        <div class="progress-area">
+            <input
+                type="range"
+                class="progress-bar"
+                id="progress-bar"
+                min="0"
+                max="100"
+                value="0"
+            >
+
+            <div class="time-display">
+                <span id="current-time">0:00</span>
+                <span id="duration">0:00</span>
+            </div>
+        </div>
+
+       <div class="player-controls">
+
+    <!-- Shuffle -->
+    <button class="control-button side-control" id="shuffle-button" aria-label="Shuffle">
+        <svg viewBox="0 0 24 24">
+            <path d="M16 3H21V8"/>
+            <path d="M4 20L21 3"/>
+            <path d="M21 16V21H16"/>
+            <path d="M15 15L21 21"/>
+            <path d="M4 4L9 9"/>
+        </svg>
+    </button>
+
+    <!-- Previous -->
+    <button class="control-button" id="previous-button" aria-label="Previous">
+        <svg viewBox="0 0 24 24">
+            <path d="M6 5H9V19H6Z"/>
+            <path d="M19 5V19L9 12Z"/>
+        </svg>
+    </button>
+
+    <!-- Play -->
+    <button class="control-button" id="play-button" aria-label="Play">
+        <svg id="play-icon" viewBox="0 0 24 24">
+            <path d="M7 4V20L20 12Z"/>
+        </svg>
+    </button>
+
+    <!-- Next -->
+    <button class="control-button" id="next-button" aria-label="Next">
+        <svg viewBox="0 0 24 24">
+            <path d="M15 5H18V19H15Z"/>
+            <path d="M5 5V19L15 12Z"/>
+        </svg>
+    </button>
+
+    <!-- Repeat -->
+    <button class="control-button side-control" id="repeat-button" aria-label="Repeat">
+        <svg viewBox="0 0 24 24">
+            <path d="M17 2L21 6L17 10"/>
+            <path d="M3 11V9C3 7.3 4.3 6 6 6H21"/>
+            <path d="M7 22L3 18L7 14"/>
+            <path d="M21 13V15C21 16.7 19.7 18 18 18H3"/>
+        </svg>
+        <span class="repeat-one">1</span>
+    </button>
+
+</div>
+        <div class="volume-area">
+            <svg viewBox="0 0 24 24">
+                <path d="M4 10V14H8L13 18V6L8 10H4Z"/>
+                <path d="M16 9C17.5 10.5 17.5 13.5 16 15"/>
+                <path d="M18.5 6.5C21.5 9.5 21.5 14.5 18.5 17.5"/>
+            </svg>
+
+            <input
+                type="range"
+                class="volume-bar"
+                id="volume-bar"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0.7"
+            >
+        </div>
+
+    </section>
+
+    <!-- Song Collection -->
+    <section class="collection">
+
+        <h2 class="section-heading">
+            ♡ 曲一覧 <span>| ALL SONGS</span>
+        </h2>
+
+        <input
+            type="search"
+            class="search-box"
+            id="search-input"
+            placeholder="曲名・アーティストを検索..."
+        >
+
+       <div class="filter-area">
+
+    <div class="filter-group">
+            <label>♡ 音楽タイプ | MUSIC TYPE</label>
+            <div class="filter-buttons" id="type-filter">
+            <button class="filter-button active" data-value="all">All</button>
+            <button class="filter-button" data-value="vocal">歌入り</button>
+            <button class="filter-button" data-value="instrumental">インスト（純音楽）</button>
+        </div>
+    </div>
+
+    <div class="filter-group">
+            <label>♡ 曲の言語 | LANGUAGE</label>
+            <div class="filter-buttons" id="language-filter">
+            <button class="filter-button active" data-value="all">All</button>
+            <button class="filter-button" data-value="ja">日本語</button>
+            <button class="filter-button" data-value="zh">中文</button>
+            <button class="filter-button" data-value="en">English</button>
+            <button class="filter-button" data-value="other">Other</button>
+        </div>
+    </div>
+
+</div>
+<!-- Playlist -->
+<section class="playlist-section">
+
+    <h2 class="section-heading">
+        ♡ プレイリスト <span>| PLAYLIST</span>
+    </h2>
+
+    <div class="playlist-tabs" id="playlist-tabs">
+    </div>
+
+    <div class="playlist-songs" id="playlist-songs">
+    </div>
+
+</section>
+
+<div class="song-list" id="song-list"></div>
+
+    </section>
+
+</main>
+
+<audio id="audio-player"></audio>
+
+<script src="js/songs.js"></script>
+
+<script>
+
+/* Music data */
+
+const songData = Array.isArray(tracks) ? tracks : [];
+
+const audio = document.getElementById("audio-player");
+const albumCover = document.getElementById("album-cover");
+const vinylLabel = document.getElementById("vinyl-label");
+const vinylRecord = document.getElementById("vinyl-record");
+/* Vinyl playback animation */
+
+audio.addEventListener("play", () => {
+    vinylRecord.classList.add("is-playing");
+});
+
+audio.addEventListener("pause", () => {
+    vinylRecord.classList.remove("is-playing");
+});
+const currentTitle = document.getElementById("current-title");
+const currentArtist = document.getElementById("current-artist");
+
+const playButton = document.getElementById("play-button");
+const playIcon = document.getElementById("play-icon");
+const previousButton = document.getElementById("previous-button");
+const nextButton = document.getElementById("next-button");
+
+const progressBar = document.getElementById("progress-bar");
+const currentTime = document.getElementById("current-time");
+const duration = document.getElementById("duration");
+const volumeBar = document.getElementById("volume-bar");
+
+const repeatButton = document.getElementById("repeat-button");
+const shuffleButton = document.getElementById("shuffle-button");
+
+const searchInput = document.getElementById("search-input");
+const typeFilter = document.getElementById("type-filter");
+const languageFilter = document.getElementById("language-filter");
+const songList = document.getElementById("song-list");
+
+let currentIndex = songData.length > 0
+    ? Math.floor(Math.random() * songData.length)
+    : 0;
+
+let repeatMode = 0;
+let shuffleEnabled = false;
+const repeatLabels = [
+    "リピートなし",
+    "全曲リピート",
+    "1曲リピート"
+];
+
+function formatTime(seconds) {
+    if (!Number.isFinite(seconds)) return "0:00";
+
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = Math.floor(seconds % 60);
+
+    return `${minutes}:${String(remainingSeconds).padStart(2, "0")}`;
+}
+
+/* Load a song */
+
+function loadSong(index) {
+    if (!songData.length) return;
+
+    currentIndex = (index + songData.length) % songData.length;
+
+    const song = songData[currentIndex];
+
+    audio.src = song.src;
+    albumCover.src = song.cover;
+    vinylLabel.src = song.cover;
+    currentTitle.textContent = song.title;
+    currentArtist.textContent = song.artist;
+
+    progressBar.value = 0;
+    currentTime.textContent = "0:00";
+    duration.textContent = "0:00";
+
+    renderSongList();
+}
+
+/* Play / Pause */
+
+function updatePlayIcon(isPlaying) {
+    if (isPlaying) {
+        playIcon.innerHTML = '<path d="M6 4H10V20H6ZM14 4H18V20H14Z"/>';
+    } else {
+        playIcon.innerHTML = '<path d="M7 4V20L20 12Z"/>';
+    }
+}
+
+function playSong() {
+    if (!songData.length) return;
+
+    audio.play().catch(() => {
+        updatePlayIcon(false);
+    });
+}
+
+function togglePlay() {
+    if (audio.paused) {
+        playSong();
+    } else {
+        audio.pause();
+    }
+}
+
+playButton.addEventListener("click", togglePlay);
+
+audio.addEventListener("play", () => {
+    updatePlayIcon(true);
+    renderSongList();
+});
+
+audio.addEventListener("pause", () => {
+    updatePlayIcon(false);
+    renderSongList();
+});
+
+/* Previous / Next */
+
+function nextSong() {
+    if (!songData.length) return;
+
+    if (shuffleEnabled && songData.length > 1) {
+        let nextIndex;
+
+        do {
+            nextIndex = Math.floor(Math.random() * songData.length);
+        } while (nextIndex === currentIndex);
+
+        loadSong(nextIndex);
+    } else {
+        loadSong(currentIndex + 1);
+    }
+
+    playSong();
+}
+
+function previousSong() {
+    if (!songData.length) return;
+
+    if (audio.currentTime > 3) {
+        audio.currentTime = 0;
+        return;
+    }
+
+    loadSong(currentIndex - 1);
+    playSong();
+}
+
+previousButton.addEventListener("click", previousSong);
+nextButton.addEventListener("click", nextSong);
+
+/* Repeat */
+
+repeatButton.addEventListener("click", () => {
+    repeatMode = (repeatMode + 1) % 3;
+
+    repeatButton.classList.toggle("active", repeatMode !== 0);
+    repeatButton.classList.toggle("repeat-single", repeatMode === 2);
+
+    const labels = [
+        "リピートなし",
+        "全曲リピート",
+        "1曲リピート"
+    ];
+
+    repeatButton.setAttribute("aria-label", labels[repeatMode]);
+    repeatButton.setAttribute("title", labels[repeatMode]);
+});
+
+audio.addEventListener("ended", () => {
+    if (repeatMode === 2) {
+        audio.currentTime = 0;
+        playSong();
+    } else if (repeatMode === 1) {
+        nextSong();
+    } else if (shuffleEnabled || currentIndex < songData.length - 1) {
+        nextSong();
+    } else {
+        updatePlayIcon(false);
+    }
+});
+
+/* Shuffle */
+
+shuffleButton.addEventListener("click", () => {
+    shuffleEnabled = !shuffleEnabled;
+    shuffleButton.classList.toggle("active", shuffleEnabled);
+});
+
+/* Progress */
+
+audio.addEventListener("loadedmetadata", () => {
+    duration.textContent = formatTime(audio.duration);
+});
+
+audio.addEventListener("timeupdate", () => {
+    if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+
+    progressBar.value = (audio.currentTime / audio.duration) * 100;
+
+progressBar.style.setProperty(
+    "--progress",
+    `${progressBar.value}%`
+);
+
+currentTime.textContent = formatTime(audio.currentTime);
+});
+
+progressBar.addEventListener("input", () => {
+    if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+
+    audio.currentTime = (progressBar.value / 100) * audio.duration;
+    progressBar.style.setProperty(
+    "--progress",
+    `${progressBar.value}%`
+);
+});
+
+
+/* Volume Control */
+
+function setVolume(value) {
+    const volume = Math.max(0, Math.min(1, Number(value)));
+
+    audio.muted = false;
+    audio.volume = volume;
+
+    volumeBar.value = volume;
+}
+
+volumeBar.addEventListener("input", () => {
+    setVolume(volumeBar.value);
+});
+
+volumeBar.addEventListener("change", () => {
+    setVolume(volumeBar.value);
+});
+
+audio.addEventListener("volumechange", () => {
+    volumeBar.value = audio.muted ? 0 : audio.volume;
+});
+
+setVolume(0.7);
+
+
+
+/* Song list and filters */
+
+let selectedType = "all";
+let selectedLanguage = "all";
+
+function setupFilterButtons(containerId, onSelect) {
+    const container = document.getElementById(containerId);
+    const buttons = container.querySelectorAll(".filter-button");
+
+    buttons.forEach(button => {
+        button.addEventListener("click", () => {
+            buttons.forEach(item => item.classList.remove("active"));
+
+            button.classList.add("active");
+
+            onSelect(button.dataset.value);
+            renderSongList();
+        });
+    });
+}
+
+setupFilterButtons("type-filter", value => {
+    selectedType = value;
+});
+
+setupFilterButtons("language-filter", value => {
+    selectedLanguage = value;
+});
+
+
+function renderSongList() {
+    songList.innerHTML = "";
+
+    const keyword = searchInput.value.trim().toLowerCase();
+
+    const filteredSongs = songData
+        .map((song, index) => ({ ...song, originalIndex: index }))
+        .filter(song => {
+            const matchesKeyword =
+                song.title.toLowerCase().includes(keyword) ||
+                song.artist.toLowerCase().includes(keyword);
+
+            const matchesType =
+                selectedType === "all" || song.type === selectedType;
+
+            const matchesLanguage =
+                selectedLanguage === "all" ||
+                song.language === selectedLanguage;
+
+            return matchesKeyword && matchesType && matchesLanguage;
+        });
+
+    if (!filteredSongs.length) {
+        songList.innerHTML =
+            '<div class="empty-message">該当する曲がありません。</div>';
+        return;
+    }
+
+    filteredSongs.forEach(song => {
+        const item = document.createElement("div");
+        item.className = "song-item";
+
+        if (song.originalIndex === currentIndex) {
+            item.classList.add("playing");
+        }
+
+        const image = document.createElement("img");
+        image.src = song.cover;
+        image.alt = song.title;
+
+        const info = document.createElement("div");
+        info.className = "song-info";
+
+        const title = document.createElement("h3");
+        title.textContent = song.title;
+
+        const artist = document.createElement("p");
+        artist.textContent = song.artist;
+
+        info.appendChild(title);
+        info.appendChild(artist);
+
+        const status = document.createElement("span");
+        status.className = "song-status";
+        status.textContent =
+            song.originalIndex === currentIndex && !audio.paused ? "♫" : "♡";
+
+        item.appendChild(image);
+        item.appendChild(info);
+        item.appendChild(status);
+
+        item.addEventListener("click", () => {
+            loadSong(song.originalIndex);
+            playSong();
+            renderSongList();
+        });
+
+        songList.appendChild(item);
+    });
+}
+
+searchInput.addEventListener("input", renderSongList);
+
+/* Initial setup */
+
+if (songData.length > 0) {
+    loadSong(currentIndex);
+} else {
+    songList.innerHTML =
+        '<div class="empty-message">曲がまだ登録されていません。</div>';
+}
+</script>
+
+{% include_relative navigation/collection-nav.html %}
+
+</body>
+</html>

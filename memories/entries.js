@@ -26,7 +26,14 @@ export function start({ save, upload, image, category, signal }) {
     form.hidden = false;
     fields.title.focus();
   }
-  compose.onclick = () => open(null);
+  const games = new Map([
+    ["sky", "Sky 星を紡ぐ子どもたち"],
+    ["tomodachi-collection", "トモダチコレクション"],
+    ["other", "その他"],
+  ]);
+  const game = category === "games" && games.get(new URLSearchParams(location.search).get("game"));
+  if (game) document.querySelector(".mast h1").textContent = game;
+  compose.onclick = () => open(null, { title: game || "" });
   cancel.onclick = close;
   form.onsubmit = async (event) => {
     event.preventDefault();

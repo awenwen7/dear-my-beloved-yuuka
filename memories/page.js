@@ -1,7 +1,7 @@
-import "../navigation/navigation.js?v=pages";
+import "../navigation/navigation.js?v=book1";
 import "../about/about.js";
 import "../shared/dialogs.js";
-import { onMembership } from "../login/login.js?v=pages";
+import { onMembership } from "../login/login.js?v=book1";
 
 const el = (id) => document.getElementById(id);
 const category = document.body.dataset.section;
@@ -78,7 +78,7 @@ onMembership(async (api, signal) => {
     try {
       const rows = await api(
         table +
-          "?select=id,body,photo,created_at&category=eq." +
+          "?select=id,body,photo,created_at&body=not.like.notebook-v1-*&category=eq." +
           category +
           "&order=created_at.desc,id.desc&limit=" +
           (pageSize + 1) +
@@ -87,6 +87,7 @@ onMembership(async (api, signal) => {
       );
       if (signal.aborted || current !== revision) return;
       for (const row of rows.slice(0, pageSize)) {
+        if (row.body.startsWith("notebook-v1-")) continue;
         const article = document.createElement("article");
         const time = document.createElement("time");
         time.textContent = new Date(row.created_at).toLocaleDateString("ja-JP", {
@@ -153,10 +154,10 @@ onMembership(async (api, signal) => {
   try {
     const module =
       category === "little-things"
-        ? await import("./little-things/editor.js")
-        : await import("./entries.js");
+        ? await import("./little-things/editor.js?v=book1")
+        : await import("./entries.js?v=book1");
     active();
-    editor = module.start({ save, upload, image, signal, category });
+    editor = module.start({ save, upload, image, signal, category, api });
     more.onclick = () => load();
     refresh.onclick = () => load(true);
     root.hidden = false;

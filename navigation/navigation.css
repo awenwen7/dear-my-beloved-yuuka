@@ -32,7 +32,7 @@
   height: 46px;
 
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
 
   padding: 0 9px;
@@ -73,6 +73,7 @@
 }
 
 .nav-title {
+  justify-self: center;
   color: var(--nav-text);
   font-family: "Noto Serif JP", serif;
   font-size: 15px;
@@ -484,7 +485,7 @@
     max-width: 680px;
     height: 46px;
     padding: 0 7px;
-    grid-template-columns: 36px 1fr 36px;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     border-radius: 0 0 14px 14px;
   }
 
@@ -522,7 +523,7 @@
 
 .site-header {
   width: min(94%, 680px);
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 }
 .nav-tools,
 #member-toggle {
@@ -557,9 +558,6 @@
   background: transparent;
 }
 @media (max-width: 560px) {
-  .site-header {
-    grid-template-columns: 36px minmax(0, 1fr) auto;
-  }
   .nav-title {
     font-size: 13px;
   }

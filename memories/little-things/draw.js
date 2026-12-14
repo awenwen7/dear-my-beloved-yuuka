@@ -22,8 +22,8 @@ export function paint(canvas, doc, images, selected = -1) {
     c.fillStyle = color;
     c.fill(new Path2D(d));
   };
-  rect(papers[doc.paper] || papers[0], 0, 0, W, H);
-  if (!doc.paper)
+  rect((!doc.paper && doc.stock?.paper) || papers[doc.paper] || papers[0], 0, 0, W, H);
+  if (!doc.paper && !doc.stock)
     for (let y = 20; y < H; y += 40) for (let x = 20; x < W; x += 40) rect("#b5987c55", x, y, 3, 3);
   const bounds = [];
   doc.layers.forEach((layer, index) => {
@@ -50,7 +50,7 @@ export function paint(canvas, doc, images, selected = -1) {
         break;
       }
       case "note": {
-        c.font = '52px "Noto Serif JP",serif';
+        c.font = doc.stock?.sans ? "52px sans-serif" : '52px "Noto Serif JP",serif';
         c.textAlign = "center";
         c.textBaseline = "middle";
         c.fillStyle = layer.color;

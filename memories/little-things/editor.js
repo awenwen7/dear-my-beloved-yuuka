@@ -1,8 +1,10 @@
-import { W, H, names, paint, hit } from "./draw.js";
+import { W, H, names, paint, hit } from "./draw.js?v=book1";
+import { notebook } from "./notebook.js";
 const clamp = (n, max) => Math.max(0, Math.min(n, max));
 const valid = (data) =>
   data?.format === "little-1" &&
   typeof data.title === "string" &&
+  (!data.stock || [data.stock.paper, data.stock.ink].every((c) => /^#[a-f0-9]{6}$/i.test(c))) &&
   Array.isArray(data.layers) &&
   data.layers.length <= 16 &&
   data.layers.every(
@@ -64,7 +66,7 @@ async function compress(file) {
     URL.revokeObjectURL(url);
   }
 }
-export function start({ save, upload, image, signal }) {
+export function start({ save, upload, image, signal, api }) {
   const el = (id) => document.getElementById(id);
   const studio = el("studio"),
     canvas = el("sheet"),
@@ -183,16 +185,32 @@ export function start({ save, upload, image, signal }) {
     drag = null;
     controls();
     say("");
-    studio.scrollIntoView({ block: "start" });
+    show("write-page");
   }
+  let stationery;
+  function newSheet() {
+    const paper = fresh();
+    if (stationery) paper.stock = { ...stationery };
+    return paper;
+  }
+  const show = notebook(api, signal, (stock) => {
+    stationery = stock;
+    // A page already in progress always retains the paper on which it was started.
+    if (!id && !changed() && !history.length) {
+      doc.stock = { ...stock };
+      baseline = serialize();
+      controls();
+    }
+  });
   el("new-page").onclick = () => {
-    if (discard()) reset(fresh(), null);
+    if (discard()) reset(newSheet(), null);
   };
   function add(kind, src, file) {
     if (doc.layers.length >= 16) return say("素材は16個までです。");
     record();
     const shift = ((doc.layers.length - 3) % 6) * 42;
     const item = create(kind, W / 2 + shift, H / 2 + shift);
+    if (kind === "note" && doc.stock) item.color = doc.stock.ink;
     if (src) {
       item.src = src;
       images.set(src, file.preview);
@@ -377,9 +395,9 @@ export function start({ save, upload, image, signal }) {
       }
       await save(id, JSON.stringify(data));
       signal.throwIfAborted();
-      reset(fresh(), null);
+      reset(newSheet(), null);
       say("保存しました。下の記録から編集できます。");
-      el("album").scrollIntoView({ block: "start" });
+      show("read-album");
     } catch {
       say("保存できませんでした。接続を確認して再度お試しください。");
     } finally {

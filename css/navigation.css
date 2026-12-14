@@ -1,0 +1,846 @@
+/* =========================================
+   SHARED NAVIGATION
+   Forever My Beloved Yuuka
+========================================= */
+
+:root {
+    --nav-bg: #806B5A;
+    --nav-text: #FFF9F0;
+    --nav-accent: #B58D86;
+    --nav-blue: #8DAFC3;
+
+    --menu-bg: #FBF8F3;
+    --menu-text: #806B5A;
+    --menu-muted: #A18D7B;
+    --menu-border: #E5DED6;
+    --menu-card: #F3E8E1;
+}
+
+/* =========================================
+   TOP NAVIGATION BAR
+========================================= */
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+
+    width: var(--nav-width, calc(100% - 30px));
+    max-width: 680px;
+    height: 46px;
+
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+    align-items: center;
+
+    padding: 0 9px;
+
+    background: var(--nav-bg);
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 3px 10px rgba(80, 60, 45, 0.12);
+
+    transition: background 0.25s ease;
+}
+
+.nav-button {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+
+    background: transparent;
+    color: var(--nav-text);
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.nav-button:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.nav-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+.nav-title {
+    color: var(--nav-text);
+    font-family: 'Noto Serif JP', serif;
+    font-size: 15px;
+    font-weight: 500;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.language-button {
+    justify-self: end;
+
+    width: 34px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 8px;
+
+    background: transparent;
+    color: var(--nav-text);
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.language-button:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.language-button svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* =========================================
+   LANGUAGE MENU
+========================================= */
+
+.language-menu {
+    position: fixed;
+    top: 56px;
+    right: max(24px, calc((100vw - 680px) / 2 + 9px));
+    z-index: 1300;
+
+    width: 145px;
+    padding: 6px;
+
+    background: var(--menu-bg);
+    border: 1px solid var(--menu-border);
+    border-radius: 10px;
+    box-shadow: 0 5px 18px rgba(80, 60, 45, 0.12);
+}
+
+.language-menu[hidden] {
+    display: none;
+}
+
+.language-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 9px 10px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: transparent;
+    color: var(--menu-text);
+
+    font-family: inherit;
+    font-size: 13px;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.language-option:hover {
+    background: var(--menu-card);
+}
+
+.language-check {
+    color: var(--nav-accent);
+    font-size: 13px;
+}
+
+/* =========================================
+   MENU OVERLAY
+========================================= */
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1190;
+
+    background: rgba(45, 37, 31, 0.35);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+}
+
+.menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* =========================================
+   SIDE MENU
+========================================= */
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1200;
+
+    width: min(340px, 88vw);
+    height: 100vh;
+    height: 100dvh;
+
+    padding: 35px 25px 40px;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    background: var(--menu-bg);
+    color: var(--menu-text);
+
+    box-shadow: 5px 0 24px rgba(70, 55, 42, 0.12);
+
+    transform: translateX(-100%);
+    transition: transform 0.35s ease;
+
+    text-align: left;
+}
+
+.side-menu.active {
+    transform: translateX(0);
+}
+
+.menu-close {
+    position: absolute;
+    top: 13px;
+    right: 17px;
+
+    width: auto;
+    height: auto;
+
+    display: block;
+
+    padding: 0;
+    border: none;
+    border-radius: 0;
+
+    background: transparent;
+    color: var(--menu-text);
+
+    font-family: 'Noto Serif JP', serif;
+    font-size: 29px;
+    font-weight: 500;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.menu-close:hover {
+    background: transparent;
+}
+
+.menu-close svg {
+    width: 19px;
+    height: 19px;
+}
+
+.menu-heading {
+    margin: 22px 0 18px;
+
+    color: var(--menu-text);
+    font-family: 'Noto Serif JP', serif;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    text-align: center;
+}
+
+/* =========================================
+   SOCIAL LINKS
+========================================= */
+
+.menu-socials {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 27px;
+
+    margin: 0 auto 25px;
+}
+
+.menu-social-icon {
+    width: 25px;
+    height: 25px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #806B5A;
+    opacity: 0.95;
+
+    transition: opacity 0.2s ease;
+}
+
+.menu-social-icon:hover {
+    opacity: 0.65;
+}
+
+.menu-social-icon svg {
+    width: 23px;
+    height: 23px;
+    fill: currentColor;
+}
+
+.menu-social-icon.notion-icon {
+    width: 21px;
+    height: 21px;
+
+    border: 1.5px solid #806B5A;
+    border-radius: 3px;
+
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* =========================================
+   MENU SECTIONS
+========================================= */
+
+.menu-divider {
+    width: 100%;
+    height: 1px;
+
+    margin: 0 auto 23px;
+
+    background: var(--menu-border);
+}
+
+.menu-label {
+    margin: 0 0 15px;
+
+    color: var(--menu-text);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+.menu-section {
+    margin-bottom: 12px;
+}
+
+.menu-section-title {
+    margin: 0 0 13px;
+
+    color: var(--menu-accent, var(--nav-accent));
+    font-family: 'Noto Serif JP', serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.menu-section.home-section .menu-section-title {
+    color: var(--nav-accent);
+}
+
+.menu-section.memories-section .menu-section-title {
+    color: var(--nav-blue);
+}
+
+.menu-links {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.menu-link {
+    display: block;
+    width: 100%;
+
+    padding: 10px 12px;
+
+    color: var(--menu-text);
+    background: transparent;
+
+    border-left: 2px solid transparent;
+    border-radius: 4px;
+
+    font-family: 'Noto Serif JP', serif;
+    font-size: 12px;
+    letter-spacing: 0.2px;
+    line-height: 1.6;
+    text-decoration: none;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.menu-link:hover {
+    background: var(--menu-card);
+}
+
+/* HOME active state */
+.menu-section.home-section .menu-link.active {
+    background: rgba(181, 141, 134, 0.13);
+    border-left-color: var(--nav-accent);
+}
+
+/* MEMORIES active state */
+.menu-section.memories-section .menu-link.active {
+    background: rgba(141, 175, 195, 0.16);
+    border-left-color: var(--nav-blue);
+}
+
+/* =========================================
+   SHORT HEIGHT SCREENS
+========================================= */
+
+@media (max-height: 650px) {
+    .side-menu {
+        padding-top: 25px;
+    }
+
+    .menu-heading {
+        margin-top: 15px;
+    }
+
+    .menu-section {
+        margin-bottom: 20px;
+    }
+
+    .menu-link {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+}
+
+/* =========================================
+   DESKTOP MENU
+========================================= */
+
+@media (min-width: 769px) {
+    .side-menu {
+        overflow-y: hidden;
+        padding: 15px 22px 18px;
+    }
+
+    .menu-heading {
+    margin: 22px 0 12px;
+    font-size: 17px;
+}
+
+.menu-socials {
+    margin: 0 auto 18px;
+}
+
+.menu-divider {
+    margin: 0 auto 15px;
+}
+
+    .menu-label {
+        margin-bottom: 12px;
+    }
+
+    .menu-section {
+        margin-bottom: 4px;
+    }
+
+    .menu-section-title {
+        margin-bottom: 5px;
+    }
+
+    .menu-links {
+        gap: 1px;
+    }
+
+    .menu-link {
+        padding: 5px 12px;
+        font-size: 11px;
+        line-height: 1.35;
+    }
+}
+
+/* =========================================
+   SMALL SCREENS
+========================================= */
+
+@media (max-width: 480px) {
+
+   .site-header {
+    width: 94% !important;
+    max-width: 680px;
+    height: 46px;
+    padding: 0 7px;
+    grid-template-columns: 36px 1fr 36px;
+    border-radius: 0 0 14px 14px;
+}
+
+    .nav-button,
+    .language-button {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+    }
+
+    .nav-button svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .language-button svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .nav-title {
+        font-size: 14px;
+    }
+
+    .side-menu {
+        padding-left: 19px;
+        padding-right: 19px;
+    }
+}
+
+/* =========================================
+   SPLATOON RAIDERS NAVIGATION THEME
+========================================= */
+
+body[data-nav-theme="raiders"] {
+
+    --nav-bg: #f96611;
+    --nav-text: #1ddfce;
+    --nav-accent: #1ddfce;
+    --nav-blue: #2fb87f;
+
+    --menu-bg: #151515;
+    --menu-text: #f8f8f8;
+    --menu-muted: #b5b5b5;
+    --menu-border: #303030;
+    --menu-card: #242424;
+}
+
+/* TOP NAVIGATION */
+
+body[data-nav-theme="raiders"] .site-header {
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.35);
+}
+
+body[data-nav-theme="raiders"] .nav-button,
+body[data-nav-theme="raiders"] .language-button {
+    color: #ffffff;
+}
+/* LANGUAGE MENU */
+
+body[data-nav-theme="raiders"] .language-menu {
+    background: #151515;
+    border-color: #303030;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+}
+
+body[data-nav-theme="raiders"] .language-option {
+    color: #f8f8f8;
+}
+
+body[data-nav-theme="raiders"] .language-option:hover {
+    background: #242424;
+}
+
+body[data-nav-theme="raiders"] .language-check {
+    color: #1ddfce;
+}
+
+/* MENU OVERLAY */
+
+body[data-nav-theme="raiders"] .menu-overlay {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+/* SIDE MENU */
+
+body[data-nav-theme="raiders"] .side-menu {
+    background: #151515;
+    color: #f8f8f8;
+    box-shadow: 5px 0 24px rgba(0, 0, 0, 0.45);
+}
+
+body[data-nav-theme="raiders"] .menu-close {
+    color: #1ddfce;
+}
+
+body[data-nav-theme="raiders"] .menu-heading {
+    color: #1ddfce;
+}
+
+/* SOCIAL ICONS */
+
+body[data-nav-theme="raiders"] .menu-social-icon {
+    color: #1ddfce;
+}
+
+body[data-nav-theme="raiders"] .menu-social-icon.notion-icon {
+    border-color: #1ddfce;
+}
+
+
+/* MENU SECTIONS */
+
+body[data-nav-theme="raiders"] .menu-divider {
+    background: #303030;
+}
+
+body[data-nav-theme="raiders"] .menu-label {
+    color: #1ddfce;
+}
+
+body[data-nav-theme="raiders"] .menu-section.home-section .menu-section-title {
+    color: #1ddfce;
+}
+
+body[data-nav-theme="raiders"] .menu-section.memories-section .menu-section-title {
+    color: #f96611;
+}
+
+/* MENU LINKS */
+
+body[data-nav-theme="raiders"] .menu-link {
+    color: #f8f8f8;
+}
+
+body[data-nav-theme="raiders"] .menu-link:hover {
+    background: #242424;
+}
+
+body[data-nav-theme="raiders"] .menu-section.home-section .menu-link.active {
+    background: rgba(29, 223, 206, 0.12);
+    border-left-color: #1ddfce;
+}
+
+body[data-nav-theme="raiders"] .menu-section.memories-section .menu-link.active {
+    background: rgba(249, 102, 17, 0.13);
+    border-left-color: #f96611;
+}
+
+/* RAIDERS NAVIGATION - WHITE TITLES */
+
+body[data-nav-theme="raiders"] .nav-title {
+    color: #ffffff;
+}
+
+body[data-nav-theme="raiders"] .menu-heading {
+    color: #ffffff;
+}
+
+body[data-nav-theme="raiders"] .menu-label {
+    color: #ffffff;
+}
+
+/* RAIDERS SOCIAL ICON COLORS */
+
+/* Twitter：維持原本青色 */
+body[data-nav-theme="raiders"] .menu-social-icon:has(svg) {
+    color: #1ddfce;
+}
+
+/* YouTube：橘色 */
+body[data-nav-theme="raiders"] .menu-social-icon:has(svg):nth-child(2) {
+    color: #f96611;
+}
+
+/* GitHub：白色 */
+body[data-nav-theme="raiders"] .menu-social-icon:has(svg):nth-child(3) {
+    color: #ffffff;
+}
+/* =========================================
+   RAIDERS - MENU FONT
+========================================= */
+
+body[data-nav-theme="raiders"] .side-menu,
+body[data-nav-theme="raiders"] .side-menu * {
+    font-family: Arial, sans-serif;
+}
+/* =========================================
+   REANIMAL NAVIGATION THEME
+========================================= */
+
+body[data-nav-theme="reanimal"] {
+
+    --nav-bg: #000000;
+    --nav-text: #D41C2B;
+    --nav-accent: #D41C2B;
+    --nav-blue: #D41C2B;
+
+    --menu-bg: #000000;
+    --menu-text: #E5E8EC;
+    --menu-muted: #E5E8EC;
+    --menu-accent: #D41C2B;
+    --menu-border: #252525;
+    --menu-card: #161616;
+}
+
+
+/* =========================================
+   TOP NAVIGATION
+========================================= */
+
+body[data-nav-theme="reanimal"] .site-header {
+    background: #000000;
+    box-shadow: none;
+}
+
+body[data-nav-theme="reanimal"] .nav-title {
+    color: #D41C2B;
+    font-family: Arial, sans-serif;
+    font-weight: 900;
+}
+
+body[data-nav-theme="reanimal"] .nav-button,
+body[data-nav-theme="reanimal"] .language-button {
+    color: #D41C2B;
+}
+
+body[data-nav-theme="reanimal"] .nav-button:hover,
+body[data-nav-theme="reanimal"] .language-button:hover {
+    background: rgba(212, 28, 43, 0.12);
+}
+
+
+/* =========================================
+   LANGUAGE MENU
+========================================= */
+
+body[data-nav-theme="reanimal"] .language-menu {
+    background: #000000;
+    border-color: #252525;
+    box-shadow: none;
+}
+
+body[data-nav-theme="reanimal"] .language-option {
+    color: #D41C2B;
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+}
+
+body[data-nav-theme="reanimal"] .language-option:hover {
+    background: rgba(212, 28, 43, 0.12);
+}
+
+body[data-nav-theme="reanimal"] .language-check {
+    color: #D41C2B;
+}
+
+
+/* =========================================
+   MENU OVERLAY
+========================================= */
+
+body[data-nav-theme="reanimal"] .menu-overlay {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+
+/* =========================================
+   SIDE MENU
+========================================= */
+
+body[data-nav-theme="reanimal"] .side-menu {
+    background: #000000;
+    color: #E5E8EC;
+    font-family: Arial, sans-serif;
+    box-shadow: none;
+}
+
+body[data-nav-theme="reanimal"] .menu-close {
+    color: #E5E8EC;
+    font-family: Arial, sans-serif;
+    font-weight: 900;
+}
+
+body[data-nav-theme="reanimal"] .menu-heading {
+    color: #D41C2B;
+    font-family: Arial, sans-serif;
+    font-weight: 900;
+}
+
+
+/* =========================================
+   SOCIAL ICONS
+========================================= */
+
+body[data-nav-theme="reanimal"] .menu-social-icon {
+    color: #E5E8EC;
+}
+
+body[data-nav-theme="reanimal"] .menu-social-icon.notion-icon {
+    color: #E5E8EC;
+    border-color: #E5E8EC;
+    font-family: Arial, sans-serif;
+    font-weight: 900;
+}
+
+
+/* =========================================
+   MENU DIVIDER
+========================================= */
+
+body[data-nav-theme="reanimal"] .menu-divider {
+    background: #252525;
+}
+
+
+/* =========================================
+   MENU TITLES
+========================================= */
+
+body[data-nav-theme="reanimal"] .menu-label,
+body[data-nav-theme="reanimal"] .menu-section-title,
+body[data-nav-theme="reanimal"] .menu-section.home-section .menu-section-title,
+body[data-nav-theme="reanimal"] .menu-section.memories-section .menu-section-title {
+    color: #D41C2B;
+    font-family: Arial, sans-serif;
+    font-weight: 900;
+}
+
+
+/* =========================================
+   MENU LINKS
+========================================= */
+
+body[data-nav-theme="reanimal"] .menu-link {
+    color: #E5E8EC;
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+}
+
+body[data-nav-theme="reanimal"] .menu-link:hover {
+    color: #E5E8EC;
+    background: #161616;
+}
+
+
+/* =========================================
+   ACTIVE MENU LINKS
+========================================= */
+
+body[data-nav-theme="reanimal"] .menu-link.active,
+body[data-nav-theme="reanimal"] .menu-section.home-section .menu-link.active,
+body[data-nav-theme="reanimal"] .menu-section.memories-section .menu-link.active {
+    color: #E5E8EC;
+    background: #161616;
+    border-left-color: #D41C2B;
+    font-weight: 700;
+}

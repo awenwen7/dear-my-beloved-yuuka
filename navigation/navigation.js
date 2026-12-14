@@ -130,7 +130,7 @@ document.querySelectorAll(".menu-link").forEach((link) => {
       return;
     }
     // 開啟介紹視窗
-    if (linkURL.hash === "#about-website") {
+    if (linkURL.hash === "#about-website" && document.getElementById("aboutModal")) {
       event.preventDefault();
       closeSideMenu();
 

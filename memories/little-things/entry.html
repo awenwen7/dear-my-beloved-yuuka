@@ -1,4 +1,24 @@
-<div id="studio">
+<nav id="book-tabs" aria-label="小さな日常">
+  <button id="read-book" aria-pressed="true"><i data-lucide="book-open"></i>ノート</button>
+  <button id="read-album" aria-pressed="false"><i data-lucide="images"></i>作品</button>
+  <button id="write-page" aria-pressed="false"><i data-lucide="pen-line"></i>コラージュ</button>
+</nav>
+<section id="notebook">
+  <div id="book-intro">
+    <p id="book-status" role="status">ノートを開いています…</p>
+    <form id="import-book" hidden autocomplete="off">
+      <h2>以前のノートを引き継ぐ</h2>
+      <p>初回のみ、以前のノートのパスワードが必要です。<br>移行後はふたりとも会員ログインだけで開けます。</p>
+      <p lang="zh-Hant">首次匯入只需一人輸入一次舊筆記密碼。匯入時會從舊站讀取原稿，把加密檔和筆記專用金鑰存入雙人私人資料庫。密碼只用於本機解鎖，請保持頁面開啟直到匯入完成。</p>
+      <label>以前のノートのパスワード<input type="password" id="old-book-code" inputmode="numeric" autocomplete="off" required></label>
+      <button class="primary" id="import-submit">引き継ぐ・匯入原筆記</button>
+    </form>
+    <button id="book-retry" hidden>もう一度試す</button>
+  </div>
+  <button hidden id="full-book" aria-pressed="false"><i data-lucide="expand"></i><span>全画面で読む</span></button>
+  <iframe hidden id="original" title="小さな日常・オリジナル" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+</section>
+<div id="studio" hidden>
   <header class="studio-head">
     <button id="new-page"><i data-lucide="file-plus"></i>新しいページ</button>
     <div>

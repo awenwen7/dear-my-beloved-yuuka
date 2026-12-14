@@ -38,7 +38,8 @@ function remember(auth) {
     if (auth) sessionStorage.setItem(storageKey, JSON.stringify(auth));
     else sessionStorage.removeItem(storageKey);
   } catch {
-    el("notice").textContent = "このブラウザでは再読み込みの際にログインが必要です。";
+    if (el("notice"))
+      el("notice").textContent = "このブラウザでは再読み込みの際にログインが必要です。";
   }
 }
 function credentials(auth) {
@@ -76,8 +77,8 @@ function lock(message = "", leaving = false) {
 
   document.body.classList.remove("member");
   if (el("counters")) el("counters").hidden = true;
-  el("open-login").hidden = false;
-  el("notice").textContent = message;
+  if (el("open-login")) el("open-login").hidden = false;
+  if (el("notice")) el("notice").textContent = message;
   if (el("access-text")) el("access-text").textContent = "ふたりの時間と、思い出の記録";
   for (const id of [
     "date-countdown",
@@ -149,13 +150,13 @@ async function activate(auth, signal) {
   if (!Number.isFinite(met) || !Number.isFinite(next)) throw new Error();
   session = { ...auth, met, next, slot: member.slot };
   login.close();
-  el("notice").textContent = "";
+  if (el("notice")) el("notice").textContent = "";
   remember(auth);
   profile(member.slot);
   if (el("access-text")) el("access-text").textContent = "ふたりの時間";
   if (el("meeting-footer"))
     el("meeting-footer").textContent = days.first_met.replaceAll("-", ".") + " — これからも一緒に";
-  el("open-login").hidden = true;
+  if (el("open-login")) el("open-login").hidden = true;
 
   document.body.classList.add("member");
   tick();
@@ -219,7 +220,7 @@ login.addEventListener("close", () => {
   attempt?.abort();
   el("sign-in").reset();
 });
-el("open-login").onclick = () => openLogin();
+if (el("open-login")) el("open-login").onclick = () => openLogin();
 
 el("account-logout").onclick = () => lock();
 window.addEventListener("pagehide", () => {
