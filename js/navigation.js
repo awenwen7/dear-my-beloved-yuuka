@@ -1,6 +1,6 @@
 /* =========================================
    SHARED NAVIGATION
-   Forever My Beloved Yuuka
+   Dear My Beloved Yuuka
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
