@@ -51,6 +51,14 @@ document.documentElement.style.setProperty(
 
             <div class="nav-title">${pageTitle}</div>
 
+            <div class="nav-tools">
+            <button id="member-toggle" type="button" aria-label="ログイン" aria-haspopup="dialog">
+                <svg class="guest-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/>
+                </svg>
+                <span class="member-avatar" aria-hidden="true"></span>
+                <span id="member-name"></span>
+            </button>
             <button class="language-button"
                     id="language-toggle"
                     aria-label="Select language"
@@ -69,6 +77,7 @@ document.documentElement.style.setProperty(
 
             </button>
 
+            </div>
         </header>
 
         <div class="menu-overlay" id="menu-overlay"></div>

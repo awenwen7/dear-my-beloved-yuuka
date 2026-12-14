@@ -600,7 +600,7 @@ footer { margin-top: 65px; color: #B5A393; font-size: 11px; letter-spacing: 1px;
     color: #6B9BCB;
 }  
 </style>
-<link rel="stylesheet" href="css/private.css">
+<link rel="stylesheet" href="css/private.css?v=member1">
 </head>
 
 <body>
@@ -786,11 +786,20 @@ footer { margin-top: 65px; color: #B5A393; font-size: 11px; letter-spacing: 1px;
 
     <footer>Made with love, for Yuuka ♡<br>Wen &amp; Yuuka</footer>
 </main>
+<dialog id="account" aria-labelledby="account-name">
+    <button type="button" class="dismiss" aria-label="閉じる" data-close>×</button>
+    <span class="access-label">MY ACCOUNT</span>
+    <span class="member-avatar" aria-hidden="true"></span>
+    <h2 id="account-name"></h2>
+    <p>このタブでログイン中です。</p>
+    <button type="button" class="access-btn" id="account-logout">ログアウト</button>
+</dialog>
 <dialog id="login" aria-labelledby="login-title">
     <button type="button" class="dismiss" aria-label="閉じる" data-close>×</button>
     <span class="access-label">WEN &amp; YUUKA</span>
     <h2 id="login-title">ふたりの思い出</h2>
     <p id="login-note">ふたりだけのアカウントでログイン</p>
+    <p class="session-tip">このタブではログイン状態が続きます。共用端末では使い終わったらログアウトしてください。</p>
     <form id="sign-in" method="dialog">
         <label>メールアドレス<input type="email" id="email" autocomplete="username" required></label>
         <label>パスワード<input type="password" id="password" autocomplete="current-password" required></label>
@@ -973,9 +982,9 @@ footer { margin-top: 65px; color: #B5A393; font-size: 11px; letter-spacing: 1px;
 </div>
 
 <script src="js/home.js"></script>
-    <script src="js/navigation.js"></script>
+    <script src="js/navigation.js?v=member1"></script>
     <script src="js/config.js"></script>
-    <script src="js/private.js"></script>
+    <script src="js/private.js?v=member1"></script>
 </body>
 </html>
 

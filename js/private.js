@@ -10,7 +10,36 @@
   let session, attempt, ticker, pendingCategory, section, editing, offset;
   const photos = new Set();
 
-  // Tokens and private data live only in this document, never in Web Storage or a URL.
+  const storageKey = "dear-yuuka:auth:" + host;
+  let restoring = false;
+  function remember(auth) {
+    try {
+      if (auth) sessionStorage.setItem(storageKey, JSON.stringify(auth));
+      else sessionStorage.removeItem(storageKey);
+    } catch {
+      el("notice").textContent = "このブラウザでは再読み込みの際にログインが必要です。";
+    }
+  }
+  function credentials(auth) {
+    const expires = auth.expires_at ? Number(auth.expires_at)*1000 : Date.now()+Number(auth.expires_in)*1000;
+    if (!auth.access_token || !auth.refresh_token || !Number.isFinite(expires) || expires <= Date.now()) throw new Error();
+    return {token:auth.access_token,refresh:auth.refresh_token,expires};
+  }
+  async function renew(auth) {
+    const next = credentials(await request("/auth/v1/token?grant_type=refresh_token", {
+      method:"POST", body:{refresh_token:auth.refresh}
+    }));
+    return next;
+  }
+  function profile(slot) {
+    const name = slot === 1 ? "Wen" : slot === 2 ? "Yuuka" : "";
+    el("account-name").textContent = el("member-name").textContent = name;
+    el("member-toggle").setAttribute("aria-label", name ? name+" · マイページ" : "ログイン");
+    document.querySelectorAll(".member-avatar").forEach(icon => {
+      icon.dataset.slot = slot || "";
+      icon.textContent = !name ? "" : slot === 1 ? "✿" : "✦";
+    });
+  }
   async function request(path, {token, method = "GET", body, signal, binary} = {}) {
     const headers = {apikey: config.key};
     if (token) headers.Authorization = "Bearer " + token;
@@ -47,7 +76,10 @@
     el("more").hidden = true;
     resetEditor();
   }
-  function lock(message = "") {
+  function lock(message = "", leaving = false) {
+    if (!leaving) remember(null);
+    el("account").close();
+    profile(null);
     const old = session;
     session = null;
     attempt?.abort();
@@ -62,12 +94,33 @@
     for (const id of ["date-countdown","meeting-days","meeting-hours","meeting-minutes","meeting-seconds","meeting-footer"])
       el(id).textContent = "";
     el("sign-in").reset();
-    if (old) request("/auth/v1/logout?scope=local", {method:"POST",token:old.token}).catch(() => {});
+    if (old && !leaving) request("/auth/v1/logout?scope=local", {method:"POST",token:old.token}).catch(() => {});
   }
   function tick() {
     if (!session) return;
     const now = Date.now();
-    if (now >= session.expires) return lock("もう一度ログインしてください。");
+    if (now >= session.expires - 90000 && !session.renewing && now >= (session.retry || 0)) {
+      const current = session;
+      current.renewing = true;
+      renew(current).then(async next => {
+        if (session !== current) return;
+        Object.assign(current,next);
+        remember(next);
+        if (section) section.token = next.token;
+        const [member] = await request("/rest/v1/duo_members?select=slot",next);
+        if (session === current && member?.slot !== current.slot) lock("もう一度ログインしてください。");
+      }).catch(() => {
+        if (session !== current) return;
+        if (Date.now() >= current.expires) lock("もう一度ログインしてください。");
+        else current.retry = Date.now()+15000;
+      }).finally(() => {current.renewing=false;});
+    }
+    if (now >= session.expires) {
+      el("counters").hidden = true;
+      if (journal.open) journal.close();
+      return;
+    }
+    el("counters").hidden = false;
     const day = 86400000, japan = 9 * 3600000;
     const remaining = Math.floor((session.next+japan)/day) - Math.floor((now+japan)/day);
     el("date-countdown").textContent = Math.max(0, remaining);
@@ -77,12 +130,58 @@
       el("meeting-"+name).textContent = String(Math.floor(seconds/unit)%mod).padStart(2,"0");
   }
   function openLogin(category) {
+    if (restoring) return;
     pendingCategory = category;
     el("login-error").textContent = "";
     el("sign-in").hidden = !configured;
     el("login-note").textContent = configured ? "ふたりだけのアカウントでログイン" : "ログインの準備中です。設定が完了するまで、非公開の記録は表示されません。";
     login.showModal();
     if (configured) el("email").focus();
+  }
+  async function activate(auth,signal) {
+    const opts = {token:auth.token,signal};
+    const [[days],[member]] = await Promise.all([
+      request("/rest/v1/our_days?select=first_met,next_date",opts),
+      request("/rest/v1/duo_members?select=slot",opts)
+    ]);
+    if (![1,2].includes(member?.slot) || !days || signal.aborted) throw new Error();
+    const met = Date.parse(days.first_met+"T00:00:00+09:00");
+    const next = Date.parse(days.next_date+"T00:00:00+09:00");
+    if (!Number.isFinite(met) || !Number.isFinite(next)) throw new Error();
+    session = {...auth,met,next,slot:member.slot};
+    login.close();
+    el("notice").textContent = "";
+    remember(auth);
+    profile(member.slot);
+    el("access-text").textContent = "ふたりの時間";
+    el("meeting-footer").textContent = days.first_met.replaceAll("-", ".")+" — これからも一緒に";
+    el("open-login").hidden = true;
+    el("logout").hidden = false;
+    document.body.classList.add("member");
+    tick();
+    ticker = setInterval(tick,1000);
+    if (pendingCategory) openSection(pendingCategory);
+    pendingCategory = null;
+  }
+
+  async function restore() {
+    if (!configured || session || restoring) return;
+    let auth;
+    try { auth = JSON.parse(sessionStorage.getItem(storageKey)); } catch { return; }
+    if (!auth?.refresh) return;
+    restoring = true;
+    attempt = new AbortController();
+    const {signal} = attempt;
+    try {
+      if (auth.expires <= Date.now()+90000) {
+        auth = await renew(auth);
+        if (signal.aborted) return;
+        remember(auth);
+      }
+      await activate(auth,signal);
+    } catch {
+      if (!signal.aborted) lock("ログインを復元できませんでした。もう一度ログインしてください。");
+    } finally { restoring = false; }
   }
   el("sign-in").addEventListener("submit", async e => {
     e.preventDefault();
@@ -97,24 +196,7 @@
         method:"POST", body:{email:el("email").value.trim(), password:el("password").value}, signal
       });
       token = auth.access_token;
-      const expires = auth.expires_at ? Number(auth.expires_at)*1000 : Date.now() + Number(auth.expires_in)*1000;
-      if (!token || !Number.isFinite(expires) || expires <= Date.now()) throw new Error();
-      // RLS returns no rows to every account outside the two-member list.
-      const [days] = await request("/rest/v1/our_days?select=first_met,next_date", {token, signal});
-      const met = Date.parse(days.first_met + "T00:00:00+09:00");
-      const next = Date.parse(days.next_date + "T00:00:00+09:00");
-      if (!Number.isFinite(met) || !Number.isFinite(next) || signal.aborted || !login.open) throw new Error();
-      session = {token, expires, met, next};
-      login.close();
-      el("access-text").textContent = "ふたりの時間";
-      el("meeting-footer").textContent = days.first_met.replaceAll("-", ".") + " — これからも一緒に";
-      el("open-login").hidden = true;
-      el("counters").hidden = el("logout").hidden = false;
-      el("notice").textContent = "";
-      document.body.classList.add("member");
-      tick();
-      ticker = setInterval(tick, 1000);
-      if (pendingCategory) openSection(pendingCategory);
+      await activate(credentials(auth),signal);
     } catch {
       if (token && !session) request("/auth/v1/logout?scope=local", {method:"POST",token}).catch(() => {});
       if (!signal.aborted) el("login-error").textContent = "ログインできませんでした。アカウントと接続を確認してください。";
@@ -126,7 +208,16 @@
   login.addEventListener("close", () => {attempt?.abort(); el("sign-in").reset();});
   el("open-login").onclick = () => openLogin();
   el("logout").onclick = () => lock();
-  window.addEventListener("pagehide", () => {login.close(); lock();});
+  el("account-logout").onclick = () => lock();
+  window.addEventListener("pagehide", () => {login.close(); pendingCategory=null; lock("",true);});
+  window.addEventListener("pageshow",restore);
+  document.addEventListener("DOMContentLoaded", () => {
+    el("member-toggle").onclick = () => {
+      if (session) el("account").showModal();
+      else openLogin();
+    };
+    restore();
+  });
   document.addEventListener("visibilitychange", tick);
   document.querySelectorAll("[data-close]").forEach(button => button.onclick = () => button.closest("dialog").close());
   document.addEventListener("click", e => {
@@ -134,6 +225,7 @@
     if (!a || !sections.has(a.dataset.collection)) return;
     e.preventDefault();
     tick();
+    if (session && session.expires <= Date.now()) return;
     if (session) openSection(a.dataset.collection);
     else openLogin(a.dataset.collection);
   });
