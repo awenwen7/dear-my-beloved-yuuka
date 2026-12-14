@@ -57,7 +57,7 @@ document.documentElement.style.setProperty(
                     <circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/>
                 </svg>
                 <span class="member-avatar" aria-hidden="true"></span>
-                <span id="member-name"></span>
+
             </button>
             <button class="language-button"
                     id="language-toggle"

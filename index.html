@@ -600,7 +600,7 @@ footer { margin-top: 65px; color: #B5A393; font-size: 11px; letter-spacing: 1px;
     color: #6B9BCB;
 }  
 </style>
-<link rel="stylesheet" href="css/private.css?v=member1">
+<link rel="stylesheet" href="css/private.css?v=photo2">
 </head>
 
 <body>
@@ -660,7 +660,7 @@ footer { margin-top: 65px; color: #B5A393; font-size: 11px; letter-spacing: 1px;
             <div><span class="access-label">OUR DAYS</span>
             <p id="access-text">ふたりの時間と、思い出の記録</p></div>
             <button class="access-btn" id="open-login"><i data-lucide="lock-keyhole"></i>ログイン</button>
-            <button class="access-btn" id="logout" hidden>ログアウト</button>
+
         </div>
         <p role="status" id="notice"></p>
     </section>
@@ -791,7 +791,10 @@ footer { margin-top: 65px; color: #B5A393; font-size: 11px; letter-spacing: 1px;
     <span class="access-label">MY ACCOUNT</span>
     <span class="member-avatar" aria-hidden="true"></span>
     <h2 id="account-name"></h2>
-    <p>このタブでログイン中です。</p>
+    <label class="photo-choice">写真を変更
+        <input type="file" id="choose-avatar" accept="image/*" aria-label="プロフィール写真を変更">
+    </label>
+    <p id="avatar-status" role="status"></p>
     <button type="button" class="access-btn" id="account-logout">ログアウト</button>
 </dialog>
 <dialog id="login" aria-labelledby="login-title">
@@ -982,9 +985,9 @@ footer { margin-top: 65px; color: #B5A393; font-size: 11px; letter-spacing: 1px;
 </div>
 
 <script src="js/home.js"></script>
-    <script src="js/navigation.js?v=member1"></script>
+    <script src="js/navigation.js?v=photo2"></script>
     <script src="js/config.js"></script>
-    <script src="js/private.js?v=member1"></script>
+    <script src="js/private.js?v=photo2"></script>
 </body>
 </html>
 
