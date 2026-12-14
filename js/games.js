@@ -209,8 +209,9 @@ document.addEventListener("keydown", (event) => {
    9. PAGE RESTORE
 ========================================= */
 
-window.addEventListener("pageshow", () => {
+window.addEventListener("pageshow", (event) => {
 
-    closeCartridge();
+    // A tap during the first image load must stay open. Reset only on history restore.
+    if (event.persisted) closeCartridge();
 
 });
