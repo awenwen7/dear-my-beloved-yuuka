@@ -1,0 +1,42 @@
+[hidden] {display:none!important}
+#our-days {margin:32px 0 44px;scroll-margin-top:84px}
+.access-row,.journal-tools {display:flex;gap:12px;align-items:center;justify-content:space-between}
+.access-row {text-align:left;padding:17px 20px;background:#f3e8e1;border-radius:12px;color:#745c4a}
+.access-label {font:600 11px/1.5 Georgia,serif;letter-spacing:.21em;color:#856652}
+#access-text {font-size:14px;letter-spacing:.05em;margin:4px 0 0}
+#our-days button,dialog button {cursor:pointer;font:inherit;font-size:14px;color:#735845;background:none;border:0;min-height:42px}
+#our-days .access-btn,dialog .access-btn {display:inline-flex;gap:7px;justify-content:center;align-items:center;white-space:nowrap;padding:10px 19px;border-radius:30px;background:#806653;color:#fff}
+.access-btn svg{width:15px;height:15px}
+button:disabled {opacity:.62;cursor:wait}
+#our-days .access-btn:hover,dialog .access-btn:hover {background:#685242}
+#our-days:has(#logout:not([hidden])){margin-bottom:0}
+#counters {margin-top:15px}
+.memory-card{position:relative}
+body:not(.member) .memory-card:after{content:"";position:absolute;right:11px;top:13px;width:8px;height:7px;background:#aa907e;border-radius:2px}
+body:not(.member) .memory-card:before{content:"";position:absolute;right:12px;top:9px;width:4px;height:6px;border:1px solid #aa907e;border-radius:6px}
+dialog,.about-modal-content {box-sizing:border-box;position:fixed;border:1px solid #e4d6c9;background:#fbf8f3;color:#705845;border-radius:20px;width:min(410px,92vw);max-height:87dvh;overflow:auto;padding:34px 28px;box-shadow:0 15px 75px #39241620;overscroll-behavior:contain}
+dialog::backdrop,.about-modal-overlay{background:#39241666;backdrop-filter:blur(4px)}
+dialog h2 {font-size:22px;letter-spacing:.06em;margin:10px auto}
+dialog p,#notice {font-size:14px;line-height:1.8}
+dialog p:empty,#notice:empty{display:none}
+#login-error,#notice{color:#924832}
+dialog .dismiss,.about-modal-close {position:absolute;top:7px;right:7px;width:42px;font:24px Georgia,serif;border:0;background:transparent;color:inherit;cursor:pointer}
+dialog label{display:block;text-align:left;font-size:14px;margin:18px 0}
+dialog input,dialog textarea{box-sizing:border-box;line-height:1.5;font-family:inherit;font-size:16px;border:1px solid #d7c4b7;border-radius:9px;width:100%;padding:10px;margin-top:6px;color:#573c2d;background:white}
+dialog textarea {resize:vertical}
+#sign-in .access-btn{width:100%;margin-top:6px}
+#journal{width:min(580px,94vw)}
+.journal-tools{margin:18px 0 10px}
+#entries article {text-align:left;padding:18px 0;border-top:1px solid #e5d8cc}
+#entries p {white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
+#entries time {font-size:13px}
+#entries img {display:block;width:100%;max-height:52vh;object-fit:contain;border-radius:12px}
+#entries button,#refresh,#more{text-decoration:underline;text-underline-offset:4px}
+.about-modal-overlay,.about-modal {position:fixed;inset:0;z-index:3000}
+.about-modal-content {inset:0;margin:auto;width:min(560px,90vw);height:fit-content;z-index:3001;line-height:1.85}
+@media(max-width:480px){
+ .access-row{padding:16px 13px;gap:6px}
+ #access-text{font-size:12px}
+ #our-days .access-btn{font-size:13px;padding:9px 12px}
+ dialog{padding:30px 19px}
+}

@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://api.open-meteo.com https://*.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Forever My Beloved Yuuka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="js/lucide.min.js"></script>
+<link rel="stylesheet" href="css/navigation.css">
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: 0 20px 60px;
+    background: #FBF8F3;
+    color: #806B5A;
+    font-family: 'Noto Serif JP', serif;
+    text-align: center;
+}
+.container {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding-top: 66px;
+}
+
+/* 音樂播放器 */
+.music-player {
+    width: 100%;
+    margin: 15px auto 20px;
+    padding: 12px 14px;
+    color: #806B5A;
+    border: 1px solid #E5DED6;
+    border-radius: 12px;
+    background: transparent;
+}
+.player-main {
+    display: grid;
+    grid-template-columns: 108px minmax(0,1fr) auto;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+.player-art { position: relative; width: 108px; height: 62px; flex-shrink: 0; }
+.album-cover {
+    position: absolute; left: 0; top: 0; z-index: 2;
+    width: 62px; height: 62px; display: block;
+    object-fit: cover; border-radius: 3px;
+    box-shadow: 0 2px 5px rgba(128,107,90,.15);
+}
+.vinyl-record {
+    position: absolute; left: 46.5px; top: 0; z-index: 1;
+    width: 62px; height: 62px; overflow: hidden; border-radius: 50%;
+    background: radial-gradient(circle,#3A3938 0%,#171717 35%,#292827 36%,#111 39%,#292827 40%,#111 43%,#242322 44%,#101010 48%,#292827 49%,#111 53%,#242322 54%,#101010 58%,#292827 59%,#111 64%,#242322 65%,#101010 70%,#292827 71%,#111 100%);
+    box-shadow: 0 2px 5px rgba(0,0,0,.2), inset 0 0 4px rgba(255,255,255,.12);
+}
+.vinyl-label {
+    position: absolute; left: 50%; top: 50%; z-index: 2;
+    width: 25px; height: 25px; transform: translate(-50%,-50%);
+    border-radius: 50%; object-fit: cover; border: 2px solid #D6B9A9;
+}
+.vinyl-record::after {
+    content: ""; position: absolute; left: 50%; top: 50%; z-index: 3;
+    width: 5px; height: 5px; transform: translate(-50%,-50%);
+    border-radius: 50%; background: #FBF8F3; border: 1px solid rgba(0,0,0,.3);
+}
+.vinyl-record.is-playing { animation: vinyl-rotate 5s linear infinite; }
+@keyframes vinyl-rotate { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+.player-info {
+    min-width: 0; margin-left: 6px; display: flex; flex-direction: column;
+    justify-content: center; gap: 3px; text-align: left;
+}
+.now-playing { color: #806B5A; font-size: 9px; letter-spacing: 1px; font-weight: 700; white-space: nowrap; }
+.song-title { color: #806B5A; font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.song-artist { color: #A18D7B; font-size: 10px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.player-controls { display: flex; justify-content: flex-end; align-items: center; gap: 9px; flex-shrink: 0; }
+.player-controls button {
+    width: 35px; height: 35px; display: flex; justify-content: center; align-items: center;
+    padding: 0; border: 1px solid #D8C8BA; border-radius: 50%;
+    background: transparent; color: #806B5A; cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+.player-controls button:hover { background: #F3E8E1; transform: scale(1.05); }
+.player-controls button svg { width: 17px; height: 17px; fill: #806B5A; stroke: none; }
+.player-controls .play-button { width: 42px; height: 42px; background: #B58D86; border-color: #B58D86; }
+.player-controls .play-button:hover { background: #A78078; }
+.player-controls .play-button svg { width: 19px; height: 19px; fill: #FFFFFF; }
+.player-progress-row { display: flex; flex-direction: column; width: 100%; gap: 5px; margin: 10px 0 0; }
+.progress-bar {
+    order: 1; width: 100%; height: 3px; appearance: none; -webkit-appearance: none;
+    background: #E5D8CC; border-radius: 10px; outline: none; cursor: pointer;
+}
+.progress-bar::-webkit-slider-thumb { -webkit-appearance: none; width: 9px; height: 9px; border-radius: 50%; background: #A18D7B; }
+.progress-bar::-moz-range-thumb { width: 9px; height: 9px; border: 0; border-radius: 50%; background: #A18D7B; }
+.player-time-row { order: 2; display: flex; justify-content: space-between; width: 100%; }
+.player-time, .remaining-time { color: #A18D7B; font-size: 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* 首頁照片與標題 */
+.cover-photo { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 12px; display: block; margin: 30px auto; }
+.site-title { margin: 35px 0 12px; font-size: 28px; font-weight: 500; letter-spacing: 1px; line-height: 1.6; }
+.subtitle { margin: 8px 0; color: #A18D7B; font-size: 15px; letter-spacing: 2px; }
+.description { margin: 15px 0 45px; color: #A18D7B; font-size: 13px; letter-spacing: 1px; }
+
+/* 倒數 */
+.countdown-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; margin: 35px 0 55px; }
+.countdown-card {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 25px 12px; border-radius: 12px; background: #F3E8E1; text-align: center;
+}
+.countdown-label { width: 100%; margin-bottom: 18px; color: #947B66; font-size: 15px; letter-spacing: 1.15px; }
+.countdown-number { width: 100%; font-size: 39px; font-weight: 500; letter-spacing: 1.15px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.countdown-unit { width: 100%; margin-top: 9px; color: #A18D7B; font-size: 14px; letter-spacing: 1.15px; }
+.meeting-time-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); width: 100%; align-items: center; justify-items: center; gap: 2px; }
+.meeting-time-item { min-width: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.meeting-time-number { color: #806B5A; font-size: clamp(20px,5.5vw,34px); font-weight: 500; line-height: 1.5; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.meeting-time-label { margin-top: 7px; color: #A18D7B; font-size: 9px; font-weight: 500; letter-spacing: .3px; white-space: nowrap; }
+.meeting-footer { margin-top: 15px; color: #A18D7B; font-size: 11px; letter-spacing: 1px; }
+
+
+/* 天氣 */
+.weather-section {
+    margin: 45px 0 60px;
+    padding: 24px 18px 18px;
+    border-radius: 12px;
+    background: #F7F1EB;
+}
+
+/* 三欄式配置 */
+.weather-top-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+}
+
+/* 第一欄：日期與地點 */
+.weather-info-left {
+    min-width: 0;
+    text-align: left;
+}
+
+.weather-info-left .section-title {
+    margin-bottom: 12px;
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.weather-date {
+    margin: 10px 0 14px;
+    text-align: left;
+}
+
+#weather-date {
+    color: #806B5A;
+    font-size: 15px;
+    letter-spacing: .5px;
+    white-space: nowrap;
+}
+
+#weather-weekday {
+    margin-top: 6px;
+    color: #A18D7B;
+    font-size: 10px;
+    letter-spacing: .3px;
+}
+
+.weather-info-left .section-subtitle {
+    color: #A18D7B;
+    font-size: 10px;
+    letter-spacing: .3px;
+    white-space: nowrap;
+}
+
+/* 第二欄：今日天氣 */
+.weather-info-right {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.weather-today-label {
+    font-weight: 600;
+    width: 100%;
+    margin-bottom: 10px;
+    color: #806B5A;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+/* 天氣圖示、溫度、描述垂直排列 */
+.weather-main {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.weather-main-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #947B66;
+    flex-shrink: 0;
+}
+
+.weather-main-icon svg {
+    width: 34px;
+    height: 34px;
+    stroke-width: 1.35;
+}
+
+.weather-main-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    text-align: center;
+}
+
+.weather-temperature {
+    color: #806B5A;
+    font-size: 30px;
+    line-height: 1.2;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.weather-description {
+    margin-top: 0;
+    color: #947B66;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* 第三欄：詳細資訊 */
+.weather-info-third {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8px;
+    text-align: right;
+}
+
+.weather-details {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    color: #947B66;
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: right;
+    white-space: nowrap;
+}
+
+#weather-range {
+    margin-top: 4px;
+}
+
+/* 更新時間 */
+.weather-updated {
+    width: 100%;
+    margin-top: 3px;
+    color: #A18D7B;
+    font-size: 7px;
+    font-weight: 600;
+    letter-spacing: .1px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* 一週天氣 */
+.weekly-weather {
+    margin-top: 22px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(161,141,123,.22);
+}
+
+.weekly-weather-heading {
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    color: #806B5A;
+    font-size: 12px;
+    letter-spacing: .8px;
+}
+
+.weekly-weather-en {
+    color: #B5A393;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.weekly-weather-list {
+    display: grid;
+    grid-template-columns: repeat(7,minmax(0,1fr));
+    gap: 3px;
+    width: 100%;
+}
+
+.weekly-day {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+}
+
+.weekly-day-date {
+    color: #806B5A;
+    font-size: 10px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.weekly-day-name {
+    color: #A18D7B;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.weekly-day-icon {
+    height: 21px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #947B66;
+}
+
+.weekly-day-icon svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 1.35;
+}
+
+.weekly-day-max {
+    color: #806B5A;
+    font-size: 10px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.weekly-day-min {
+    color: #A18D7B;
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+.weekly-day-rain {
+    color: #A18D7B;
+    font-size: 9px;
+}
+
+.weekly-loading {
+    grid-column: 1/-1;
+    padding: 10px 0;
+    color: #A18D7B;
+    font-size: 10px;
+    text-align: center;
+}
+
+/* 手機版 */
+@media (max-width: 480px) {
+
+    .weather-section {
+        padding: 22px 12px 17px;
+    }
+
+    .weather-top-layout {
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+    }
+
+    .weather-info-left .section-title {
+        font-size: 16px;
+        letter-spacing: .5px;
+    }
+
+    #weather-date {
+        font-size: 13px;
+    }
+
+    #weather-weekday {
+        font-size: 9px;
+    }
+
+    .weather-info-left .section-subtitle {
+        font-size: 9px;
+        letter-spacing: 0;
+    }
+
+    .weather-today-label {
+        font-size: 11px;
+    }
+
+    .weather-main-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .weather-main-icon svg {
+        width: 32px;
+        height: 32px;
+    }
+
+    .weather-temperature {
+        font-size: 26px;
+    }
+
+    .weather-description {
+        font-size: 10px;
+    }
+
+    .weather-details {
+        gap: 5px;
+        font-size: 9px;
+    }
+
+    .weather-updated {
+        font-size: 7px;
+    }
+
+    .weekly-weather-list {
+        gap: 1px;
+    }
+
+    .weekly-day {
+        gap: 7px;
+    }
+
+    .weekly-day-date {
+        font-size: 9px;
+    }
+
+    .weekly-day-name {
+        font-size: 8px;
+    }
+
+    .weekly-day-icon svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .weekly-day-max,
+    .weekly-day-min {
+        font-size: 9px;
+    }
+
+    .weekly-day-rain {
+        font-size: 8px;
+    }
+}
+
+    
+/* 回憶分類 */
+.memories-section { margin-top: 60px; }
+.memories-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 30px; }
+.memory-card {
+    min-height: 125px; padding: 20px 8px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 12px;
+    border-radius: 12px; background: #F3E8E1; color: #806B5A;
+    text-decoration: none; transition: transform .25s ease, background .25s ease;
+}
+.memory-card:hover { transform: translateY(-4px); background: #EDE0D7; }
+.memory-card svg { width: 25px; height: 25px; color: #947B66; stroke-width: 1.3; }
+.memory-name { font-size: 13px; letter-spacing: .5px; }
+.memory-japanese { margin-top: -7px; color: #A18D7B; font-size: 10px; }
+footer { margin-top: 65px; color: #B5A393; font-size: 11px; letter-spacing: 1px; line-height: 2; }
+
+/* 手機版 */
+@media (max-width: 480px) {
+    body { padding: 0 15px 45px; }
+    .music-player { padding: 10px 9px; }
+    .player-main { grid-template-columns: 84px minmax(0,1fr) auto; gap: 6px; }
+    .player-art { width: 87.5px; height: 50px; }
+    .player-info { margin-left: 6px; }
+    .album-cover { width: 50px; height: 50px; }
+    .vinyl-record { width: 50px; height: 50px; left: 37.5px; }
+    .vinyl-label { width: 21px; height: 21px; }
+    .vinyl-record::after { width: 4px; height: 4px; }
+    .now-playing { font-size: 8px; letter-spacing: .6px; }
+    .song-title { font-size: 11px; }
+    .song-artist { font-size: 9px; }
+    .player-controls { gap: 6px; }
+    .player-controls button { width: 31px; height: 31px; }
+    .player-controls button svg { width: 15px; height: 15px; }
+    .player-controls .play-button { width: 37px; height: 37px; }
+    .player-controls .play-button svg { width: 17px; height: 17px; }
+    .cover-photo { margin-top: 20px; }
+    .site-title { font-size: 23px; }
+    .countdown-grid { gap: 10px; }
+    .countdown-card { padding: 22px 8px; }
+    .countdown-label { font-size: 15px; margin-bottom: 18px; }
+    .countdown-number { font-size: 32px; }
+    .countdown-unit { margin-top: 9px; font-size: 14px; }
+    .meeting-time-number { font-size: clamp(19px,5.5vw,26px); }
+    .meeting-time-label { font-size: 8px; }
+    .memories-grid { grid-template-columns: repeat(2,1fr); gap: 12px; }
+    .memory-card { min-height: 118px; }
+    .weather-section { padding: 22px 12px 17px; }
+    .weather-current { gap: 6px; }
+    .weather-main { gap: 8px; }
+    .weather-main-icon { width: 34px; height: 34px; }
+    .weather-main-icon svg { width: 32px; height: 32px; }
+    .weather-temperature { font-size: 26px; }
+    .weather-description { font-size: 10px; }
+    .weather-details { gap: 5px; font-size: 9px; }
+    .weekly-weather-list { gap: 1px; }
+    .weekly-day { gap: 7px; }
+    .weekly-day-date { font-size: 9px; }
+    .weekly-day-name { font-size: 8px; }
+    .weekly-day-icon svg { width: 16px; height: 16px; }
+    .weekly-day-max, .weekly-day-min { font-size: 9px; }
+    .weekly-day-rain { font-size: 8px; }
+}
+@media (min-width: 600px) {
+    .meeting-time-grid { column-gap: 12px; }
+    .meeting-time-number { font-size: 34px; }
+}
+/* 首頁：縮小 HOME 與 MEMORIES 之間的距離 */
+.home-section {
+    margin-bottom: 0 !important;
+}
+
+/* 手機版天氣：詳細資訊兩行排列 */
+@media (max-width: 480px) {
+
+    /* 上方：大阪天氣、今日天氣 */
+    .weather-top-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 8px;
+    }
+
+    /* 下方詳細資訊：四項橫向排列 */
+    .weather-info-third {
+    grid-column: 1 / -1;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    margin-top: 5px;
+}
+
+    .weather-details {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px;
+        font-size: 8px;
+        line-height: 1.5;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    #weather-range {
+        margin-top: 0;
+    }
+
+    /* 最終更新時間：與天氣資訊同一行 */
+.weather-updated {
+    width: auto;
+    margin-top: 0;
+    font-size: 7px;
+    text-align: left;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+}
+ /* 降水機率文字 */
+.weather-precipitation {
+    color: #6B9BCB;
+}  
+</style>
+<link rel="stylesheet" href="css/private.css">
+</head>
+
+<body>
+
+<main class="container" id="home">
+
+    <!-- 音樂播放器 -->
+    <div class="music-player" id="music-player">
+        <audio id="audio-player" preload="metadata"></audio>
+        <div class="player-main">
+            <div class="player-art">
+                <img id="album-cover" class="album-cover" src="images/music-covers/odori-ko.webp" alt="Album cover">
+                <div class="vinyl-record" id="vinyl-record">
+                    <img id="vinyl-label" class="vinyl-label" src="images/music-covers/odori-ko.webp" alt="Vinyl label">
+                </div>
+            </div>
+
+            <div class="player-info">
+                <span class="now-playing">♡ NOW PLAYING ♡</span>
+                <span class="song-title" id="song-title">踊り子</span>
+                <span class="song-artist" id="song-artist">Vaundy</span>
+            </div>
+
+            <div class="player-controls">
+                <button data-player="previousTrack" aria-label="Previous track" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5H9V19H6Z"/><path d="M19 5V19L9 12Z"/></svg>
+                </button>
+                <button class="play-button" id="play-button" data-player="togglePlay" aria-label="Play" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5L20 12L7 19.5Z"/></svg>
+                </button>
+                <button data-player="nextTrack" aria-label="Next track" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5H18V19H15Z"/><path d="M5 5V19L15 12Z"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="player-progress-row">
+            <input type="range" class="progress-bar" id="progress-bar" min="0" max="100" value="0" step="0.1" aria-label="播放進度">
+            <div class="player-time-row">
+                <span class="player-time" id="player-time">0:00</span>
+                <span class="remaining-time" id="remaining-time">-0:00</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 首頁照片 -->
+    <img src="images/cover.png" alt="Wen &amp; Yuuka" class="cover-photo" id="recent-photos">
+
+    <!-- 網站標題 -->
+    <h1 class="site-title" id="about-website">Forever My Beloved Yuuka</h1>
+    <p class="subtitle">Wen &amp; Yuuka ♡</p>
+    <p class="description">ふたりの大切な思い出を、ひとつずつ。</p>
+
+    <!-- 倒數工具 -->
+    <section id="our-days" aria-label="ふたりの時間">
+        <div class="access-row">
+            <div><span class="access-label">OUR DAYS</span>
+            <p id="access-text">ふたりの時間と、思い出の記録</p></div>
+            <button class="access-btn" id="open-login"><i data-lucide="lock-keyhole"></i>ログイン</button>
+            <button class="access-btn" id="logout" hidden>ログアウト</button>
+        </div>
+        <p role="status" id="notice"></p>
+    </section>
+    <section class="countdown-grid" id="counters" hidden>
+        <div class="countdown-card">
+            <div class="countdown-label">次のデートまで</div>
+            <div class="countdown-number" id="date-countdown">--</div>
+            <div class="countdown-unit">DAYS</div>
+        </div>
+
+        <div class="countdown-card">
+            <div class="countdown-label">優花と出会った日</div>
+            <div class="meeting-time-grid">
+                <div class="meeting-time-item"><div class="meeting-time-number" id="meeting-days">--</div><div class="meeting-time-label">DAYS</div></div>
+                <div class="meeting-time-item"><div class="meeting-time-number" id="meeting-hours">00</div><div class="meeting-time-label">HOURS</div></div>
+                <div class="meeting-time-item"><div class="meeting-time-number" id="meeting-minutes">00</div><div class="meeting-time-label">MINUTES</div></div>
+                <div class="meeting-time-item"><div class="meeting-time-number" id="meeting-seconds">00</div><div class="meeting-time-label">SECONDS</div></div>
+            </div>
+            <div class="meeting-footer" id="meeting-footer"></div>
+        </div>
+    </section>
+
+   
+<!-- 大阪天氣 -->
+<section class="weather-section" id="osaka-weather">
+
+    <div class="weather-top-layout">
+
+        <!-- 第一欄：日期與地點 -->
+        <div class="weather-info-left">
+
+            <div class="section-title">大阪の天気</div>
+
+            <div class="weather-date">
+                <div id="weather-date">----</div>
+                <div id="weather-weekday">----</div>
+            </div>
+
+            <div class="section-subtitle">
+                大阪府 │ 東大阪市
+            </div>
+
+        </div>
+
+        <!-- 第二欄：今日天氣 -->
+        <div class="weather-info-right">
+
+            <div class="weather-today-label">今日の天気</div>
+
+            <div class="weather-main">
+
+                <div id="weather-icon" class="weather-main-icon">
+                    <i data-lucide="cloud-sun"></i>
+                </div>
+
+                <div class="weather-main-info">
+                    <div id="weather-temperature" class="weather-temperature">--°C</div>
+                    <div id="weather-description" class="weather-description">
+                        天気を読み込み中...
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- 第三欄：詳細資訊 -->
+        <div class="weather-info-third">
+
+            <div class="weather-details">
+                <div id="weather-feels">体感 --°C</div>
+                <div id="weather-humidity">湿度 --%</div>
+                <div id="weather-wind">風速 -- km/h</div>
+                <div id="weather-range">最高 --° ／ 最低 --°</div>
+            </div>
+
+            <div class="weather-updated" id="weather-updated">
+                最終更新 --:--（日本時間）
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- 一週間の天気 -->
+    <div class="weekly-weather">
+
+        <div class="weekly-weather-heading">
+            <span>一週間の天気</span>
+            <span class="weekly-weather-en">WEEKLY</span>
+        </div>
+
+        <div id="weekly-weather-list" class="weekly-weather-list">
+            <div class="weekly-loading">
+                天気予報を読み込み中...
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- 回憶收藏分類 -->
+    <section class="memories-section" id="our-memories">
+        <div class="section-title">MEMORIES COLLECTION</div>
+        <div class="section-subtitle">ふたりの大切な記録</div>
+
+        <div class="memories-grid">
+            <a href="#our-days" data-collection="photos" class="memory-card"><i data-lucide="camera"></i><span class="memory-name">Photos</span><span class="memory-japanese">ふたりの写真</span></a>
+            <a href="#our-days" data-collection="illustrations" class="memory-card"><i data-lucide="gift"></i><span class="memory-name">Illustrations &amp; Gifts</span><span class="memory-japanese">イラストと贈り物</span></a>
+            <a href="#our-days" data-collection="movies" class="memory-card"><i data-lucide="clapperboard"></i><span class="memory-name">Movies</span><span class="memory-japanese">映画</span></a>
+            <a href="#our-days" data-collection="games" class="memory-card"><i data-lucide="gamepad-2"></i><span class="memory-name">Games</span><span class="memory-japanese">ふたりのゲーム</span></a>
+            <a href="#our-days" data-collection="important-days" class="memory-card"><i data-lucide="calendar-heart"></i><span class="memory-name">Important Days</span><span class="memory-japanese">大切な記念日</span></a>
+            <a href="#our-days" data-collection="little-things" class="memory-card"><i data-lucide="heart"></i><span class="memory-name">Little Things</span><span class="memory-japanese">小さな日常</span></a>
+            <a href="#our-days" data-collection="music" class="memory-card"><i data-lucide="music-2"></i><span class="memory-name">Music</span><span class="memory-japanese">ふたりの音楽</span></a>
+            <a href="#our-days" data-collection="letters" class="memory-card"><i data-lucide="mail"></i><span class="memory-name">Letters</span><span class="memory-japanese">手紙とメッセージ</span></a>
+            <a href="#our-days" data-collection="places" class="memory-card"><i data-lucide="map-pin"></i><span class="memory-name">Places</span><span class="memory-japanese">ふたりで行った場所</span></a>
+            <a href="#our-days" data-collection="timeline" class="memory-card"><i data-lucide="clock-3"></i><span class="memory-name">Timeline</span><span class="memory-japanese">ふたりの時間軸</span></a>
+            <a href="#our-days" data-collection="food" class="memory-card"><i data-lucide="utensils"></i><span class="memory-name">Food</span><span class="memory-japanese">ふたりのごはん</span></a>
+            <a href="#our-days" data-collection="wishlist" class="memory-card"><i data-lucide="sparkles"></i><span class="memory-name">Wishlist</span><span class="memory-japanese">いつか叶えたいこと</span></a>
+        </div>
+    </section>
+
+    <footer>Made with love, for Yuuka ♡<br>Wen &amp; Yuuka</footer>
+</main>
+<dialog id="login" aria-labelledby="login-title">
+    <button type="button" class="dismiss" aria-label="閉じる" data-close>×</button>
+    <span class="access-label">WEN &amp; YUUKA</span>
+    <h2 id="login-title">ふたりの思い出</h2>
+    <p id="login-note">ふたりだけのアカウントでログイン</p>
+    <form id="sign-in" method="dialog">
+        <label>メールアドレス<input type="email" id="email" autocomplete="username" required></label>
+        <label>パスワード<input type="password" id="password" autocomplete="current-password" required></label>
+        <button class="access-btn" type="submit" id="submit-login">ログイン</button>
+    </form>
+    <p role="alert" id="login-error"></p>
+</dialog>
+<dialog id="journal" aria-labelledby="journal-title">
+    <button type="button" class="dismiss" aria-label="閉じる" data-close>×</button>
+    <span class="access-label" id="journal-category"></span>
+    <h2 id="journal-title"></h2>
+    <div class="journal-tools"><button id="compose" class="access-btn">＋ 記録を追加</button><button id="refresh">更新</button></div>
+    <form id="entry" method="dialog" hidden>
+        <label>思い出<textarea id="story" maxlength="5000" rows="4" required></textarea></label>
+        <label id="photo-field">写真（任意、5 MB まで）<input type="file" id="photo" accept="image/jpeg,image/png,image/webp"></label>
+        <div class="journal-tools"><button id="save" class="access-btn">保存</button><button type="button" id="cancel">キャンセル</button></div>
+    </form>
+    <p id="journal-status" role="status"></p>
+    <div id="entries"></div>
+    <button id="more" hidden>もっと見る</button>
+</dialog>
+
+<!-- ABOUT US MODAL -->
+<div class="about-modal" id="aboutModal" aria-hidden="true" hidden>
+
+    <div class="about-modal-overlay" data-about-close></div>
+
+    <section
+        class="about-modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="aboutModalTitle"
+    >
+
+        <button
+            class="about-modal-close"
+            type="button"
+            aria-label="閉じる"
+            data-about-close
+        >
+            ×
+        </button>
+
+        <div class="about-modal-inner">
+
+            <!-- HEADER -->
+            <header class="about-modal-header">
+
+                <p class="about-eyebrow">
+                    OUR LITTLE STORY
+                </p>
+
+                <h2 id="aboutModalTitle">
+                    私たちについて
+                </h2>
+
+                <p class="about-subtitle">
+                    About Us ♡
+                </p>
+
+                <div class="about-divider">♡</div>
+
+                <p class="about-introduction">
+                    ふたりの大切な思い出を、ひとつずつ。
+                </p>
+
+            </header>
+
+            <!-- ABOUT US -->
+            <section class="about-section">
+
+                <p class="about-section-label">
+                    01 — ABOUT US
+                </p>
+
+                <h3>ふたりについて</h3>
+
+                <p>
+                    私たちは、ゲームをきっかけに出会いました。
+                    一緒に遊んだ時間や、何気ない会話、
+                    離れていても心を通わせる毎日。
+                </p>
+
+                <p>
+                    ひとつひとつの出来事が、
+                    今ではかけがえのない思い出になっています。
+                </p>
+
+                <p>
+                    これからも、ふたりでたくさんの景色を見て、
+                    小さな幸せを一緒に重ねていきたいです。
+                </p>
+
+            </section>
+
+            <!-- ABOUT WEBSITE -->
+            <section class="about-section">
+
+                <p class="about-section-label">
+                    02 — ABOUT THIS WEBSITE
+                </p>
+
+                <h3>このサイトについて</h3>
+
+                <p>
+                    このサイトは、私たちの思い出を
+                    いつでも振り返ることができるように作った、
+                    ふたりだけの小さな場所です。
+                </p>
+
+                <p>
+                    写真、イラスト、音楽、ゲーム、
+                    大切な記念日や何気ない日常。
+                </p>
+
+                <p>
+                    何気なく過ぎていく毎日の中にも、
+                    忘れたくない瞬間がたくさんあります。
+                    そんな大切な時間を、ひとつずつ残していきます。
+                </p>
+
+            </section>
+
+            <!-- OUR MEMORIES -->
+            <section class="about-section">
+
+                <p class="about-section-label">
+                    03 — OUR MEMORIES
+                </p>
+
+                <h3>大切にしていること</h3>
+
+                <div class="about-memory-list">
+
+                    <div class="about-memory-item">
+                        <span class="about-memory-icon">♡</span>
+                        <div>
+                            <h4>思い出</h4>
+                            <p>ふたりで過ごした時間や、忘れたくない出来事。</p>
+                        </div>
+                    </div>
+
+                    <div class="about-memory-item">
+                        <span class="about-memory-icon">♫</span>
+                        <div>
+                            <h4>好きなもの</h4>
+                            <p>一緒に楽しんだ音楽、ゲーム、映画、好きな場所。</p>
+                        </div>
+                    </div>
+
+                    <div class="about-memory-item">
+                        <span class="about-memory-icon">✿</span>
+                        <div>
+                            <h4>これからのこと</h4>
+                            <p>これからふたりで作っていく、新しい思い出。</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="about-modal-footer">
+
+                <div class="about-footer-heart">♡</div>
+
+                <p>これからも、ふたりらしく。</p>
+
+                <span>Forever My Beloved Yuuka</span>
+
+                <small>With love, Wen & Yuuka</small>
+
+            </footer>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script src="js/home.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/private.js"></script>
+</body>
+</html>
+
