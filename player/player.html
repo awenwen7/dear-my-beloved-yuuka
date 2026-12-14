@@ -1,0 +1,38 @@
+<!-- 音樂播放器 -->
+<div class="music-player" id="music-player">
+    <audio id="audio-player" preload="metadata"></audio>
+    <div class="player-main">
+        <div class="player-art">
+            <img id="album-cover" class="album-cover" src="player/covers/odori-ko.webp" alt="Album cover">
+            <div class="vinyl-record" id="vinyl-record">
+                <img id="vinyl-label" class="vinyl-label" src="player/covers/odori-ko.webp" alt="Vinyl label">
+            </div>
+        </div>
+
+        <div class="player-info">
+            <span class="now-playing">♡ NOW PLAYING ♡</span>
+            <span class="song-title" id="song-title">踊り子</span>
+            <span class="song-artist" id="song-artist">Vaundy</span>
+        </div>
+
+        <div class="player-controls">
+            <button data-player="previousTrack" aria-label="Previous track" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5H9V19H6Z"/><path d="M19 5V19L9 12Z"/></svg>
+            </button>
+            <button class="play-button" id="play-button" data-player="togglePlay" aria-label="Play" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5L20 12L7 19.5Z"/></svg>
+            </button>
+            <button data-player="nextTrack" aria-label="Next track" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5H18V19H15Z"/><path d="M5 5V19L15 12Z"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="player-progress-row">
+        <input type="range" class="progress-bar" id="progress-bar" min="0" max="100" value="0" step="0.1" aria-label="播放進度">
+        <div class="player-time-row">
+            <span class="player-time" id="player-time">0:00</span>
+            <span class="remaining-time" id="remaining-time">-0:00</span>
+        </div>
+    </div>
+</div>

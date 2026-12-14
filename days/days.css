@@ -1,0 +1,149 @@
+/* 倒數 */
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 35px 0 55px;
+}
+.countdown-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 12px;
+  border-radius: 12px;
+  background: #f3e8e1;
+  text-align: center;
+}
+.countdown-label {
+  width: 100%;
+  margin-bottom: 18px;
+  color: #947b66;
+  font-size: 15px;
+  letter-spacing: 1.15px;
+}
+.countdown-number {
+  width: 100%;
+  font-size: 39px;
+  font-weight: 500;
+  letter-spacing: 1.15px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.countdown-unit {
+  width: 100%;
+  margin-top: 9px;
+  color: #a18d7b;
+  font-size: 14px;
+  letter-spacing: 1.15px;
+}
+.meeting-time-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  align-items: center;
+  justify-items: center;
+  gap: 2px;
+}
+.meeting-time-item {
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.meeting-time-number {
+  color: #806b5a;
+  font-size: clamp(20px, 5.5vw, 34px);
+  font-weight: 500;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.meeting-time-label {
+  margin-top: 7px;
+  color: #a18d7b;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+.meeting-footer {
+  margin-top: 15px;
+  color: #a18d7b;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 480px) {
+  .countdown-grid {
+    gap: 10px;
+  }
+  .countdown-card {
+    padding: 22px 8px;
+  }
+  .countdown-label {
+    font-size: 15px;
+    margin-bottom: 18px;
+  }
+  .countdown-number {
+    font-size: 32px;
+  }
+  .countdown-unit {
+    margin-top: 9px;
+    font-size: 14px;
+  }
+  .meeting-time-number {
+    font-size: clamp(19px, 5.5vw, 26px);
+  }
+  .meeting-time-label {
+    font-size: 8px;
+  }
+}
+@media (min-width: 600px) {
+  .meeting-time-grid {
+    column-gap: 12px;
+  }
+  .meeting-time-number {
+    font-size: 34px;
+  }
+}
+#our-days {
+  margin: 32px 0 44px;
+  scroll-margin-top: 84px;
+}
+.access-row {
+  text-align: left;
+  padding: 17px 20px;
+  background: #f3e8e1;
+  border-radius: 12px;
+  color: #745c4a;
+}
+#access-text {
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  margin: 4px 0 0;
+}
+.member #our-days .access-row {
+  display: none;
+}
+.member #our-days {
+  margin-bottom: 0;
+}
+#counters {
+  margin-top: 15px;
+}
+@media (max-width: 480px) {
+  .access-row {
+    padding: 16px 13px;
+    gap: 6px;
+  }
+  #access-text {
+    font-size: 12px;
+  }
+  #our-days .access-btn {
+    font-size: 13px;
+    padding: 9px 12px;
+  }
+}

@@ -1,0 +1,455 @@
+/* 天氣 */
+.weather-section {
+  margin: 45px 0 60px;
+  padding: 24px 18px 18px;
+  border-radius: 12px;
+  background: #f7f1eb;
+}
+
+/* 三欄式配置 */
+.weather-top-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+/* 第一欄：日期與地點 */
+.weather-info-left {
+  min-width: 0;
+  text-align: left;
+}
+
+.weather-info-left .section-title {
+  margin-bottom: 12px;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.weather-date {
+  margin: 10px 0 14px;
+  text-align: left;
+}
+
+#weather-date {
+  color: #806b5a;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+#weather-weekday {
+  margin-top: 6px;
+  color: #a18d7b;
+  font-size: 10px;
+  letter-spacing: 0.3px;
+}
+
+.weather-info-left .section-subtitle {
+  color: #a18d7b;
+  font-size: 10px;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+/* 第二欄：今日天氣 */
+.weather-info-right {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.weather-today-label {
+  font-weight: 600;
+  width: 100%;
+  margin-bottom: 10px;
+  color: #806b5a;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* 天氣圖示、溫度、描述垂直排列 */
+.weather-main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.weather-main-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #947b66;
+  flex-shrink: 0;
+}
+
+.weather-main-icon svg {
+  width: 34px;
+  height: 34px;
+  stroke-width: 1.35;
+}
+
+.weather-main-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-align: center;
+}
+
+.weather-temperature {
+  color: #806b5a;
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.weather-description {
+  margin-top: 0;
+  color: #947b66;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* 第三欄：詳細資訊 */
+.weather-info-third {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  text-align: right;
+}
+
+.weather-details {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  color: #947b66;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: right;
+  white-space: nowrap;
+}
+
+#weather-range {
+  margin-top: 4px;
+}
+
+/* 更新時間 */
+.weather-updated {
+  width: 100%;
+  margin-top: 3px;
+  color: #a18d7b;
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* 一週天氣 */
+.weekly-weather {
+  margin-top: 22px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(161, 141, 123, 0.22);
+}
+
+.weekly-weather-heading {
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  color: #806b5a;
+  font-size: 12px;
+  letter-spacing: 0.8px;
+}
+
+.weekly-weather-en {
+  color: #b5a393;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.weekly-weather-list {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  width: 100%;
+}
+
+.weekly-day {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.weekly-day-date {
+  color: #806b5a;
+  font-size: 10px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.weekly-day-name {
+  color: #a18d7b;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.weekly-day-icon {
+  height: 21px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #947b66;
+}
+
+.weekly-day-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.35;
+}
+
+.weekly-day-max {
+  color: #806b5a;
+  font-size: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.weekly-day-min {
+  color: #a18d7b;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.weekly-day-rain {
+  color: #a18d7b;
+  font-size: 9px;
+}
+
+.weekly-loading {
+  grid-column: 1/-1;
+  padding: 10px 0;
+  color: #a18d7b;
+  font-size: 10px;
+  text-align: center;
+}
+
+/* 手機版 */
+@media (max-width: 480px) {
+  .weather-section {
+    padding: 22px 12px 17px;
+  }
+
+  .weather-top-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .weather-info-left .section-title {
+    font-size: 16px;
+    letter-spacing: 0.5px;
+  }
+
+  #weather-date {
+    font-size: 13px;
+  }
+
+  #weather-weekday {
+    font-size: 9px;
+  }
+
+  .weather-info-left .section-subtitle {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+
+  .weather-today-label {
+    font-size: 11px;
+  }
+
+  .weather-main-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .weather-main-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .weather-temperature {
+    font-size: 26px;
+  }
+
+  .weather-description {
+    font-size: 10px;
+  }
+
+  .weather-details {
+    gap: 5px;
+    font-size: 9px;
+  }
+
+  .weather-updated {
+    font-size: 7px;
+  }
+
+  .weekly-weather-list {
+    gap: 1px;
+  }
+
+  .weekly-day {
+    gap: 7px;
+  }
+
+  .weekly-day-date {
+    font-size: 9px;
+  }
+
+  .weekly-day-name {
+    font-size: 8px;
+  }
+
+  .weekly-day-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .weekly-day-max,
+  .weekly-day-min {
+    font-size: 9px;
+  }
+
+  .weekly-day-rain {
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .weather-section {
+    padding: 22px 12px 17px;
+  }
+  .weather-current {
+    gap: 6px;
+  }
+  .weather-main {
+    gap: 8px;
+  }
+  .weather-main-icon {
+    width: 34px;
+    height: 34px;
+  }
+  .weather-main-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+  .weather-temperature {
+    font-size: 26px;
+  }
+  .weather-description {
+    font-size: 10px;
+  }
+  .weather-details {
+    gap: 5px;
+    font-size: 9px;
+  }
+  .weekly-weather-list {
+    gap: 1px;
+  }
+  .weekly-day {
+    gap: 7px;
+  }
+  .weekly-day-date {
+    font-size: 9px;
+  }
+  .weekly-day-name {
+    font-size: 8px;
+  }
+  .weekly-day-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+  .weekly-day-max,
+  .weekly-day-min {
+    font-size: 9px;
+  }
+  .weekly-day-rain {
+    font-size: 8px;
+  }
+}
+/* 手機版天氣：詳細資訊兩行排列 */
+@media (max-width: 480px) {
+  /* 上方：大阪天氣、今日天氣 */
+  .weather-top-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 8px;
+  }
+
+  /* 下方詳細資訊：四項橫向排列 */
+  .weather-info-third {
+    grid-column: 1 / -1;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    margin-top: 5px;
+  }
+
+  .weather-details {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 8px;
+    line-height: 1.5;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  #weather-range {
+    margin-top: 0;
+  }
+
+  /* 最終更新時間：與天氣資訊同一行 */
+  .weather-updated {
+    width: auto;
+    margin-top: 0;
+    font-size: 7px;
+    text-align: left;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+/* 降水機率文字 */
+.weather-precipitation {
+  color: #6b9bcb;
+}

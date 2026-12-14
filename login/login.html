@@ -1,0 +1,13 @@
+<dialog id="login" aria-labelledby="login-title">
+    <button type="button" class="dismiss" aria-label="閉じる" data-close>×</button>
+    <span class="access-label">WEN &amp; YUUKA</span>
+    <h2 id="login-title">ふたりの思い出</h2>
+    <p id="login-note">ふたりだけのアカウントでログイン</p>
+    <p class="session-tip">このタブではログイン状態が続きます。共用端末では使い終わったらログアウトしてください。</p>
+    <form id="sign-in" method="dialog">
+        <label>メールアドレス<input type="email" id="email" autocomplete="username" required></label>
+        <label>パスワード<input type="password" id="password" autocomplete="current-password" required></label>
+        <button class="access-btn" type="submit" id="submit-login">ログイン</button>
+    </form>
+    <p role="alert" id="login-error"></p>
+</dialog>

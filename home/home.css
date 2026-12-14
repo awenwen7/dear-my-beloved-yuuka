@@ -1,0 +1,69 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 0 20px 60px;
+  background: #fbf8f3;
+  color: #806b5a;
+  font-family: "Noto Serif JP", serif;
+  text-align: center;
+}
+.container {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding-top: 66px;
+}
+
+/* 首頁照片與標題 */
+.cover-photo {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  margin: 30px auto;
+}
+.site-title {
+  margin: 35px 0 12px;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  line-height: 1.6;
+}
+.subtitle {
+  margin: 8px 0;
+  color: #a18d7b;
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+.description {
+  margin: 15px 0 45px;
+  color: #a18d7b;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+footer {
+  margin-top: 65px;
+  color: #b5a393;
+  font-size: 11px;
+  letter-spacing: 1px;
+  line-height: 2;
+}
+/* 手機版 */
+@media (max-width: 480px) {
+  body {
+    padding: 0 15px 45px;
+  }
+  .cover-photo {
+    margin-top: 20px;
+  }
+  .site-title {
+    font-size: 23px;
+  }
+}
+[hidden] {
+  display: none !important;
+}

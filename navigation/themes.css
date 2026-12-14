@@ -1,0 +1,316 @@
+/* =========================================
+   SPLATOON RAIDERS NAVIGATION THEME
+========================================= */
+
+body[data-nav-theme="raiders"] {
+  --nav-bg: #f96611;
+  --nav-text: #1ddfce;
+  --nav-accent: #1ddfce;
+  --nav-blue: #2fb87f;
+
+  --menu-bg: #151515;
+  --menu-text: #f8f8f8;
+  --menu-muted: #b5b5b5;
+  --menu-border: #303030;
+  --menu-card: #242424;
+}
+
+/* TOP NAVIGATION */
+
+body[data-nav-theme="raiders"] .site-header {
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.35);
+}
+
+body[data-nav-theme="raiders"] .nav-button,
+body[data-nav-theme="raiders"] .language-button {
+  color: #ffffff;
+}
+/* LANGUAGE MENU */
+
+body[data-nav-theme="raiders"] .language-menu {
+  background: #151515;
+  border-color: #303030;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+}
+
+body[data-nav-theme="raiders"] .language-option {
+  color: #f8f8f8;
+}
+
+body[data-nav-theme="raiders"] .language-option:hover {
+  background: #242424;
+}
+
+body[data-nav-theme="raiders"] .language-check {
+  color: #1ddfce;
+}
+
+/* MENU OVERLAY */
+
+body[data-nav-theme="raiders"] .menu-overlay {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+/* SIDE MENU */
+
+body[data-nav-theme="raiders"] .side-menu {
+  background: #151515;
+  color: #f8f8f8;
+  box-shadow: 5px 0 24px rgba(0, 0, 0, 0.45);
+}
+
+body[data-nav-theme="raiders"] .menu-close {
+  color: #1ddfce;
+}
+
+body[data-nav-theme="raiders"] .menu-heading {
+  color: #1ddfce;
+}
+
+/* SOCIAL ICONS */
+
+body[data-nav-theme="raiders"] .menu-social-icon {
+  color: #1ddfce;
+}
+
+body[data-nav-theme="raiders"] .menu-social-icon.notion-icon {
+  border-color: #1ddfce;
+}
+
+/* MENU SECTIONS */
+
+body[data-nav-theme="raiders"] .menu-divider {
+  background: #303030;
+}
+
+body[data-nav-theme="raiders"] .menu-label {
+  color: #1ddfce;
+}
+
+body[data-nav-theme="raiders"] .menu-section.home-section .menu-section-title {
+  color: #1ddfce;
+}
+
+body[data-nav-theme="raiders"] .menu-section.memories-section .menu-section-title {
+  color: #f96611;
+}
+
+/* MENU LINKS */
+
+body[data-nav-theme="raiders"] .menu-link {
+  color: #f8f8f8;
+}
+
+body[data-nav-theme="raiders"] .menu-link:hover {
+  background: #242424;
+}
+
+body[data-nav-theme="raiders"] .menu-section.home-section .menu-link.active {
+  background: rgba(29, 223, 206, 0.12);
+  border-left-color: #1ddfce;
+}
+
+body[data-nav-theme="raiders"] .menu-section.memories-section .menu-link.active {
+  background: rgba(249, 102, 17, 0.13);
+  border-left-color: #f96611;
+}
+
+/* RAIDERS NAVIGATION - WHITE TITLES */
+
+body[data-nav-theme="raiders"] .nav-title {
+  color: #ffffff;
+}
+
+body[data-nav-theme="raiders"] .menu-heading {
+  color: #ffffff;
+}
+
+body[data-nav-theme="raiders"] .menu-label {
+  color: #ffffff;
+}
+
+/* RAIDERS SOCIAL ICON COLORS */
+
+/* Twitter：維持原本青色 */
+body[data-nav-theme="raiders"] .menu-social-icon:has(svg) {
+  color: #1ddfce;
+}
+
+/* YouTube：橘色 */
+body[data-nav-theme="raiders"] .menu-social-icon:has(svg):nth-child(2) {
+  color: #f96611;
+}
+
+/* GitHub：白色 */
+body[data-nav-theme="raiders"] .menu-social-icon:has(svg):nth-child(3) {
+  color: #ffffff;
+}
+/* =========================================
+   RAIDERS - MENU FONT
+========================================= */
+
+body[data-nav-theme="raiders"] .side-menu,
+body[data-nav-theme="raiders"] .side-menu * {
+  font-family: Arial, sans-serif;
+}
+/* =========================================
+   REANIMAL NAVIGATION THEME
+========================================= */
+
+body[data-nav-theme="reanimal"] {
+  --nav-bg: #000000;
+  --nav-text: #d41c2b;
+  --nav-accent: #d41c2b;
+  --nav-blue: #d41c2b;
+
+  --menu-bg: #000000;
+  --menu-text: #e5e8ec;
+  --menu-muted: #e5e8ec;
+  --menu-accent: #d41c2b;
+  --menu-border: #252525;
+  --menu-card: #161616;
+}
+
+/* =========================================
+   TOP NAVIGATION
+========================================= */
+
+body[data-nav-theme="reanimal"] .site-header {
+  background: #000000;
+  box-shadow: none;
+}
+
+body[data-nav-theme="reanimal"] .nav-title {
+  color: #d41c2b;
+  font-family: Arial, sans-serif;
+  font-weight: 900;
+}
+
+body[data-nav-theme="reanimal"] .nav-button,
+body[data-nav-theme="reanimal"] .language-button {
+  color: #d41c2b;
+}
+
+body[data-nav-theme="reanimal"] .nav-button:hover,
+body[data-nav-theme="reanimal"] .language-button:hover {
+  background: rgba(212, 28, 43, 0.12);
+}
+
+/* =========================================
+   LANGUAGE MENU
+========================================= */
+
+body[data-nav-theme="reanimal"] .language-menu {
+  background: #000000;
+  border-color: #252525;
+  box-shadow: none;
+}
+
+body[data-nav-theme="reanimal"] .language-option {
+  color: #d41c2b;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+}
+
+body[data-nav-theme="reanimal"] .language-option:hover {
+  background: rgba(212, 28, 43, 0.12);
+}
+
+body[data-nav-theme="reanimal"] .language-check {
+  color: #d41c2b;
+}
+
+/* =========================================
+   MENU OVERLAY
+========================================= */
+
+body[data-nav-theme="reanimal"] .menu-overlay {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+/* =========================================
+   SIDE MENU
+========================================= */
+
+body[data-nav-theme="reanimal"] .side-menu {
+  background: #000000;
+  color: #e5e8ec;
+  font-family: Arial, sans-serif;
+  box-shadow: none;
+}
+
+body[data-nav-theme="reanimal"] .menu-close {
+  color: #e5e8ec;
+  font-family: Arial, sans-serif;
+  font-weight: 900;
+}
+
+body[data-nav-theme="reanimal"] .menu-heading {
+  color: #d41c2b;
+  font-family: Arial, sans-serif;
+  font-weight: 900;
+}
+
+/* =========================================
+   SOCIAL ICONS
+========================================= */
+
+body[data-nav-theme="reanimal"] .menu-social-icon {
+  color: #e5e8ec;
+}
+
+body[data-nav-theme="reanimal"] .menu-social-icon.notion-icon {
+  color: #e5e8ec;
+  border-color: #e5e8ec;
+  font-family: Arial, sans-serif;
+  font-weight: 900;
+}
+
+/* =========================================
+   MENU DIVIDER
+========================================= */
+
+body[data-nav-theme="reanimal"] .menu-divider {
+  background: #252525;
+}
+
+/* =========================================
+   MENU TITLES
+========================================= */
+
+body[data-nav-theme="reanimal"] .menu-label,
+body[data-nav-theme="reanimal"] .menu-section-title,
+body[data-nav-theme="reanimal"] .menu-section.home-section .menu-section-title,
+body[data-nav-theme="reanimal"] .menu-section.memories-section .menu-section-title {
+  color: #d41c2b;
+  font-family: Arial, sans-serif;
+  font-weight: 900;
+}
+
+/* =========================================
+   MENU LINKS
+========================================= */
+
+body[data-nav-theme="reanimal"] .menu-link {
+  color: #e5e8ec;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+}
+
+body[data-nav-theme="reanimal"] .menu-link:hover {
+  color: #e5e8ec;
+  background: #161616;
+}
+
+/* =========================================
+   ACTIVE MENU LINKS
+========================================= */
+
+body[data-nav-theme="reanimal"] .menu-link.active,
+body[data-nav-theme="reanimal"] .menu-section.home-section .menu-link.active,
+body[data-nav-theme="reanimal"] .menu-section.memories-section .menu-link.active {
+  color: #e5e8ec;
+  background: #161616;
+  border-left-color: #d41c2b;
+  font-weight: 700;
+}

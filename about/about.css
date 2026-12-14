@@ -1,0 +1,14 @@
+.about-modal-overlay,
+.about-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+}
+.about-modal-content {
+  inset: 0;
+  margin: auto;
+  width: min(560px, 90vw);
+  height: fit-content;
+  z-index: 3001;
+  line-height: 1.85;
+}

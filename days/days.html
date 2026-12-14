@@ -1,0 +1,28 @@
+<!-- 倒數工具 -->
+<section id="our-days" aria-label="ふたりの時間">
+    <div class="access-row">
+        <div><span class="access-label">OUR DAYS</span>
+        <p id="access-text">ふたりの時間と、思い出の記録</p></div>
+        <button class="access-btn" id="open-login"><i data-lucide="lock-keyhole"></i>ログイン</button>
+
+    </div>
+    <p role="status" id="notice"></p>
+</section>
+<section class="countdown-grid" id="counters" hidden>
+    <div class="countdown-card">
+        <div class="countdown-label">次のデートまで</div>
+        <div class="countdown-number" id="date-countdown">--</div>
+        <div class="countdown-unit">DAYS</div>
+    </div>
+
+    <div class="countdown-card">
+        <div class="countdown-label">優花と出会った日</div>
+        <div class="meeting-time-grid">
+            <div class="meeting-time-item"><div class="meeting-time-number" id="meeting-days">--</div><div class="meeting-time-label">DAYS</div></div>
+            <div class="meeting-time-item"><div class="meeting-time-number" id="meeting-hours">00</div><div class="meeting-time-label">HOURS</div></div>
+            <div class="meeting-time-item"><div class="meeting-time-number" id="meeting-minutes">00</div><div class="meeting-time-label">MINUTES</div></div>
+            <div class="meeting-time-item"><div class="meeting-time-number" id="meeting-seconds">00</div><div class="meeting-time-label">SECONDS</div></div>
+        </div>
+        <div class="meeting-footer" id="meeting-footer"></div>
+    </div>
+</section>

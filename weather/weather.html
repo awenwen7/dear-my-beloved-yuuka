@@ -1,0 +1,78 @@
+<!-- 大阪天氣 -->
+<section class="weather-section" id="osaka-weather">
+
+    <div class="weather-top-layout">
+
+        <!-- 第一欄：日期與地點 -->
+        <div class="weather-info-left">
+
+            <div class="section-title">大阪の天気</div>
+
+            <div class="weather-date">
+                <div id="weather-date">----</div>
+                <div id="weather-weekday">----</div>
+            </div>
+
+            <div class="section-subtitle">
+                大阪府 │ 東大阪市
+            </div>
+
+        </div>
+
+        <!-- 第二欄：今日天氣 -->
+        <div class="weather-info-right">
+
+            <div class="weather-today-label">今日の天気</div>
+
+            <div class="weather-main">
+
+                <div id="weather-icon" class="weather-main-icon">
+                    <i data-lucide="cloud-sun"></i>
+                </div>
+
+                <div class="weather-main-info">
+                    <div id="weather-temperature" class="weather-temperature">--°C</div>
+                    <div id="weather-description" class="weather-description">
+                        天気を読み込み中...
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- 第三欄：詳細資訊 -->
+        <div class="weather-info-third">
+
+            <div class="weather-details">
+                <div id="weather-feels">体感 --°C</div>
+                <div id="weather-humidity">湿度 --%</div>
+                <div id="weather-wind">風速 -- km/h</div>
+                <div id="weather-range">最高 --° ／ 最低 --°</div>
+            </div>
+
+            <div class="weather-updated" id="weather-updated">
+                最終更新 --:--（日本時間）
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- 一週間の天気 -->
+    <div class="weekly-weather">
+
+        <div class="weekly-weather-heading">
+            <span>一週間の天気</span>
+            <span class="weekly-weather-en">WEEKLY</span>
+        </div>
+
+        <div id="weekly-weather-list" class="weekly-weather-list">
+            <div class="weekly-loading">
+                天気予報を読み込み中...
+            </div>
+        </div>
+
+    </div>
+
+</section>

@@ -1,0 +1,124 @@
+.access-row,
+.journal-tools {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.access-label {
+  font:
+    600 11px/1.5 Georgia,
+    serif;
+  letter-spacing: 0.21em;
+  color: #856652;
+}
+#our-days button,
+dialog button {
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  color: #735845;
+  background: none;
+  border: 0;
+  min-height: 42px;
+}
+#our-days .access-btn,
+dialog .access-btn {
+  display: inline-flex;
+  gap: 7px;
+  justify-content: center;
+  align-items: center;
+  white-space: nowrap;
+  padding: 10px 19px;
+  border-radius: 30px;
+  background: #806653;
+  color: #fff;
+}
+.access-btn svg {
+  width: 15px;
+  height: 15px;
+}
+button:disabled {
+  opacity: 0.62;
+  cursor: wait;
+}
+#our-days .access-btn:hover,
+dialog .access-btn:hover {
+  background: #685242;
+}
+dialog,
+.about-modal-content {
+  box-sizing: border-box;
+  position: fixed;
+  border: 1px solid #e4d6c9;
+  background: #fbf8f3;
+  color: #705845;
+  border-radius: 20px;
+  width: min(410px, 92vw);
+  max-height: 87dvh;
+  overflow: auto;
+  padding: 34px 28px;
+  box-shadow: 0 15px 75px #39241620;
+  overscroll-behavior: contain;
+}
+dialog::backdrop,
+.about-modal-overlay {
+  background: #39241666;
+  backdrop-filter: blur(4px);
+}
+dialog h2 {
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  margin: 10px auto;
+}
+dialog p,
+#notice {
+  font-size: 14px;
+  line-height: 1.8;
+}
+dialog p:empty,
+#notice:empty {
+  display: none;
+}
+dialog .dismiss,
+.about-modal-close {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 42px;
+  font:
+    24px Georgia,
+    serif;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+dialog label {
+  display: block;
+  text-align: left;
+  font-size: 14px;
+  margin: 18px 0;
+}
+dialog input,
+dialog textarea {
+  box-sizing: border-box;
+  line-height: 1.5;
+  font-family: inherit;
+  font-size: 16px;
+  border: 1px solid #d7c4b7;
+  border-radius: 9px;
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  color: #573c2d;
+  background: white;
+}
+dialog textarea {
+  resize: vertical;
+}
+@media (max-width: 480px) {
+  dialog {
+    padding: 30px 19px;
+  }
+}
