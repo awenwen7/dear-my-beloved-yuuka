@@ -1,15 +1,20 @@
-import { lookup, keyBytes, source, restoreBook, storeBook } from "./private-book.js";
+import { lookup, keyBytes, source, restoreBook, storeBook } from "./private-book.js?v=v36";
 
 export function openBook(api, signal, frame) {
   const el = (id) => document.getElementById(id);
   const intro = el("book-intro"),
     form = el("import-book"),
     code = el("old-book-code"),
+    archive = el("book-file"),
     submit = el("import-submit"),
     status = el("book-status"),
     retry = el("book-retry"),
     full = el("full-book");
   let encrypted;
+  archive.onchange = () => {
+    encrypted = null;
+    status.textContent = "";
+  };
   function error() {
     if (signal.aborted) return;
     status.textContent = "ノートを開けませんでした。接続を確認してください。";
@@ -19,7 +24,7 @@ export function openBook(api, signal, frame) {
     status.textContent = "ノートを確認中… " + Math.floor((100 * done) / total) + "%";
   }
   async function payload() {
-    if (!encrypted) encrypted = await source(signal);
+    if (!encrypted) encrypted = await source(signal, archive.files[0]);
     signal.throwIfAborted();
     return encrypted;
   }
@@ -65,7 +70,7 @@ export function openBook(api, signal, frame) {
       { once: true },
     );
     window.addEventListener("message", send, { signal });
-    frame.src = "notebook/index.html";
+    frame.src = "notebook/index.html?v=v36";
   }
   async function open() {
     retry.hidden = form.hidden = true;
@@ -92,7 +97,7 @@ export function openBook(api, signal, frame) {
   form.onsubmit = async (e) => {
     e.preventDefault();
     if (submit.disabled) return;
-    code.disabled = submit.disabled = true;
+    archive.disabled = code.disabled = submit.disabled = true;
     status.textContent = "以前のノートを確認しています…";
     let raw;
     try {
@@ -104,7 +109,16 @@ export function openBook(api, signal, frame) {
         ["deriveBits"],
       );
       code.value = "";
-      const bytes = await payload();
+      let bytes;
+      try {
+        bytes = await payload();
+      } catch {
+        if (!signal.aborted)
+          status.textContent = archive.files.length
+            ? "V36 の ZIP または中の little-things.html を選んでください。請確認檔案版本，或先解壓縮再選取 HTML。"
+            : "以前のノートを取得できませんでした。請選取 V36 的 ZIP 或 HTML 再試一次。";
+        return;
+      }
       raw = new Uint8Array(
         await crypto.subtle.deriveBits(
           {
@@ -126,6 +140,7 @@ export function openBook(api, signal, frame) {
       }
       signal.throwIfAborted();
       await storeBook(api, bytes, raw, progress);
+      archive.value = "";
       form.hidden = true;
       display(html);
     } catch {
@@ -134,7 +149,7 @@ export function openBook(api, signal, frame) {
     } finally {
       raw?.fill(0);
       code.value = "";
-      code.disabled = submit.disabled = false;
+      archive.disabled = code.disabled = submit.disabled = false;
     }
   };
   retry.onclick = open;

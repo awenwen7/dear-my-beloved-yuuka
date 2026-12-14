@@ -154,7 +154,7 @@ onMembership(async (api, signal) => {
   try {
     const module =
       category === "little-things"
-        ? await import("./little-things/editor.js?v=book1")
+        ? await import("./little-things/editor.js?v=v36")
         : await import("./entries.js?v=book1");
     active();
     editor = module.start({ save, upload, image, signal, category, api });

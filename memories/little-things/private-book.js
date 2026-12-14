@@ -18,14 +18,57 @@ async function verified(bytes) {
     throw new Error("Edition mismatch");
   return bytes;
 }
-export async function source(signal) {
+// V36 contains one deflated little-things.html with a known length.
+// Limit both input and inflated bytes and verify the pinned payload below.
+async function localSource(file) {
+  const limit = 12_000_000;
+  if (file.size > limit || file.size < 30) throw new Error("Invalid size");
+  if (/\.html$/i.test(file.name)) return file.text();
+  const header = new DataView(await file.slice(0, 30).arrayBuffer());
+  const packed = header.getUint32(18, true);
+  const length = header.getUint32(22, true);
+  const start = 30 + header.getUint16(26, true) + header.getUint16(28, true);
+  if (
+    header.getUint32(0, true) !== 0x04034b50 ||
+    header.getUint16(8, true) !== 8 ||
+    !length ||
+    length > limit ||
+    !packed ||
+    start + packed > file.size
+  )
+    throw new Error("Unexpected archive");
+  const stream = file
+    .slice(start, start + packed)
+    .stream()
+    .pipeThrough(new DecompressionStream("deflate-raw"));
+  const reader = stream.getReader();
+  const output = new Uint8Array(length);
+  let offset = 0;
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      output.set(value, offset);
+      offset += value.byteLength;
+    }
+  } finally {
+    await reader.cancel();
+  }
+  if (offset !== length) throw new Error("Incomplete archive");
+  return new TextDecoder().decode(output);
+}
+async function remoteSource(signal) {
   const res = await fetch("/forever-my-beloved-yuuka/little-things.html", {
     credentials: "omit",
     signal,
     redirect: "error",
   });
   if (!res.ok) throw new Error("Unable to read original");
-  const html = await res.text();
+  return res.text();
+}
+export async function source(signal, file) {
+  const html = await (file ? localSource(file) : remoteSource(signal));
+  signal.throwIfAborted();
   // Treat the old file as data; do not execute code from the download.
   const fields = Array.from(html.matchAll(/decode\('([A-Za-z0-9+/=]+)'\)/g), (m) => atob(m[1]));
   if (fields.length !== 3 || fields[0].length !== 16 || fields[1].length !== 12)

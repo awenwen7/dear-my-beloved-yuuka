@@ -1,6 +1,7 @@
 // 以固定的紙張座標繪圖，手機、桌面及匯出使用同一個版面。
-export const W = 1200,
-  H = 1500;
+export const W = 1200;
+// Original saved collages stay 4:5. V36 sheets use the mobile notebook's 482 × 693 ratio.
+export const heightFor = (doc) => (doc.layout === "v36" ? Math.round((W * 693) / 482) : 1500);
 export const names = {
   photo: "写真",
   note: "メモ",
@@ -9,10 +10,12 @@ export const names = {
   flower: "花束",
   star: "星",
   stamp: "切手",
+  clip: "クリップ",
 };
 const papers = ["#fffcf4", "#f8e5e3", "#e7eee4", "#dfedf3"];
 export function paint(canvas, doc, images, selected = -1) {
   const c = canvas.getContext("2d");
+  const H = heightFor(doc);
   c.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
   const rect = (color, x, y, w, h) => {
     c.fillStyle = color;
@@ -22,9 +25,34 @@ export function paint(canvas, doc, images, selected = -1) {
     c.fillStyle = color;
     c.fill(new Path2D(d));
   };
-  rect((!doc.paper && doc.stock?.paper) || papers[doc.paper] || papers[0], 0, 0, W, H);
-  if (!doc.paper && !doc.stock)
-    for (let y = 20; y < H; y += 40) for (let x = 20; x < W; x += 40) rect("#b5987c55", x, y, 3, 3);
+  const notebook = doc.layout === "v36";
+  if (notebook) {
+    rect(doc.paper ? papers[doc.paper] || "#f3eee4" : "#f3eee4", 0, 0, W, H);
+    const grid = (18 * W) / 482;
+    for (let x = grid; x < W; x += grid) rect("#a58e7930", x - 2, 0, 2, H);
+    for (let y = H - grid; y > 0; y -= grid) rect("#a58e7930", 0, y, W, 2);
+    const shade = c.createLinearGradient(0, 0, W, 0);
+    shade.addColorStop(0, "#9b85692a");
+    shade.addColorStop(0.06, "#9b856900");
+    shade.addColorStop(0.94, "#9b856900");
+    shade.addColorStop(1, "#9b85692a");
+    rect(shade, 0, 0, W, H);
+    rect("#b5a28d", 85, 145, W - 170, 2);
+    c.save();
+    c.fillStyle = "#514039";
+    c.font = "28px monospace";
+    c.letterSpacing = "4px";
+    c.fillText(doc.title.trim() || "LITTLE THINGS", 85, 118, W - 310);
+    c.fillStyle = "#927d6c";
+    c.textAlign = "right";
+    c.fillText("W & Y", W - 50, H - 32);
+    c.restore();
+  } else {
+    rect((!doc.paper && doc.stock?.paper) || papers[doc.paper] || papers[0], 0, 0, W, H);
+    if (!doc.paper && !doc.stock)
+      for (let y = 20; y < H; y += 40)
+        for (let x = 20; x < W; x += 40) rect("#b5987c55", x, y, 3, 3);
+  }
   const bounds = [];
   doc.layers.forEach((layer, index) => {
     const { kind, x, y, size, angle } = layer;
@@ -78,6 +106,30 @@ export function paint(canvas, doc, images, selected = -1) {
         for (let i = -170; i < 170; i += 32) rect("#fff6e354", i, -42, 13, h);
         for (let i = -37; i < 42; i += 32) rect("#fff6e354", -w / 2, i, w, 13);
         break;
+      case "clip": {
+        w = 104;
+        h = 240;
+        const wire = new Path2D(
+          "M-45 35V-70C-45 -128 45 -128 45 -70V76C45 124 -21 124 -21 76V-66C-21 -95 20 -95 20 -66V44",
+        );
+        c.lineCap = "round";
+        c.shadowColor = "#493a3355";
+        c.shadowBlur = 6;
+        c.shadowOffsetY = 6;
+        c.strokeStyle = "#756c63";
+        c.lineWidth = 13;
+        c.stroke(wire);
+        c.shadowColor = "transparent";
+        c.strokeStyle = "#d1c7b8";
+        c.lineWidth = 9;
+        c.stroke(wire);
+        c.translate(-2, -2);
+        c.strokeStyle = "#fffdf0";
+        c.lineWidth = 3;
+        c.stroke(wire);
+        c.translate(2, 2);
+        break;
+      }
       case "heart":
         shape(
           "#b8585c",

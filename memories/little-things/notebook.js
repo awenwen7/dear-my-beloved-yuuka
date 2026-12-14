@@ -1,5 +1,5 @@
-import { openBook } from "./open-book.js";
-export function notebook(api, signal, onPaper) {
+import { openBook } from "./open-book.js?v=v36";
+export function notebook(api, signal) {
   const el = (id) => document.getElementById(id);
   const frame = el("original"),
     full = el("full-book"),
@@ -32,20 +32,6 @@ export function notebook(api, signal, onPaper) {
     if (scroll) tabs.scrollIntoView({ block: "start" });
   }
   for (const button of tabs.querySelectorAll("button")) button.onclick = () => show(button.id);
-  window.addEventListener(
-    "message",
-    (event) => {
-      if (event.source !== frame.contentWindow || event.origin !== "null") return;
-      const msg = event.data;
-      if (
-        msg?.type !== "notebook-paper" ||
-        ![msg.ink, msg.paper].every((v) => /^#[0-9a-f]{6}$/i.test(v))
-      )
-        return;
-      onPaper({ ink: msg.ink, paper: msg.paper, sans: msg.sans === true });
-    },
-    { signal },
-  );
   show("read-book", false);
   openBook(api, signal, frame);
   return show;

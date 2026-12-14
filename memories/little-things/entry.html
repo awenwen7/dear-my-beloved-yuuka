@@ -9,7 +9,8 @@
     <form id="import-book" hidden autocomplete="off">
       <h2>以前のノートを引き継ぐ</h2>
       <p>初回のみ、以前のノートのパスワードが必要です。<br>移行後はふたりとも会員ログインだけで開けます。</p>
-      <p lang="zh-Hant">首次匯入只需一人輸入一次舊筆記密碼。匯入時會從舊站讀取原稿，把加密檔和筆記專用金鑰存入雙人私人資料庫。密碼只用於本機解鎖，請保持頁面開啟直到匯入完成。</p>
+      <p lang="zh-Hant">首次匯入只需一人輸入一次舊筆記密碼。可直接選取 V36 的 ZIP 或 HTML，留空就從舊站讀取。密碼只在本機使用，加密原稿和筆記專用金鑰會存入雙人私人資料庫。請保持頁面開啟直到匯入完成。</p>
+      <label>V36 のファイル（任意・選填）<input type="file" id="book-file" accept=".zip,.html,application/zip,text/html"></label>
       <label>以前のノートのパスワード<input type="password" id="old-book-code" inputmode="numeric" autocomplete="off" required></label>
       <button class="primary" id="import-submit">引き継ぐ・匯入原筆記</button>
     </form>
@@ -36,18 +37,18 @@
   <div id="stamps" hidden>
     <button data-kind="flower">花束</button><button data-kind="heart">ハート</button>
     <button data-kind="tape">テープ</button><button data-kind="star">星</button>
-    <button data-kind="stamp">切手</button>
+    <button data-kind="clip">クリップ</button><button data-kind="stamp">切手</button>
   </div>
   <div class="desk">
     <div class="canvas-area">
-      <canvas id="sheet" width="1200" height="1500" tabindex="0" aria-label="コラージュ。素材をドラッグして移動。矢印キーでも移動できます。"></canvas>
+      <div class="binder-paper"><canvas id="sheet" width="1200" height="1725" tabindex="0" aria-label="コラージュ。素材をドラッグして移動。矢印キーでも移動できます。"></canvas></div>
       <p>素材をタップして選択 ・ ドラッグして移動</p>
     </div>
     <div class="inspector">
       <label class="caption">レイヤー<select id="layers"></select></label>
       <label class="caption" id="writing" hidden>メモ<textarea rows="2" id="note" maxlength="220" placeholder="思い出をここに…"></textarea></label>
       <div class="swatches" id="inks" hidden>
-        <button data-ink="#60463d" aria-label="こげ茶"></button><button data-ink="#a94856" aria-label="紅色"></button>
+        <button data-ink="#514039" aria-label="こげ茶"></button><button data-ink="#a94856" aria-label="紅色"></button>
         <button data-ink="#365d54" aria-label="深緑"></button><button data-ink="#ffffff" aria-label="白"></button>
       </div>
       <label class="slider">大きさ<input id="scale" type="range" min="12" max="220" value="100"><output id="zoom"></output></label>

@@ -1,5 +1,5 @@
 .book {
-  max-width: 940px;
+  max-width: 1150px;
   --sage: #546d60;
 }
 .mast {
@@ -303,20 +303,23 @@
 #book-tabs {
   display: flex;
   justify-content: center;
-  gap: 6px;
-  padding: 0 0 16px;
+  gap: 3px;
+  padding: 16px 0 0;
+  background: #383434;
   scroll-margin-top: 56px;
 }
 #book-tabs button {
   font-size: 13px;
   padding: 8px 12px;
-  border: 1px solid #e1cbb9;
-  color: #73564a;
+  border: 0;
+  border-radius: 7px 7px 0 0;
+  background: #d9b5a7;
+  color: #63483e;
 }
 #book-tabs [aria-pressed="true"] {
-  color: #fffaf2;
-  background: #80665b;
-  border-color: #80665b;
+  color: #514039;
+  background: #f4efe5;
+  font-weight: bold;
 }
 #original {
   display: block;
@@ -352,18 +355,15 @@ body.reading {
   font-size: 12px;
 }
 #studio {
-  background: #f7e6d6;
-  color: #665047;
-  --ink: #665047;
+  background: #f4efe5;
+  color: #514039;
+  --ink: #514039;
   --berry: #80665b;
   --line: #d5b9a6;
   --sage: #80665b;
   padding: clamp(10px, 2vw, 24px);
-  border: 1px solid #d5b9a6;
-  box-shadow:
-    5px 7px #a68076,
-    0 16px 30px #49312820;
-  margin: 0 4px 24px 0;
+  box-shadow: 0 14px 30px #49312820;
+  margin-bottom: 24px;
 }
 #studio .studio-head {
   border: 0;
@@ -372,25 +372,68 @@ body.reading {
   background: #fffaf3;
 }
 #studio .canvas-area {
-  background: #383434;
-  border-radius: 2px;
+  background: #d7b88d;
+  border-radius: 12px 9px 9px 12px;
+  box-shadow:
+    inset 0 0 9px #80604077,
+    0 12px 25px #30232233;
+  padding: 16px 16px 0 24px;
+  width: 100%;
+  max-width: 530px;
+  justify-self: center;
 }
 #studio .canvas-area p {
-  color: #f7e6d6;
+  color: #514039;
 }
 #studio .inspector {
   background: #fffaf3;
   border-radius: 2px;
+  box-shadow: 2px 3px 5px #5c483c22;
 }
 #studio .studio-head button,
 #studio .privacy {
   color: #665047;
 }
 #studio #sheet {
-  box-shadow: 4px 5px #a68076;
+  box-shadow: 2px 3px 5px #5c483c55;
+  outline: 1px solid #d9cdbb;
+}
+.binder-paper {
+  position: relative;
+}
+.binder-paper::before {
+  content: "";
+  position: absolute;
+  inset: 8% auto 8% -22px;
+  width: 40px;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 18px 5px at center,
+      transparent 64%,
+      #f7f6ee 68%,
+      #94928b 87%,
+      #544f49 97%,
+      transparent 100%
+    ),
+    radial-gradient(circle 6px at 83% 50%, #5a483a 65%, #e2d9c9 78%, transparent 100%);
+  background-size: 100% 16.66667%;
+  filter: drop-shadow(0 2px 1px #4a382970);
+}
+@media (max-width: 700px) {
+  #studio .canvas-area {
+    margin-inline: auto;
+    padding: 10px 9px 0 19px;
+  }
+  .binder-paper::before {
+    left: -19px;
+    width: 36px;
+  }
 }
 @media (max-width: 600px) {
-  #notebook:not(.expanded) {
+  #notebook:not(.expanded),
+  #book-tabs,
+  #studio {
     margin-inline: -15px;
   }
   #book-tabs button {

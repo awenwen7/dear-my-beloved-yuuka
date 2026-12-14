@@ -1,37 +1,30 @@
-// Read only presentation values from the opened book. Nothing is sent to a server.
+// The sandbox receives only the verified document, never a member session or book key.
 (() => {
-  const hex = (color) => {
-    const parts = /^rgb\((\d+), (\d+), (\d+)\)$/.exec(color);
-    if (!parts) return null;
-    return (
-      "#" +
-      parts
-        .slice(1)
-        .map((n) => Number(n).toString(16).padStart(2, "0"))
-        .join("")
-    );
-  };
-  function sample() {
-    const sheet = document
-      .elementsFromPoint(innerWidth * 0.45, innerHeight * 0.49)
-      .filter(
-        (node) => node.offsetWidth > innerWidth * 0.22 && node.offsetHeight > innerHeight * 0.35,
-      );
-    let paper;
-    for (const node of sheet) {
-      const style = getComputedStyle(node);
-      paper = hex(style.backgroundColor);
-      if (paper) break;
-    }
-    const font = getComputedStyle(document.querySelector("article p, main p, p") || document.body);
-    const ink = hex(font.color);
-    if (paper && ink && paper !== ink)
-      parent.postMessage(
-        { type: "notebook-paper", paper, ink, sans: font.fontFamily.includes("sans-serif") },
-        "*",
+  function prepare(html) {
+    // The new site's navigation is already outside this frame. V36's mobile
+    // layout rewrites CSS rules, then normally reloads the entire site to undo
+    // those changes. In the sandbox restore just the affected styles instead.
+    return html
+      .replace('<link rel="stylesheet" href="css/navigation.css">', "")
+      .replace('<script src="js/navigation.js"></script>', "")
+      .replace("if(!mq.matches){location.reload();return}update()", "if(innerWidth) fitPage()")
+      .replace(
+        "setup();new MutationObserver",
+        `
+        const originalStyles = Array.from(document.querySelectorAll("style"));
+        let mobile = mq.matches;
+        function fitPage() {
+          if (mobile !== mq.matches) {
+            mobile = mq.matches;
+            if (mobile) setup();
+            else for (const style of originalStyles) style.textContent = style.textContent;
+          }
+          update();
+        }
+        setup();new MutationObserver`,
       );
   }
-  // The parent sends the verified, original HTML once, never its key or any session data.
+
   addEventListener("message", function receive(event) {
     if (
       event.source !== parent ||
@@ -42,10 +35,8 @@
       return;
     removeEventListener("message", receive);
     document.open();
-    document.write(event.data.html);
+    document.write(prepare(event.data.html));
     document.close();
-    requestAnimationFrame(sample);
-    addEventListener("click", () => setTimeout(sample, 650));
   });
   if (parent !== window) parent.postMessage({ type: "reader-ready" }, location.origin);
 })();

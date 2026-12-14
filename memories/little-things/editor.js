@@ -1,5 +1,5 @@
-import { W, H, names, paint, hit } from "./draw.js?v=book1";
-import { notebook } from "./notebook.js";
+import { W, heightFor, names, paint, hit } from "./draw.js?v=v36";
+import { notebook } from "./notebook.js?v=v36";
 const clamp = (n, max) => Math.max(0, Math.min(n, max));
 const valid = (data) =>
   data?.format === "little-1" &&
@@ -15,7 +15,7 @@ const valid = (data) =>
       l.x >= 0 &&
       l.x <= W &&
       l.y >= 0 &&
-      l.y <= H &&
+      l.y <= heightFor(data) &&
       l.size >= 12 &&
       l.size <= 220 &&
       Math.abs(l.angle) <= 180 &&
@@ -23,7 +23,7 @@ const valid = (data) =>
       (l.kind !== "note" ||
         (typeof l.text === "string" && l.text.length <= 220 && /^#[a-f0-9]{6}$/i.test(l.color))),
   );
-function create(kind, x = W / 2, y = H / 2, size = 100, angle = 0) {
+function create(kind, x, y, size = 100, angle = 0) {
   const item = { kind, x, y, size, angle };
   if (kind === "note") Object.assign(item, { text: "", color: "#60463d" });
   return item;
@@ -31,12 +31,13 @@ function create(kind, x = W / 2, y = H / 2, size = 100, angle = 0) {
 function fresh() {
   return {
     format: "little-1",
+    layout: "v36",
     title: "",
     paper: 0,
     layers: [
-      create("stamp", 1015, 192, 85, 8),
-      create("flower", 175, 1290, 105, 16),
-      create("tape", 270, 150, 98, -12),
+      create("clip", 1040, 172, 94, 10),
+      create("flower", 175, 1480, 105, 16),
+      create("tape", 270, 242, 98, -12),
     ],
   };
 }
@@ -89,6 +90,7 @@ export function start({ save, upload, image, signal, api }) {
   const changed = () => baseline !== serialize();
   const discard = () => !changed() || confirm("保存していない変更を破棄しますか？");
   const draw = () => {
+    if (canvas.height !== heightFor(doc)) canvas.height = heightFor(doc);
     bounds = paint(canvas, doc, images, selected);
   };
   const say = (s) => (message.textContent = s);
@@ -187,30 +189,17 @@ export function start({ save, upload, image, signal, api }) {
     say("");
     show("write-page");
   }
-  let stationery;
-  function newSheet() {
-    const paper = fresh();
-    if (stationery) paper.stock = { ...stationery };
-    return paper;
-  }
-  const show = notebook(api, signal, (stock) => {
-    stationery = stock;
-    // A page already in progress always retains the paper on which it was started.
-    if (!id && !changed() && !history.length) {
-      doc.stock = { ...stock };
-      baseline = serialize();
-      controls();
-    }
-  });
+  const show = notebook(api, signal);
   el("new-page").onclick = () => {
-    if (discard()) reset(newSheet(), null);
+    if (discard()) reset(fresh(), null);
   };
   function add(kind, src, file) {
     if (doc.layers.length >= 16) return say("素材は16個までです。");
     record();
     const shift = ((doc.layers.length - 3) % 6) * 42;
-    const item = create(kind, W / 2 + shift, H / 2 + shift);
-    if (kind === "note" && doc.stock) item.color = doc.stock.ink;
+    const item = create(kind, W / 2 + shift, heightFor(doc) / 2 + shift);
+    if (kind === "note")
+      item.color = doc.layout === "v36" ? "#514039" : doc.stock?.ink || item.color;
     if (src) {
       item.src = src;
       images.set(src, file.preview);
@@ -330,7 +319,10 @@ export function start({ save, upload, image, signal, api }) {
   }
   const point = (e) => {
     const r = canvas.getBoundingClientRect();
-    return { x: ((e.clientX - r.left) * W) / r.width, y: ((e.clientY - r.top) * H) / r.height };
+    return {
+      x: ((e.clientX - r.left) * W) / r.width,
+      y: ((e.clientY - r.top) * canvas.height) / r.height,
+    };
   };
   canvas.onpointerdown = (e) => {
     if (drag || e.button !== 0) return;
@@ -346,7 +338,7 @@ export function start({ save, upload, image, signal, api }) {
     if (drag?.pointer !== e.pointerId || !layer()) return;
     const p = point(e);
     layer().x = clamp(Math.round(p.x - drag.dx), W);
-    layer().y = clamp(Math.round(p.y - drag.dy), H);
+    layer().y = clamp(Math.round(p.y - drag.dy), canvas.height);
     draw();
   };
   canvas.onlostpointercapture = (e) => {
@@ -362,7 +354,7 @@ export function start({ save, upload, image, signal, api }) {
     const l = layer(),
       step = e.shiftKey ? 30 : 5;
     l.x = clamp(l.x + step * ((e.key === "ArrowRight") - (e.key === "ArrowLeft")), W);
-    l.y = clamp(l.y + step * ((e.key === "ArrowDown") - (e.key === "ArrowUp")), H);
+    l.y = clamp(l.y + step * ((e.key === "ArrowDown") - (e.key === "ArrowUp")), canvas.height);
     controls();
   };
   function ready() {
@@ -395,7 +387,7 @@ export function start({ save, upload, image, signal, api }) {
       }
       await save(id, JSON.stringify(data));
       signal.throwIfAborted();
-      reset(newSheet(), null);
+      reset(fresh(), null);
       say("保存しました。下の記録から編集できます。");
       show("read-album");
     } catch {
@@ -408,7 +400,7 @@ export function start({ save, upload, image, signal, api }) {
     if (!ready()) return;
     const out = document.createElement("canvas");
     out.width = W;
-    out.height = H;
+    out.height = heightFor(doc);
     paint(out, doc, images);
     const safe = document.createElement("span");
     safe.textContent = doc.title || "小さな日常";
@@ -438,7 +430,7 @@ export function start({ save, upload, image, signal, api }) {
         edit = document.createElement("button");
       heading.textContent = data.title || "小さな日常";
       view.width = 720;
-      view.height = 900;
+      view.height = Math.round((view.width * heightFor(data)) / W);
       view.setAttribute("aria-label", heading.textContent);
       edit.textContent = "読み込み中…";
       edit.disabled = true;
