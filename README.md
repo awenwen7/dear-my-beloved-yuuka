@@ -1,4 +1,6 @@
-# Wen & Yuuka
+# Dear My Beloved Yuuka
+
+`dear-my-beloved-yuuka`
 
 ふたりの大切な思い出を、ひとつずつ。
 
