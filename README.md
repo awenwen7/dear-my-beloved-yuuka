@@ -16,7 +16,9 @@
 | [大阪天氣](weather/) | [HTML](weather/weather.html) | [CSS](weather/weather.css) | [JS](weather/weather.js) |
 | [會員登入](login/) | [HTML](login/login.html) | [CSS](login/login.css) | [JS](login/login.js) |
 | [會員資料與頭像](account/) | [HTML](account/account.html) | [CSS](account/account.css) | [JS](account/account.js) |
-| [回憶列表與編輯視窗](memories/) | [HTML](memories/memories.html) | [CSS](memories/memories.css) | [JS](memories/memories.js) |
+| [首頁回憶卡片](memories/) | [HTML](memories/categories.html) | [CSS](memories/memories.css) | [連結](navigation/navigation.html) |
+| [私人分頁](memories/) | [HTML](memories/page.html) | [CSS](memories/page.css) | [列表](memories/page.js) · [表單](memories/entries.js) |
+| [小日常拼貼](memories/little-things/) | [HTML](memories/little-things/entry.html) | [CSS](memories/little-things/editor.css) | [編輯](memories/little-things/editor.js) · [繪圖](memories/little-things/draw.js) |
 
 - **換首頁照片**　用同名的 PNG 取代 [home/cover.png](home/cover.png)。如果改用其他檔名，請一併更新 [首頁 HTML](home/home.html) 的圖片路徑。
 - **改播放清單**　歌曲放在 [audio](player/audio/)，封面放在 [covers](player/covers/)。歌名、順序和檔案路徑都在 [player.js](player/player.js) 的 `tracks`。
@@ -25,16 +27,34 @@
 
 ## 回憶分類
 
-點下面的分類就能編輯各自的 `card.html`。卡片的英文和日文名稱在 `memory-name` 和 `memory-japanese`，側欄日文在 `data-menu-label`，圖示在 `data-lucide`。請保留 `data-collection`，網站靠它找到原本的回憶。
+首頁和側欄會直接打開所選頁面。舊站已有的六頁沿用原網址。登入新版後，點頭像 → **ふたりの記録**，可開啟每一類的雙人私人紀錄。網站不會把私人紀錄寫回舊站。
 
-| | | |
-| --- | --- | --- |
-| [照片](memories/photos/card.html) | [插畫與禮物](memories/illustrations/card.html) | [電影](memories/movies/card.html) |
-| [遊戲](memories/games/card.html) | [紀念日](memories/important-days/card.html) | [生活小事](memories/little-things/card.html) |
-| [音樂回憶](memories/music/card.html) | [信件](memories/letters/card.html) | [去過的地方](memories/places/card.html) |
-| [時間軸](memories/timeline/card.html) | [美食](memories/food/card.html) | [願望清單](memories/wishlist/card.html) |
+| 分類 | 首頁按鈕開啟 | 修改卡片 | 修改私人紀錄 |
+| --- | --- | --- | --- |
+| 照片 | [新版](https://awenwen7.github.io/dear-my-beloved-yuuka/photos.html) | [卡片](memories/photos/card.html) | [分頁](photos.html) · [內容](memories/photos/entry.html) |
+| 插畫與禮物 | [舊站](https://awenwen7.github.io/forever-my-beloved-yuuka/illustrations.html) | [卡片](memories/illustrations/card.html) | [分頁](illustrations.html) · [內容](memories/illustrations/entry.html) |
+| 電影 | [舊站](https://awenwen7.github.io/forever-my-beloved-yuuka/movies.html) | [卡片](memories/movies/card.html) | [分頁](movies.html) · [內容](memories/movies/entry.html) |
+| 遊戲 | [舊站](https://awenwen7.github.io/forever-my-beloved-yuuka/games.html) | [卡片](memories/games/card.html) | [分頁](games.html) · [內容](memories/games/entry.html) |
+| 紀念日 | [舊站](https://awenwen7.github.io/forever-my-beloved-yuuka/important-days.html) | [卡片](memories/important-days/card.html) | [分頁](important-days.html) · [內容](memories/important-days/entry.html) |
+| 生活小事 | [新版](https://awenwen7.github.io/dear-my-beloved-yuuka/little-things.html) | [卡片](memories/little-things/card.html) | [分頁](little-things.html) · [內容](memories/little-things/entry.html) |
+| 音樂回憶 | [舊站](https://awenwen7.github.io/forever-my-beloved-yuuka/music.html) | [卡片](memories/music/card.html) | [分頁](music.html) · [內容](memories/music/entry.html) |
+| 信件 | [新版](https://awenwen7.github.io/dear-my-beloved-yuuka/letters.html) | [卡片](memories/letters/card.html) | [分頁](letters.html) · [內容](memories/letters/entry.html) |
+| 去過的地方 | [舊站](https://awenwen7.github.io/forever-my-beloved-yuuka/places.html) | [卡片](memories/places/card.html) | [分頁](places.html) · [內容](memories/places/entry.html) |
+| 時間軸 | [新版](https://awenwen7.github.io/dear-my-beloved-yuuka/timeline.html) | [卡片](memories/timeline/card.html) | [分頁](timeline.html) · [內容](memories/timeline/entry.html) |
+| 美食 | [新版](https://awenwen7.github.io/dear-my-beloved-yuuka/food.html) | [卡片](memories/food/card.html) | [分頁](food.html) · [內容](memories/food/entry.html) |
+| 願望清單 | [新版](https://awenwen7.github.io/dear-my-beloved-yuuka/wishlist.html) | [卡片](memories/wishlist/card.html) | [分頁](wishlist.html) · [內容](memories/wishlist/entry.html) |
 
-要改首頁卡片順序，請在 [categories.html](memories/categories.html) 移動對應的整行。側欄順序在 [navigation.html](navigation/navigation.html)。所有分類共用同一個回憶視窗，新增、編輯和照片上傳只需改 [memories.js](memories/memories.js) 一次。
+- 卡片的英文和日文名稱在 `memory-name` 和 `memory-japanese`，側欄日文在 `data-menu-label`，圖示在 `data-lucide`。請保留 `data-collection` 與分頁檔案中的 `section`。
+- 首頁卡片順序在 [categories.html](memories/categories.html)。換連結或名稱時，請一併更新 [導覽列](navigation/navigation.html) 及 [會員選單](account/account.html) 的對應項目。
+- 新版私人分頁的網址由根目錄的同名 HTML 保留。編輯區在各分類資料夾的 `entry.html`，各頁共用會員驗證與資料讀寫。原本儲存的文字和照片仍能在對應分類查看。
+
+## 小日常拼貼
+
+1. 打開 [Little Things](https://awenwen7.github.io/dear-my-beloved-yuuka/little-things.html)，用已加入雙人名單的帳號登入。**以前のノートを開く** 可回到原本有獨立密碼的舊筆記。
+2. 用 **写真** 加照片、**メモ** 寫字、**素材** 加貼紙、**背景** 換紙色。每頁上限 16 個圖層，預設有 3 個可移除的裝飾。
+3. 拖曳移動，或從 **レイヤー** 選取被蓋住的物件。**大きさ** 控制縮放，**回転** 控制角度，**背面** 與 **前面** 調整圖層順序。
+4. 點 **ふたりに保存** 才會寫入私人相簿。登入的兩人都可點 **このページを編集** 接著修改。為避免覆蓋，請輪流編輯同一份作品。
+5. **HTML 書き出し** 下載包含拼貼成品的獨立網頁，適合離線觀看。檔案本身沒有密碼，持有者可直接看見照片與筆記。請妥善保管，不要放進公開儲存庫。
 
 ## 在 GitHub 修改與發布
 

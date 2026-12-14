@@ -1,6 +1,6 @@
-# GitHub Pages 會把各區塊組成首頁，無須再發布單獨的 HTML 片段。
+# GitHub Pages 會把各區塊組成各頁，無須再發布單獨的 HTML 片段。
 theme: null
 exclude:
   - README.md
   - "*/*.html"
-  - "memories/*/card.html"
+  - "memories/*/*.html"

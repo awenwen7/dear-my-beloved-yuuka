@@ -1,0 +1,9 @@
+<button id="compose" class="primary"><i data-lucide="plus"></i>鑑賞券を作る</button>
+<form id="entry" hidden>
+  <label>映画のタイトル<input name="title" maxlength="100" required></label>
+  <label>鑑賞日<input name="detail" type="date" maxlength="120"></label>
+  <label>ふたりの評価<select id="rating"><option value="">未評価</option><option>★★★★★</option><option>★★★★</option><option>★★★</option><option>★★</option><option>★</option></select></label>
+  <label>ひとこと<textarea name="note" rows="3" maxlength="3800"></textarea></label>
+  <label id="photo-field">チケット・ポスター（5 MB まで）<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+  <div class="actions"><button type="button" id="cancel">キャンセル</button><button class="primary" id="save">保存</button></div>
+</form>

@@ -18,12 +18,12 @@
 <link rel="stylesheet" href="shared/dialogs.css">
 <link rel="stylesheet" href="days/days.css">
 <link rel="stylesheet" href="weather/weather.css">
-<link rel="stylesheet" href="memories/memories.css">
+<link rel="stylesheet" href="memories/memories.css?v=pages">
 <link rel="stylesheet" href="login/login.css">
-<link rel="stylesheet" href="account/account.css">
+<link rel="stylesheet" href="account/account.css?v=pages">
 <link rel="stylesheet" href="about/about.css">
 <script src="shared/config.js"></script>
-<script type="module" src="home/home.js"></script>
+<script type="module" src="home/home.js?v=pages"></script>
 </head>
 <body>
     {% include_relative navigation/navigation.html %}
@@ -47,7 +47,6 @@
 
     {% include_relative account/account.html %}
     {% include_relative login/login.html %}
-    {% include_relative memories/memories.html %}
     {% include_relative about/about.html %}
 </body>
 </html>

@@ -1,0 +1,8 @@
+<button id="compose" class="primary"><i data-lucide="plus"></i>出来事を記す</button>
+<form id="entry" hidden>
+  <label>出来事<input name="title" maxlength="100" required></label>
+  <label>いつのこと？<input name="detail" type="date" maxlength="120" required></label>
+  <label>ひとこと<textarea name="note" rows="3" maxlength="3800"></textarea></label>
+  <label id="photo-field">その日の写真（5 MB まで）<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+  <div class="actions"><button type="button" id="cancel">キャンセル</button><button class="primary" id="save">保存</button></div>
+</form>

@@ -1,0 +1,8 @@
+<button id="compose" class="primary"><i data-lucide="plus"></i>作品を記録</button>
+<form id="entry" hidden>
+  <label>作品名<input name="title" maxlength="100" required></label>
+  <label>描いた人・贈った人<input name="detail" type="text" maxlength="120"></label>
+  <label>ひとこと<textarea name="note" rows="3" maxlength="3800"></textarea></label>
+  <label id="photo-field">イラスト・贈り物（5 MB まで）<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+  <div class="actions"><button type="button" id="cancel">キャンセル</button><button class="primary" id="save">保存</button></div>
+</form>

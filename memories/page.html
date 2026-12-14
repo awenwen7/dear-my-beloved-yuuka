@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://api.open-meteo.com https://*.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>{{ page.label }} ｜ Dear My Beloved Yuuka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="shared/vendor/lucide.min.js"></script>
+<link rel="stylesheet" href="navigation/navigation.css">
+<link rel="stylesheet" href="navigation/themes.css">
+<link rel="stylesheet" href="home/home.css">
+<link rel="stylesheet" href="shared/dialogs.css">
+<link rel="stylesheet" href="login/login.css">
+<link rel="stylesheet" href="account/account.css?v=pages">
+<link rel="stylesheet" href="about/about.css">
+<script src="shared/config.js"></script>
+<link rel="stylesheet" href="memories/page.css">
+{% if page.section == "little-things" %}
+<link rel="stylesheet" href="memories/little-things/editor.css">
+{% endif %}
+<script type="module" src="memories/page.js"></script>
+</head>
+
+<body data-section="{{ page.section }}">
+  {% include_relative navigation/navigation.html %}
+  <main class="book">
+    <nav class="trail"><a href="./#our-memories"><i data-lucide="chevron-left"></i> 思い出一覧</a>
+      <span><i data-lucide="lock-keyhole"></i> PRIVATE</span></nav>
+    <header class="mast">
+      <div class="insignia"><i data-lucide="{{ page.icon }}"></i></div>
+      <span>{{ page.english | escape }}</span>
+      <h1>{{ page.label }}</h1>
+    </header>
+    <section class="gate">
+    {% if page.section == "little-things" %}
+      {% include_relative memories/little-things/envelope.html %}
+    {% endif %}
+      <p>ふたりの記録を見るには、ログインしてください。</p>
+      <button class="primary" id="open-login"><i data-lucide="key-round"></i>ログイン</button>
+    </section>
+    <p id="notice" role="status"></p>
+    <div id="private" hidden></div>
+    <template id="content">
+      <div id="workspace">
+        {% if page.section == "photos" %}
+        {% include_relative memories/photos/entry.html %}
+        {% elsif page.section == "letters" %}
+        {% include_relative memories/letters/entry.html %}
+        {% elsif page.section == "timeline" %}
+        {% include_relative memories/timeline/entry.html %}
+        {% elsif page.section == "food" %}
+        {% include_relative memories/food/entry.html %}
+        {% elsif page.section == "wishlist" %}
+        {% include_relative memories/wishlist/entry.html %}
+        {% elsif page.section == "illustrations" %}
+        {% include_relative memories/illustrations/entry.html %}
+        {% elsif page.section == "games" %}
+        {% include_relative memories/games/entry.html %}
+        {% elsif page.section == "movies" %}
+        {% include_relative memories/movies/entry.html %}
+        {% elsif page.section == "important-days" %}
+        {% include_relative memories/important-days/entry.html %}
+        {% elsif page.section == "music" %}
+        {% include_relative memories/music/entry.html %}
+        {% elsif page.section == "places" %}
+        {% include_relative memories/places/entry.html %}
+        {% elsif page.section == "little-things" %}
+        {% include_relative memories/little-things/entry.html %}
+        {% endif %}
+      </div>
+      <section id="album">
+        <header><h2>ふたりの記録</h2><button id="refresh"><i data-lucide="refresh-cw"></i>更新</button></header>
+        <p id="status" role="status"></p>
+        <div id="entries"></div>
+        <button id="more" hidden>もっと見る</button>
+      </section>
+    </template>
+    {% if page.section == "little-things" %}
+    <a class="archive" href="https://awenwen7.github.io/forever-my-beloved-yuuka/little-things.html"><i data-lucide="book-heart"></i> 以前のノートを開く <i data-lucide="arrow-up-right"></i></a>
+    {% endif %}
+  </main>
+  {% include_relative account/account.html %}
+  {% include_relative login/login.html %}
+  {% include_relative about/about.html %}
+</body>
+</html>

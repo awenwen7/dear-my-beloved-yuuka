@@ -1,0 +1,48 @@
+<div id="studio">
+  <header class="studio-head">
+    <button id="new-page"><i data-lucide="file-plus"></i>新しいページ</button>
+    <div>
+      <button id="undo" aria-label="元に戻す" disabled><i data-lucide="undo-2"></i></button>
+      <button id="redo" aria-label="やり直す" disabled><i data-lucide="redo-2"></i></button>
+    </div>
+  </header>
+  <label class="caption">ページ名<input id="page-name" maxlength="50" placeholder="ふたりの休日"></label>
+  <div class="tools">
+    <label class="picker"><i data-lucide="image-plus"></i>写真<input id="add-photo" type="file" accept="image/*" multiple></label>
+    <button id="add-note"><i data-lucide="type"></i>メモ</button>
+    <button id="add-sticker" aria-expanded="false" aria-controls="stamps"><i data-lucide="flower-2"></i>素材</button>
+    <button id="paper" aria-label="背景を変える"><i data-lucide="palette"></i>背景</button>
+  </div>
+  <div id="stamps" hidden>
+    <button data-kind="flower">花束</button><button data-kind="heart">ハート</button>
+    <button data-kind="tape">テープ</button><button data-kind="star">星</button>
+    <button data-kind="stamp">切手</button>
+  </div>
+  <div class="desk">
+    <div class="canvas-area">
+      <canvas id="sheet" width="1200" height="1500" tabindex="0" aria-label="コラージュ。素材をドラッグして移動。矢印キーでも移動できます。"></canvas>
+      <p>素材をタップして選択 ・ ドラッグして移動</p>
+    </div>
+    <div class="inspector">
+      <label class="caption">レイヤー<select id="layers"></select></label>
+      <label class="caption" id="writing" hidden>メモ<textarea rows="2" id="note" maxlength="220" placeholder="思い出をここに…"></textarea></label>
+      <div class="swatches" id="inks" hidden>
+        <button data-ink="#60463d" aria-label="こげ茶"></button><button data-ink="#a94856" aria-label="紅色"></button>
+        <button data-ink="#365d54" aria-label="深緑"></button><button data-ink="#ffffff" aria-label="白"></button>
+      </div>
+      <label class="slider">大きさ<input id="scale" type="range" min="12" max="220" value="100"><output id="zoom"></output></label>
+      <label class="slider">回転<input id="angle" type="range" min="-180" max="180" value="0"><output id="degrees"></output></label>
+      <div class="arrange">
+        <button id="back"><i data-lucide="arrow-down"></i>背面</button>
+        <button id="front"><i data-lucide="arrow-up"></i>前面</button>
+        <button id="remove"><i data-lucide="trash-2"></i>削除</button>
+      </div>
+    </div>
+  </div>
+  <p id="feedback" role="status"></p>
+  <div class="finish">
+    <button id="save-page" class="primary"><i data-lucide="book-heart"></i>ふたりに保存</button>
+    <button id="export"><i data-lucide="download"></i>HTML 書き出し</button>
+  </div>
+  <p class="privacy">保存したページはふたりだけが閲覧・編集できます。<br>書き出した HTML は写真を含み、ファイルを持つ人が開けます。</p>
+</div>

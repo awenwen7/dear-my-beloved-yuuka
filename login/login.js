@@ -1,19 +1,35 @@
 import { host, configured, createRequest } from "../shared/api.js";
 import { renderDays } from "../days/days.js";
 import { createProfile } from "../account/account.js";
-import { createJournal } from "../memories/memories.js";
 
 const el = (id) => document.getElementById(id);
 const login = el("login");
-let session, attempt, ticker, pendingCategory;
+let session, attempt, ticker;
 const request = createRequest((token) => {
   if (token === session?.token) lock("もう一度ログインしてください。");
 });
 const profile = createProfile(request, () => session);
-const { openSection, releaseSection, refreshToken, hasCategory } = createJournal(
-  request,
-  () => session,
-);
+let mount, dispose;
+export function onMembership(start) {
+  mount = start;
+  if (session) showPrivate();
+}
+function showPrivate() {
+  if (!mount || dispose) return;
+  const owner = session;
+  const controller = new AbortController();
+  const { signal } = controller;
+  const api = (path, options = {}) => {
+    if (signal.aborted || session !== owner || Date.now() >= owner.expires)
+      throw new Error("Session expired");
+    return request(path, { ...options, signal, token: owner.token });
+  };
+  dispose = () => {
+    controller.abort();
+    dispose = null;
+  };
+  mount(api, signal);
+}
 
 const storageKey = "dear-yuuka:auth:" + host;
 let restoring = false;
@@ -55,13 +71,14 @@ function lock(message = "", leaving = false) {
   session = null;
   attempt?.abort();
   clearInterval(ticker);
-  releaseSection();
-  if (el("journal").open) el("journal").close();
+  dispose?.();
+  el("account").querySelector("details").open = false;
+
   document.body.classList.remove("member");
-  el("counters").hidden = true;
+  if (el("counters")) el("counters").hidden = true;
   el("open-login").hidden = false;
   el("notice").textContent = message;
-  el("access-text").textContent = "ふたりの時間と、思い出の記録";
+  if (el("access-text")) el("access-text").textContent = "ふたりの時間と、思い出の記録";
   for (const id of [
     "date-countdown",
     "meeting-days",
@@ -70,7 +87,7 @@ function lock(message = "", leaving = false) {
     "meeting-seconds",
     "meeting-footer",
   ])
-    el(id).textContent = "";
+    if (el(id)) el(id).textContent = "";
   el("sign-in").reset();
   if (old && !leaving)
     request("/auth/v1/logout?scope=local", { method: "POST", token: old.token }).catch(() => {});
@@ -86,7 +103,7 @@ function tick() {
         if (session !== current) return;
         Object.assign(current, next);
         remember(next);
-        refreshToken(next.token);
+
         const [member] = await request("/rest/v1/duo_members?select=slot", next);
         if (session === current && member?.slot !== current.slot)
           lock("もう一度ログインしてください。");
@@ -101,16 +118,17 @@ function tick() {
       });
   }
   if (now >= session.expires) {
-    el("counters").hidden = true;
-    if (el("journal").open) el("journal").close();
+    lock("もう一度ログインしてください。");
+
     return;
   }
+  if (!el("counters")) return;
   el("counters").hidden = false;
   renderDays(session, now);
 }
-function openLogin(category) {
+function openLogin() {
   if (restoring) return;
-  pendingCategory = category;
+
   el("login-error").textContent = "";
   el("sign-in").hidden = !configured;
   el("login-note").textContent = configured
@@ -134,15 +152,15 @@ async function activate(auth, signal) {
   el("notice").textContent = "";
   remember(auth);
   profile(member.slot);
-  el("access-text").textContent = "ふたりの時間";
-  el("meeting-footer").textContent = days.first_met.replaceAll("-", ".") + " — これからも一緒に";
+  if (el("access-text")) el("access-text").textContent = "ふたりの時間";
+  if (el("meeting-footer"))
+    el("meeting-footer").textContent = days.first_met.replaceAll("-", ".") + " — これからも一緒に";
   el("open-login").hidden = true;
 
   document.body.classList.add("member");
   tick();
   ticker = setInterval(tick, 1000);
-  if (pendingCategory) openSection(pendingCategory);
-  pendingCategory = null;
+  showPrivate();
 }
 
 async function restore() {
@@ -206,7 +224,7 @@ el("open-login").onclick = () => openLogin();
 el("account-logout").onclick = () => lock();
 window.addEventListener("pagehide", () => {
   login.close();
-  pendingCategory = null;
+
   lock("", true);
 });
 window.addEventListener("pageshow", restore);
@@ -218,12 +236,3 @@ document.addEventListener("DOMContentLoaded", () => {
   restore();
 });
 document.addEventListener("visibilitychange", tick);
-document.addEventListener("click", (e) => {
-  const a = e.target.closest("a[data-collection]");
-  if (!a || !hasCategory(a.dataset.collection)) return;
-  e.preventDefault();
-  tick();
-  if (session && session.expires <= Date.now()) return;
-  if (session) openSection(a.dataset.collection);
-  else openLogin(a.dataset.collection);
-});

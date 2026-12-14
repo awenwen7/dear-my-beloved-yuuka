@@ -1,0 +1,8 @@
+<button id="compose" class="primary"><i data-lucide="plus"></i>手紙を書く</button>
+<form id="entry" hidden>
+  <label>宛名<input name="title" maxlength="100" required></label>
+  <label>差出人<input name="detail" type="text" maxlength="120"></label>
+  <label>本文<textarea name="note" rows="8" maxlength="3800" required></textarea></label>
+  <label id="photo-field">便せんに添える写真（5 MB まで）<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+  <div class="actions"><button type="button" id="cancel">キャンセル</button><button class="primary" id="save">手紙を残す</button></div>
+</form>

@@ -1,0 +1,9 @@
+<button id="compose" class="primary"><i data-lucide="plus"></i>プレイ日記を書く</button>
+<form id="entry" hidden>
+  <label>ゲーム名<input name="title" maxlength="100" required></label>
+  <label>ステージ・進捗<input name="detail" type="text" maxlength="120"></label>
+  <label>ふたりの評価<select id="rating"><option value="">未評価</option><option>★★★★★</option><option>★★★★</option><option>★★★</option><option>★★</option><option>★</option></select></label>
+  <label>ひとこと<textarea name="note" rows="3" maxlength="3800"></textarea></label>
+  <label id="photo-field">スクリーンショット（5 MB まで）<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+  <div class="actions"><button type="button" id="cancel">キャンセル</button><button class="primary" id="save">保存</button></div>
+</form>

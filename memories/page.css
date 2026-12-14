@@ -1,0 +1,231 @@
+.book {
+  max-width: 680px;
+  margin: auto;
+  padding-top: 72px;
+  --ink: #614b41;
+  --line: #e7d8cb;
+  --berry: #975854;
+  color: var(--ink);
+}
+.book svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.6;
+  flex-shrink: 0;
+}
+.book a,
+.book button,
+.trail span {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+  font-size: 13px;
+  cursor: pointer;
+  min-height: 42px;
+}
+.book button {
+  padding: 7px 14px;
+  border-radius: 24px;
+}
+.book button:not(:disabled):hover,
+.book a:hover {
+  background: #f0e4d9;
+}
+.book button:disabled {
+  opacity: 0.42;
+}
+.book .primary {
+  background: var(--berry);
+  color: white;
+  padding: 10px 23px;
+}
+.book button.primary:not(:disabled):hover {
+  background: #80433f;
+}
+.trail,
+#album header,
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.trail span {
+  font: 11px Georgia;
+  letter-spacing: 0.17em;
+  color: #977c69;
+  cursor: default;
+}
+.trail span svg {
+  width: 13px;
+}
+.mast {
+  margin: 20px 0 30px;
+}
+.insignia {
+  display: grid;
+  place-items: center;
+  margin: 0 auto 12px;
+  width: 54px;
+  height: 54px;
+  background: #f2e6da;
+  color: var(--berry);
+  border-radius: 50%;
+}
+.insignia svg {
+  width: 24px;
+  height: 24px;
+}
+.mast span {
+  letter-spacing: 0.27em;
+  font: 12px Georgia;
+  text-transform: uppercase;
+  color: var(--berry);
+}
+.mast h1 {
+  font-size: clamp(21px, 5vw, 28px);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  margin: 9px auto;
+}
+.member .gate {
+  display: none;
+}
+.gate {
+  border-block: 1px solid var(--line);
+  padding: 25px 0 36px;
+  margin: 30px auto;
+}
+.gate p,
+#status,
+#notice {
+  font-size: 14px;
+  line-height: 1.9;
+}
+.archive {
+  margin-top: 24px;
+  border-bottom: 1px solid var(--line) !important;
+}
+#album {
+  margin: 36px auto;
+  border-top: 1px solid var(--line);
+}
+#album h2 {
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: 0.09em;
+}
+#refresh {
+  font-size: 12px;
+  padding-right: 0;
+}
+#entry,
+#entries article {
+  background: #fffdf9;
+  border: 1px solid var(--line);
+  text-align: left;
+  padding: clamp(16px, 4vw, 30px);
+  border-radius: 10px;
+  margin: 14px auto;
+  overflow-wrap: anywhere;
+}
+.book input:not([type="range"], [type="checkbox"]),
+.book textarea,
+.book select {
+  font: inherit;
+  font-size: 16px;
+  appearance: none;
+  color: var(--ink);
+  background: #fffcf8;
+  border: 1px solid #d7c8ba;
+  border-radius: 6px;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 8px;
+  padding: 10px;
+  resize: vertical;
+}
+#entry label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+#entries article img,
+#entries canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 14px;
+  border-radius: 3px;
+}
+#entries h3 {
+  font-size: 19px;
+  font-weight: 500;
+  margin: 8px 0;
+}
+#entries small,
+#entries time {
+  display: block;
+  font-size: 12px;
+  color: #916955;
+  margin-bottom: 5px;
+}
+#entries p {
+  line-height: 1.9;
+  white-space: pre-wrap;
+}
+#entries article button {
+  color: var(--berry);
+  padding-inline: 0;
+  margin-right: 20px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+[data-section="letters"] #entry,
+[data-section="letters"] article {
+  border-top: 4px dashed #c8958c;
+  background: repeating-linear-gradient(#fffcf6 0 30px, #f4ede3 30px 31px);
+}
+[data-section="photos"] #entries,
+[data-section="illustrations"] #entries {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+}
+:is([data-section="photos"], [data-section="illustrations"]) #entries article {
+  width: 100%;
+  margin: 0;
+  padding: 14px;
+  box-shadow: 0 6px 12px #5c423910;
+  border-radius: 1px;
+}
+[data-section="timeline"] #entries {
+  border-left: 1px solid #c4ad95;
+  padding-left: 22px;
+}
+[data-section="timeline"] article {
+  position: relative;
+}
+[data-section="timeline"] article:before {
+  content: "";
+  position: absolute;
+  left: -29px;
+  top: 29px;
+  background: #b68379;
+  border-radius: 50%;
+  width: 11px;
+  height: 11px;
+}
+[data-section="movies"] article {
+  border: 2px dashed #d7b99f !important;
+}
+[data-section="food"] article img {
+  max-height: 390px;
+  object-fit: contain;
+}

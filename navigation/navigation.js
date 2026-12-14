@@ -6,14 +6,18 @@ document.documentElement.style.setProperty("--nav-bg", navColor);
 
 document.documentElement.style.setProperty("--nav-width", navWidth);
 
-// 側欄和回憶視窗共用卡片的文字，避免同一分類需要改三個地方。
+// 首頁卡片是分類名稱及連結的來源。其他分頁使用導覽列的靜態連結。
 for (const card of document.querySelectorAll(".memory-card")) {
   const link = document.querySelector(
-    '.menu-link[data-collection="' + card.dataset.collection + '"]',
+    '.menu-link[data-collection="' + CSS.escape(card.dataset.collection) + '"]',
   );
-  if (link) {
-    const ja = card.dataset.menuLabel || card.querySelector(".memory-japanese").textContent;
-    link.textContent = ja + "｜" + card.querySelector(".memory-name").textContent;
+  if (!link) continue;
+  link.setAttribute("href", card.getAttribute("href"));
+  link.textContent = card.dataset.menuLabel + "｜" + card.querySelector(".memory-name").textContent;
+}
+if (document.body.dataset.section) {
+  for (const link of document.querySelectorAll('.menu-link[href^="#"]')) {
+    if (link.hash !== "#about-website") link.setAttribute("href", "./" + link.hash);
   }
 }
 /* =====================================
