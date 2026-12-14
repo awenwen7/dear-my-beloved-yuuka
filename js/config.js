@@ -1,2 +1,5 @@
-// 只填 Project URL 和 Publishable key（sb_publishable_ 開頭）。不得填 secret / service_role。
-window.duoConfig = Object.freeze({ url: "", key: "" });
+// Supabase browser configuration. Only a publishable key belongs here.
+window.duoConfig = Object.freeze({
+  "url": "https://vqlrwzspkiftmqkjlugt.supabase.co",
+  "key": "sb_publishable_-lANsFOn0brYt7ZQm4AFNg_HwkfWrsx"
+});
