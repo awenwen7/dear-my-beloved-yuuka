@@ -34,7 +34,9 @@
     )
       return;
     removeEventListener("message", receive);
+    const indexBook = window.indexV36Book;
     document.open();
+    document.addEventListener("DOMContentLoaded", indexBook, { once: true });
     document.write(prepare(event.data.html));
     document.close();
   });

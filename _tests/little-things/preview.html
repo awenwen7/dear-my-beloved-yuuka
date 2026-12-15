@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Little Things ｜ V36 レイアウト確認</title>
+<style>
+ *{box-sizing:border-box} [hidden]{display:none!important}
+ body{margin:0;background:#383434;color:#514039;font:15px/1.8 Georgia,"Yu Mincho",serif}
+ main{display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:20px}
+ form{width:min(100%,385px);border-radius:4px;background:#f4efe5;box-shadow:4px 5px #d7b88d,0 18px 35px #0005;padding:28px;text-align:center}
+ h1{font-weight:normal;letter-spacing:.05em;font-size:30px;margin:8px 0 18px}
+ small{font:11px monospace;color:#886957;letter-spacing:2px}
+ label{display:block;text-align:left;font-size:13px;border-top:1px solid #b5a28d;padding-top:22px}
+ input,button{font:inherit;color:inherit;font-size:16px;border:0;border-radius:5px}
+ input,form button{width:100%;padding:9px;margin:6px 0}
+ input{background:#fffaf3;border:1px solid #c5ab91;letter-spacing:.3em;text-align:center}
+ button{cursor:pointer;background:transparent}
+ form button,button[aria-pressed=true]{background:#806b5a;color:white}
+ p{font-size:12px;line-height:1.8;margin:12px 0 0} #error{color:#8b333a}
+ #stage{height:100vh;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
+ #window{overflow:auto;background:#292526} iframe{display:block;border:none;margin:auto;height:100%;width:100%}
+ footer{display:flex;align-items:center;justify-content:center;gap:4px;background:#f4efe5;padding:5px 0 calc(5px + env(safe-area-inset-bottom))}
+ footer button{font-size:13px;min-height:36px;padding:4px 14px} footer small{margin-right:9px}
+</style>
+<main>
+ <form autocomplete="off">
+  <small>V36　/　プレビュー</small>
+  <h1>Little Things</h1>
+  <label>元のノートのパスワード<input id="code" type="password" inputmode="numeric" required autocomplete="off"></label>
+  <button>ノートを開く</button>
+  <p id="error" role="alert" hidden></p>
+  <p>閲覧専用のプレビューです。<br>パスワードはこの端末でのみ使用します。<br>会員パスワードは入力しないでください。</p>
+ </form>
+</main>
+<section id="stage" hidden>
+ <div id="window"><iframe title="小さな日常" id="device"></iframe></div>
+ <footer aria-label="表示幅">
+  <small>V36</small>
+  <button data-width="100%" aria-pressed="true">自動</button>
+  <button data-width="390px" aria-pressed="false">スマホ</button>
+  <button data-width="1120px" aria-pressed="false">PC</button>
+ </footer>
+</section>
+<script src="/preview.js" defer></script>
+</html>
