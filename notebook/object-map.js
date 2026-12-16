@@ -35,7 +35,7 @@
     };
   }
 
-  function indexBook(manual=false) {
+  function indexBook(manual = false) {
     const cover = document.querySelector(".archive-home .reference-stage svg");
     const book = document.querySelector("main .folder-page");
     if (!cover || !book) return;
@@ -69,10 +69,7 @@
       for (const child of node.childNodes) {
         if (child.nodeType === Node.TEXT_NODE && child.textContent.trim()) {
           add(id + "/t" + ordinal++, "text", child, surface);
-        } else if (
-          child.nodeType === Node.ELEMENT_NODE &&
-          !child.matches("br, style, script")
-        ) {
+        } else if (child.nodeType === Node.ELEMENT_NODE && !child.matches("br, style, script")) {
           visit(child, surface, id + "/" + child.localName + ordinal++);
         }
       }

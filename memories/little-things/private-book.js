@@ -9,7 +9,8 @@ const batch = 160;
 const marker = "notebook-v1-ready-";
 const select = table + "?select=body&book=eq.wen&body=like.";
 export const lookup = select + marker + "*&order=created_at.desc&limit=1";
-export const legacy = api => (path) => api(path.replace("lt_archive","memories").replace("book=eq.wen","category=eq.little-things"));
+export const legacy = (api) => (path) =>
+  api(path.replace("lt_archive", "memories").replace("book=eq.wen", "category=eq.little-things"));
 export const keyBytes = (entry) =>
   Uint8Array.from(atob(entry.body.split(":")[1]), (c) => c.charCodeAt(0));
 
@@ -59,11 +60,14 @@ async function localSource(file) {
   return new TextDecoder().decode(output);
 }
 async function remoteSource(signal) {
-  const res = await fetch("https://awenwen7.github.io/forever-my-beloved-yuuka/little-things.html", {
-    credentials: "omit",
-    signal,
-    redirect: "error",
-  });
+  const res = await fetch(
+    "https://awenwen7.github.io/forever-my-beloved-yuuka/little-things.html",
+    {
+      credentials: "omit",
+      signal,
+      redirect: "error",
+    },
+  );
   if (!res.ok) throw new Error("Unable to read original");
   return res.text();
 }

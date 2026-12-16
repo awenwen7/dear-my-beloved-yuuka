@@ -13,7 +13,7 @@ export const names = {
   clip: "クリップ",
 };
 const papers = ["#fffcf4", "#f8e5e3", "#e7eee4", "#dfedf3"];
-export function paint(canvas, doc, images, selected = -1, transparent=false) {
+export function paint(canvas, doc, images, selected = -1, transparent = false) {
   const c = canvas.getContext("2d");
   const H = heightFor(doc);
   c.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);

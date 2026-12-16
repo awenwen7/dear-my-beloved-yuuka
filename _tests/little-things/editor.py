@@ -2,7 +2,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from urllib.parse import urlsplit,parse_qs
-import os,base64,hashlib,json,shutil,mimetypes
+import os,base64,hashlib,json,shutil
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from getpass import getpass
 if 'raw' not in globals():
@@ -19,6 +19,8 @@ site="https://notebook.test/"
 db=dict(revision=0,document=None)
 storage={}
 errors=[]
+archive=[]
+art=dict(format="little-1",title="作品テスト",paper=0,layers=[dict(kind="note",x=300,y=100,size=100,angle=0,text="前の作品",color="#60463d")])
 who=1
 fail=False
 def mock(route):
@@ -48,11 +50,26 @@ def mock(route):
         if fail:return route.fulfill(status=500,headers=headers)
         db.update(req.post_data_json,edited_at="2026-12-15T12:42:00Z",editor_name='Wen',avatar=None)
         return send({})
-    if path.endswith('lt_archive'):
-        if 'ready' in u.query:return send(ready)
-        off=int(parse_qs(u.query)['offset'][0])
-        return send(parts[off:off+400])
-    if path.endswith('memories'):return send([])
+    if path.endswith('lt_archive') or path.endswith('memories'):
+        old=path.endswith('memories')
+        if 'not.like' in u.query:
+            assert old and req.method=="GET"
+            return send([dict(body=json.dumps(art),photo=None)])
+        if req.method=='POST':
+            assert not old and who==1
+            rows=req.post_data_json
+            if isinstance(rows,list):
+                assert rows==parts[len(archive):len(archive)+len(rows)]
+                archive.extend(rows)
+            else:
+                assert rows==ready[0] and archive==parts
+                archive.append(rows)
+            return send({})
+        if 'ready' in u.query:return send(ready if old or len(archive)>len(parts) else [])
+        args=parse_qs(u.query)
+        off=int(args["offset"][0])
+        limit=int(args["limit"][0])
+        return send((parts if old else archive[:len(parts)])[off:off+limit])
     if path.startswith('/storage/'):
         name=path.split('/')[-1]
         if req.method=='POST':
@@ -63,8 +80,16 @@ def mock(route):
     return route.abort()
 with sync_playwright() as pw:
     webkit=os.getenv('LT_BROWSER')=='webkit'
+    if webkit:archive.extend(parts+ready)
     browser=pw.webkit.launch(executable_path=pw.webkit.executable_path) if webkit else pw.chromium.launch(executable_path=shutil.which('chromium'))
     ctx=browser.new_context(viewport=dict(width=390,height=844),has_touch=True,reduced_motion="reduce")
+    if webkit:
+        # WebKit omits Blob bodies from intercepted network requests.
+        ctx.add_init_script("""const originalFetch=window.fetch;
+          window.fetch=async (url,options)=>{
+            if(options?.body instanceof Blob)options.body=await options.body.arrayBuffer();
+            return originalFetch(url,options);
+          };""")
     ctx.route('**/*',mock)
     page=ctx.new_page()
     page.set_default_timeout(12000)
@@ -80,12 +105,14 @@ with sync_playwright() as pw:
     assert not loc('#original').count()
     login()
     def loaded():
-        page.frame_locator('#original').locator('.folder-unit').first.wait_for(timeout=18000)
+        page.frame_locator('#original').locator('.folder-unit').first.wait_for(timeout=55000)
         page.wait_for_timeout(500)
         return next(f for f in page.frames if '/notebook/index' in f.url)
     frame=loaded()
     print("ready",loc('#edit').is_visible(),frame.evaluate('[typeof window.route,typeof window.v36Objects,document.querySelectorAll(".folder-unit").length]'),flush=True)
-    assert loc('#edit').is_visible()
+    loc('#edit').wait_for()
+    assert archive==parts+ready
+    print("V36 complete",flush=True)
     assert page.evaluate("""async ()=>{
       const {prepare,webp,animatedGIF}=await import('./memories/little-things/cloud/media.js');
       const c=document.createElement("canvas");c.width=8;c.height=4;
@@ -113,7 +140,12 @@ with sync_playwright() as pw:
         jump("home")
         frame.evaluate("i=>document.querySelectorAll('.folder-unit')[i].dispatchEvent(new MouseEvent('click',{bubbles:true}))",i)
         wait(950)
-        print("open",i,frame.evaluate("[location.hash,document.querySelector('.turns span,.bookfoot span')?.textContent]"),flush=True)
+        assert frame.evaluate("location.hash")=="#folder-"+str(i)
+        assert frame.locator(".sheet:visible,.leaf:visible").count()==1
+        frame.locator(".turns button:last-child,.bookfoot button:last-child").click()
+        wait(400)
+        assert frame.locator(".sheet:visible,.leaf:visible").count()==1
+        assert frame.evaluate("location.hash")=="#folder-"+str(i)+"-1"
     jump("home")
     for w in (390,1120):
         page.set_viewport_size(dict(width=w,height=850));wait()
@@ -177,10 +209,26 @@ with sync_playwright() as pw:
     ctl('text').fill("原稿の変更")
     assert frame.locator('.sheet:not(.mobile-hidden) .lt-text').filter(has_text="原稿の変更").count()==1
     click("写真・素材")
-    png=base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=")
+    png=base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAYAAAD+Bd/7AAAAFUlEQVR4nGP8z8DQxIAHMOGTHCwKACw4AY2ECO2uAAAAAElFTkSuQmCC")
     frame.locator('input[type=file]').first.set_input_files(dict(name="test.png",mimeType="image/png",buffer=png))
+    wait(1500)
+    print("upload",loc('#feedback').inner_text(),frame.locator("img.lt-added").evaluate_all("els=>els.map(e=>[e.src.slice(0,5),e.complete,e.naturalWidth,e.offsetWidth])"),flush=True)
     frame.locator("img.lt-added").first.wait_for()
-    click("ページ");click("複製")
+    click("写真・素材")
+    frame.locator(".lt-library button").first.click()
+    assert frame.locator("img.lt-added").count()==2
+    click("削除")
+    click("ページ")
+    click("HTML に書き出す")
+    with page.expect_download() as event:
+        click("書き出す")
+    export=event.value
+    source=export.path().read_text()
+    export.delete()
+    assert "原稿の変更" in source and "data:image/webp" in source
+    assert "<script" not in source and "notebook-v1" not in source and "blob:" not in source
+    print("Sheet HTML pass",flush=True)
+    click("複製")
     assert frame.locator(".sheet:not(.mobile-hidden) img.lt-added").count()==1
     click("横罫");click("ページを追加")
     click("方眼")
@@ -195,6 +243,14 @@ with sync_playwright() as pw:
     frame.locator(".lt-folders button").first.click()
     wait(600)
     click("文字");ctl("text").fill("新しいページ")
+    assert frame.locator(".sheet:visible .lt-added").count()==1
+    frame.evaluate("""()=>{for(let i=0;i<17;i++)[...document.querySelectorAll('.lt-bar button')].find(n=>n.textContent==='文字').click()}""")
+    assert frame.locator(".sheet:visible .lt-added").count()==18
+    click("ページ");click("ページを追加")
+    frame.locator('select[aria-label="移動先"]').select_option("0")
+    click("ここへ移動");click("削除")
+    frame.locator("dialog .lt-accent").click()
+    assert frame.locator(".sheet:visible .lt-added").count()==18
     fail=True
     loc('#save').click();wait(700)
     assert loc('#save').is_visible() and '残って' in loc('#feedback').inner_text()
@@ -209,7 +265,10 @@ with sync_playwright() as pw:
     frame=loaded();goto(0);wait(650)
     assert frame.locator(".sheet:not(.mobile-hidden) .lt-added").count()==2
     assert frame.locator('.sheet:not(.mobile-hidden) .lt-text').filter(has_text="原稿の変更").count()==1
-    loc("#edit").click();click("文字");ctl("text").fill("保存待ち")
+    loc("#works").click()
+    loc("#album article button").click()
+    assert frame.locator(".sheet:visible .lt-added").filter(has_text="前の作品").count()==1
+    click("文字");ctl("text").fill("保存待ち")
     db["revision"]+=1
     loc("#save").click();wait(550)
     assert "別の端末" in loc("#feedback").inner_text()
@@ -222,6 +281,10 @@ with sync_playwright() as pw:
     login();frame=loaded();goto(0)
     assert not loc('#edit').is_visible() and not frame.locator('.lt-bar button').count()
     assert frame.locator(".sheet:not(.mobile-hidden) .lt-added").count()==2
+    loc("#member-toggle").click();loc("#account-logout").click()
+    who=3
+    login();wait(650)
+    assert not loc("#original").count()
     assert not errors,errors
     print("PASS cross account, read-only, media, cloud, management",flush=True)
     browser.close()

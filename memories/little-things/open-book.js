@@ -56,9 +56,9 @@ export function openBook(api, signal, canEdit, display) {
       const raw = keyBytes(row);
       try {
         const html = await decrypt(raw);
-        if(migrate && canEdit) await storeBook(api,encrypted,raw,progress);
+        if (migrate && canEdit) await storeBook(api, encrypted, raw, progress);
         signal.throwIfAborted();
-        encrypted=null;
+        encrypted = null;
         display(html);
       } finally {
         raw.fill(0);
@@ -115,7 +115,7 @@ export function openBook(api, signal, canEdit, display) {
       await storeBook(api, bytes, raw, progress);
       archive.value = "";
       form.hidden = true;
-      encrypted=null;
+      encrypted = null;
       display(html);
     } catch {
       form.hidden = true;

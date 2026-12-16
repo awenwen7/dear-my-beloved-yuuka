@@ -103,29 +103,155 @@
   background: #80665b;
 }
 
-#desk{position:fixed;inset:46px 0 0;background:#383434;display:flex;flex-direction:column;z-index:10}
-#desk.expanded{top:0;z-index:3000}
-body:has(#desk:not([hidden])){overflow:hidden;background:#383434}
-body:has(#desk:not([hidden])) .book > :is(.mast,.trail){display:none}
-#original{display:block;width:100%;border:none;min-height:0;flex:1 1 auto}
-#bar,#bar>div,#album header{display:flex;align-items:center}
-#bar{padding:5px clamp(6px,2vw,20px);gap:4px;background:#f4efe5;min-height:48px}
-#bar button,#album button{padding:7px 10px;border-radius:5px;font-size:14px;min-height:38px;justify-content:center}
-#bar .primary{background:#79594d;color:white}
-#bar button:disabled{opacity:.45}
-#read-actions,#write-actions{margin-left:auto;gap:2px}
-#credit{gap:6px;line-height:1.5;font-size:12px;text-align:left;white-space:pre-line;color:#614c41}
-#credit img{width:32px;height:32px;object-fit:cover;border-radius:50%}
-#feedback{font-size:14px;line-height:1.6;margin:0;text-align:center;color:#713e36;background:#ffedd7;padding:6px;overflow-wrap:anywhere}
-#feedback:empty{display:none}
-#album{inset:0;border:0;padding:12px 18px;background:#f4efe5;color:inherit;width:min(94vw,700px);height:85dvh;max-height:85vh;overflow:auto;margin:auto}
-#album header{justify-content:space-between;position:sticky;top:-12px;background:#f4efe5}
-#album h2{font-size:18px}
-#album canvas{max-width:100%;height:auto;display:block;margin:auto}
-#album article{padding:12px;border-bottom:1px solid #d8c8b0;white-space:pre-wrap}
-#album::backdrop{background:#251f1ed1}
-#book-intro{overflow-wrap:anywhere}
-#book-file{max-width:100%}
-#old-book-code{font-size:16px}
-@media(max-width:520px){#bar button{font-size:13px;padding:7px 6px}#write-actions{width:100%;justify-content:space-between}#credit{font-size:11px}#credit img{width:26px;height:26px}}
-@media(max-width:360px){#bar button{font-size:12px;padding:6px 4px}}
+#desk {
+  position: fixed;
+  inset: 46px 0 0;
+  background: #383434;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+#desk.expanded {
+  top: 0;
+  z-index: 3000;
+}
+body:has(#desk:not([hidden])) {
+  overflow: hidden;
+  background: #383434;
+}
+body:has(#desk:not([hidden])) .book > :is(.mast, .trail) {
+  display: none;
+}
+#original {
+  display: block;
+  width: 100%;
+  border: none;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+#bar,
+#bar > div,
+#album header {
+  display: flex;
+  align-items: center;
+}
+#bar {
+  padding: 5px clamp(6px, 2vw, 20px);
+  gap: 4px;
+  background: #f4efe5;
+  min-height: 48px;
+}
+#bar button,
+#album button {
+  padding: 7px 10px;
+  border-radius: 5px;
+  font-size: 14px;
+  min-height: 38px;
+  justify-content: center;
+}
+#bar .primary {
+  background: #79594d;
+  color: white;
+}
+#bar button:disabled {
+  opacity: 0.45;
+}
+#read-actions,
+#write-actions {
+  margin-left: auto;
+  gap: 2px;
+}
+#credit {
+  gap: 6px;
+  line-height: 1.5;
+  font-size: 12px;
+  text-align: left;
+  white-space: pre-line;
+  color: #614c41;
+}
+#credit img {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+#feedback {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+  text-align: center;
+  color: #713e36;
+  background: #ffedd7;
+  padding: 6px;
+  overflow-wrap: anywhere;
+}
+#feedback:empty {
+  display: none;
+}
+#album {
+  inset: 0;
+  border: 0;
+  padding: 12px 18px;
+  background: #f4efe5;
+  color: inherit;
+  width: min(94vw, 700px);
+  height: 85dvh;
+  max-height: 85vh;
+  overflow: auto;
+  margin: auto;
+}
+#album header {
+  justify-content: space-between;
+  position: sticky;
+  top: -12px;
+  background: #f4efe5;
+}
+#album h2 {
+  font-size: 18px;
+}
+#album canvas {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: auto;
+}
+#album article {
+  padding: 12px;
+  border-bottom: 1px solid #d8c8b0;
+  white-space: pre-wrap;
+}
+#album::backdrop {
+  background: #251f1ed1;
+}
+#book-intro {
+  overflow-wrap: anywhere;
+}
+#book-file {
+  max-width: 100%;
+}
+#old-book-code {
+  font-size: 16px;
+}
+@media (max-width: 520px) {
+  #bar button {
+    font-size: 13px;
+    padding: 7px 6px;
+  }
+  #write-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  #credit {
+    font-size: 11px;
+  }
+  #credit img {
+    width: 26px;
+    height: 26px;
+  }
+}
+@media (max-width: 360px) {
+  #bar button {
+    font-size: 12px;
+    padding: 6px 4px;
+  }
+}
