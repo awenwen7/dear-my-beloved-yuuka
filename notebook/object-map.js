@@ -35,7 +35,7 @@
     };
   }
 
-  function indexBook() {
+  function indexBook(manual=false) {
     const cover = document.querySelector(".archive-home .reference-stage svg");
     const book = document.querySelector("main .folder-page");
     if (!cover || !book) return;
@@ -98,8 +98,8 @@
       // transition when location.hash already points at a different page.
       const tab = tabs.find((b) => b.classList.contains("sel"));
       const match = tab?.getAttribute("onclick")?.match(/folder-(\d+)-(\d+)/);
-      if (!match) return;
-      const folder = "v36/f" + match[1];
+      if (!match && !manual) return;
+      const folder = "v36/f" + (match?.[1] ?? "custom");
       const base = folder + "/spread" + tabs.indexOf(tab);
       tabs.forEach((button, i) => visit(button, book, folder + "/tab" + i, "tab"));
       add(base, "spread", spread, spread);
@@ -127,8 +127,8 @@
       });
     }
     const observer = new MutationObserver(schedule);
-    observer.observe(book, { childList: true, subtree: true });
-    observer.observe(cover, { childList: true });
+    if (!manual) observer.observe(book, { childList: true, subtree: true });
+    if (!manual) observer.observe(cover, { childList: true });
     refresh();
     window.v36Objects = Object.freeze({
       entries: () => objects.values(),
@@ -136,6 +136,7 @@
       forNode: (node) => Array.from(byNode.get(node) || []),
       bounds: (id) => (objects.has(id) ? bounds(objects.get(id)) : null),
     });
+    return refresh;
   }
   window.indexV36Book = indexBook;
 })();

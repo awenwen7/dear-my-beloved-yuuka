@@ -2,13 +2,14 @@
 // Verify the pinned encrypted edition before saving any rows or rendering its HTML.
 const digest = "a40a23e945fb30288e594cc4e051ed69c4b7f4bc2b65f84f8387c8fb09353728";
 const part = "notebook-v1-part-";
-const category = "little-things";
-const table = "/rest/v1/memories";
+
+const table = "/rest/v1/lt_archive";
 const size = 3600; // 4,800 base64 characters, below the existing 5,000 character limit.
 const batch = 160;
 const marker = "notebook-v1-ready-";
-const select = table + "?select=body&category=eq.little-things&body=like.";
+const select = table + "?select=body&book=eq.wen&body=like.";
 export const lookup = select + marker + "*&order=created_at.desc&limit=1";
+export const legacy = api => (path) => api(path.replace("lt_archive","memories").replace("book=eq.wen","category=eq.little-things"));
 export const keyBytes = (entry) =>
   Uint8Array.from(atob(entry.body.split(":")[1]), (c) => c.charCodeAt(0));
 
@@ -58,7 +59,7 @@ async function localSource(file) {
   return new TextDecoder().decode(output);
 }
 async function remoteSource(signal) {
-  const res = await fetch("/forever-my-beloved-yuuka/little-things.html", {
+  const res = await fetch("https://awenwen7.github.io/forever-my-beloved-yuuka/little-things.html", {
     credentials: "omit",
     signal,
     redirect: "error",
@@ -69,6 +70,7 @@ async function remoteSource(signal) {
 export async function source(signal, file) {
   const html = await (file ? localSource(file) : remoteSource(signal));
   signal.throwIfAborted();
+
   // Treat the old file as data; do not execute code from the download.
   const fields = Array.from(html.matchAll(/decode\('([A-Za-z0-9+/=]+)'\)/g), (m) => atob(m[1]));
   if (fields.length !== 3 || fields[0].length !== 16 || fields[1].length !== 12)
@@ -80,7 +82,7 @@ export async function source(signal, file) {
   return verified(bytes);
 }
 const label = (i) => part + String(i).padStart(4, "0") + "-";
-const row = (body) => ({ category, photo: null, body });
+const row = (body) => ({ body });
 async function parts(api, total, onProgress) {
   const found = new Map();
   const limit = 400;

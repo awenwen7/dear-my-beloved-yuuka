@@ -35,9 +35,34 @@
       return;
     removeEventListener("message", receive);
     const indexBook = window.indexV36Book;
+    const mount = window.mountNotebook;
+    const port = event.ports[0];
+    let source=event.data.html;
+    // Only the pinned edition is accepted by the parent. Reuse its renderer to
+    // obtain the original sheet templates without changing the visible URL.
+    if(port)source=source.replaceAll("location.hash.match(", "(window.ltPath || location.hash).match(")
+      .replace(/setup\(\);new MutationObserver[^<]+?update\(\)\}\)\(\);/, `
+        let small=mq.matches;
+        const sheets=Array.from(document.querySelectorAll("style"));
+        setup();
+        addEventListener('resize',()=>{
+          if(!innerWidth)return;
+          if(small!==mq.matches){
+            small=mq.matches;
+            if (small) setup(); else for(const st of sheets) st.textContent=st.textContent;
+          }
+          window.ltResize?.();
+        });
+      })();`)
+      .replace("</head>",'<link rel="stylesheet" href="studio.css"></head>');
+    const initial=event.data.document, canEdit=event.data.canEdit===true;
+
     document.open();
-    document.addEventListener("DOMContentLoaded", indexBook, { once: true });
-    document.write(prepare(event.data.html));
+    document.addEventListener("DOMContentLoaded", () => {
+      if(!port) return indexBook();
+      mount({port,initial,canEdit,indexBook});
+    }, { once:true });
+    document.write(prepare(source));
     document.close();
   });
   if (parent !== window) parent.postMessage({ type: "reader-ready" }, location.origin);

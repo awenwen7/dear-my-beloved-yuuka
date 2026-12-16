@@ -39,7 +39,7 @@ def resources(archive):
         "/archive": ("application/octet-stream", encrypted),
         "/edition": ("text/plain", edition.encode()),
     }
-    for name in ("notebook/index.html", "notebook/paper.js", "notebook/object-map.js",
+    for name in ("notebook/index.html", "notebook/tools.js", "notebook/layers.js", "notebook/notebook.js", "notebook/paper.js", "notebook/object-map.js",
                  "navigation/navigation.css", "navigation/navigation.js"):
         path = ROOT / name
         mime = {".html": "text/html", ".js": "text/javascript", ".css": "text/css"}

@@ -13,7 +13,7 @@ export const names = {
   clip: "クリップ",
 };
 const papers = ["#fffcf4", "#f8e5e3", "#e7eee4", "#dfedf3"];
-export function paint(canvas, doc, images, selected = -1) {
+export function paint(canvas, doc, images, selected = -1, transparent=false) {
   const c = canvas.getContext("2d");
   const H = heightFor(doc);
   c.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
@@ -26,7 +26,7 @@ export function paint(canvas, doc, images, selected = -1) {
     c.fill(new Path2D(d));
   };
   const notebook = doc.layout === "v36";
-  if (notebook) {
+  if (!transparent && notebook) {
     rect(doc.paper ? papers[doc.paper] || "#f3eee4" : "#f3eee4", 0, 0, W, H);
     const grid = (18 * W) / 482;
     for (let x = grid; x < W; x += grid) rect("#a58e7930", x - 2, 0, 2, H);
@@ -47,7 +47,7 @@ export function paint(canvas, doc, images, selected = -1) {
     c.textAlign = "right";
     c.fillText("W & Y", W - 50, H - 32);
     c.restore();
-  } else {
+  } else if (!transparent) {
     rect((!doc.paper && doc.stock?.paper) || papers[doc.paper] || papers[0], 0, 0, W, H);
     if (!doc.paper && !doc.stock)
       for (let y = 20; y < H; y += 40)
