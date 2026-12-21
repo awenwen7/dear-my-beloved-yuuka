@@ -89,3 +89,37 @@ const tracks = [
     year: 1978,
   },
 ];
+
+// _tools/music/lyrics.cjs が確認したファイルだけを読み込む。
+const lyricIndex = {
+  "21": {
+    "files": []
+  },
+  "odori-ko": {
+    "files": []
+  },
+  "kinmokusei": {
+    "files": []
+  },
+  "her": {
+    "files": []
+  },
+  "tsuyu": {
+    "files": []
+  },
+  "look-back": {
+    "files": []
+  },
+  "september": {
+    "files": []
+  }
+};
+for (const song of tracks) {
+  if (song.type === "instrumental") {
+    song.lyrics = null;
+    continue;
+  }
+  const { files, revision } = lyricIndex[song.id] || { files: [] };
+  song.lyrics = { revision };
+  for (const key of files) song.lyrics[key] = `music/lyrics/${song.id}/${key}.lrc`;
+}

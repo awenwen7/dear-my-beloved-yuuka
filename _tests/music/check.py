@@ -104,6 +104,9 @@ def exercise(pw, engine):
             });
         }""")
     print('PASS responsive',errors,flush=True)
+    from lyrics import exercise_lyrics
+    exercise_lyrics(page, data, WIDTHS if not os.getenv("QUICK") else WIDTHS[-1:], engine, OUTPUT)
+    assert not errors,errors
     def expect_index(i, settle=705):
         wait(settle)
         track=data[i]
@@ -123,7 +126,12 @@ def exercise(pw, engine):
     def goto_end():
         page.wait_for_function('Number.isFinite('+a+'.duration)')
         try:
-            page.wait_for_function(a+".readyState>=3 && !"+a+".seeking")
+            # WebKit can keep HAVE_CURRENT_DATA while playing a seekable stream.
+            page.wait_for_function("""() => {
+                const a = document.querySelector('audio');
+                return a.readyState >= 2 && !a.seeking && a.seekable.length &&
+                    a.seekable.end(a.seekable.length-1) >= a.duration - .45;
+            }""")
         except Exception:
             print(ev("""()=>{const m=document.querySelector('audio');return [m.currentSrc,m.currentTime,m.duration,m.readyState,m.networkState,m.paused,m.loop,m.ended,m.seeking,m.error?.code]}"""))
             raise

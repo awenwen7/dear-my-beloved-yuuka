@@ -14,8 +14,11 @@ layout: null
   <link rel="stylesheet" href="navigation/navigation.css?v=book1">
   {% include_relative navigation/collection-head.html %}
   <link rel="stylesheet" href="css/music.css">
-  <script defer src="js/songs.js?v=silver3"></script>
-  <script defer src="js/music.js"></script>
+  <link rel="stylesheet" href="css/lyrics.css?v=silver4">
+  <script defer src="js/songs.js?v=silver4"></script>
+  <script defer src="js/lrc.js?v=silver4"></script>
+  <script defer src="js/lyrics.js?v=silver4"></script>
+  <script defer src="js/music.js?v=silver4"></script>
 </head>
 <body data-section="music" data-page-title="Music Library" data-nav-color="#292B30">
   {% include_relative navigation/collection-nav.html %}
@@ -39,6 +42,16 @@ layout: null
           </div>
         </header>
         <div id="stage" role="group" aria-label="ディスク。スクロール、スワイプ、矢印キーで曲を選択"></div>
+        <section id="lyrics-panel" inert aria-hidden="true" aria-label="歌詞">
+          <div class="lyrics-heading">
+            <span class="eyebrow"><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M1 2h20M1 8h13M1 14h17"/></svg>LYRICS</span>
+            <select id="lyrics-mode" aria-label="歌詞の表示言語" hidden></select>
+            <button id="lyrics-close" aria-label="歌詞を閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+          </div>
+          <p id="lyrics-message" role="status"></p>
+          <ol id="lyrics-lines" aria-label="行を選んで再生位置を移動" hidden></ol>
+          <p id="lyrics-notice" role="status"></p>
+        </section>
       </div>
       <audio id="audio-player" preload="metadata"></audio>
       <div id="status" role="status"></div>

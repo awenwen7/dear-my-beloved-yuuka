@@ -1,0 +1,17 @@
+{
+  "recording": {
+    "id": "21",
+    "title": "21",
+    "artist": "Gracie Abrams",
+    "album": "minor",
+    "year": 2020,
+    "language": "en",
+    "type": "vocal",
+    "durationMs": 185809,
+    "audioSha256": "275e5952a7951d7a5ed112340f336b6f057679c1f7384c46d14c0bd40d1fa514"
+  },
+  "embeddedLyrics": false,
+  "status": "pending",
+  "files": {},
+  "releaseReference": "https://music.apple.com/us/song/1521724994"
+}

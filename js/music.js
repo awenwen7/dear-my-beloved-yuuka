@@ -17,6 +17,7 @@
   const metadata = $("metadata"),
     message = $("status");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const lyrics = createMusicLyrics(audio, stage);
   const transition = 650;
   const pad = (n) => String(n).padStart(2, "0");
   const time = (t) =>
@@ -153,7 +154,7 @@
     button.innerHTML = '<span class="disc-face"><img alt=""><span class="hub"></span></span>';
     cover(button.querySelector("img"), track);
     button.onclick = () => {
-      if (track === current) toggle();
+      if (track === current) lyrics.toggle();
       else choose(track, playing, Math.sign(Number(button.style.getPropertyValue("--offset"))));
     };
     return button;
@@ -244,9 +245,8 @@
     playing = !!current && !audio.paused && !audio.ended && !audio.error;
     icon(play, playing ? "pause" : "play");
     label(play, playing ? "一時停止" : "再生");
-    for (const [id, { button, offset }] of slots) {
+    for (const { button, offset } of slots.values()) {
       button.classList.toggle("is-playing", offset === 0 && playing);
-      if (!offset) button.setAttribute("aria-label", play.title + "：" + current.title);
     }
     for (const [track, row] of rows) {
       const active = track === current;
@@ -314,6 +314,7 @@
     }
     updateInfo(animate);
     layout(animate);
+    lyrics.select(current);
     $("number").textContent = pad(songs.indexOf(current) + 1);
     $("total").textContent = pad(songs.length);
     play.disabled = !current;
@@ -360,7 +361,10 @@
     scrubbing = true;
   };
   seek.oninput = () => {
-    if (!seek.disabled) audio.currentTime = (audio.duration * seek.value) / 100;
+    if (!seek.disabled) {
+      audio.currentTime = (audio.duration * seek.value) / 100;
+      lyrics.sync();
+    }
     timeline();
   };
   for (const event of ["change", "pointercancel", "lostpointercapture", "blur"]) {
@@ -441,7 +445,7 @@
       e.ctrlKey ||
       e.metaKey ||
       e.shiftKey ||
-      e.target.closest("input,textarea,select,[contenteditable],dialog") ||
+      e.target.closest("input,textarea,select,[contenteditable],dialog,#lyrics-panel") ||
       document.querySelector(
         "dialog[open],.side-menu.active,#language-menu:not([hidden]),#aboutModal:not([hidden])",
       )

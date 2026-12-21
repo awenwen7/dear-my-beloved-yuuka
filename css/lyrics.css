@@ -1,0 +1,154 @@
+/* Move only the outer button. The continuously rotating disc face stays mounted. */
+.lyrics-open .music-disc[data-distance="0"] {
+  transform: translate(-50%, -50%) translate(max(-22vw, -285px), 25%) rotate(0deg) scale(0.68);
+}
+.lyrics-open .music-disc:not([data-distance="0"]) {
+  opacity: 0;
+  pointer-events: none;
+}
+#lyrics-panel {
+  position: absolute;
+  z-index: 12;
+  inset: var(--space) auto var(--space) 50%;
+  width: calc(var(--width) / 2);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition:
+    opacity 420ms ease,
+    transform var(--time) ease,
+    visibility 0s 420ms;
+}
+.lyrics-open #lyrics-panel {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 110ms, 0s, 0s;
+}
+.lyrics-heading {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--music-border);
+}
+.lyrics-heading .eyebrow {
+  margin-right: auto;
+}
+#lyrics-mode {
+  background: transparent;
+  font: inherit;
+  font-size: 0.88rem;
+  color: var(--music-text);
+  border: 0;
+  max-width: 60%;
+  min-height: 40px;
+  cursor: pointer;
+}
+#lyrics-close,
+.music .lyric-heart {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+#lyrics-close {
+  margin-right: -10px;
+}
+#lyrics-close svg {
+  width: 20px;
+}
+#lyrics-message:not(:empty) {
+  margin: auto;
+  font: 400 clamp(0.94rem, 1.38vw, 1.15rem) / 1.8 var(--serif);
+  color: #6c6e74;
+  letter-spacing: 0.055em;
+  text-align: center;
+}
+#lyrics-notice {
+  font-size: 0.78rem;
+}
+#lyrics-lines {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  list-style: none;
+  --fade: linear-gradient(transparent, black 18%, black 82%, transparent);
+  mask-image: var(--fade);
+  -webkit-mask-image: var(--fade);
+  overflow-anchor: none;
+}
+#lyrics-lines::-webkit-scrollbar {
+  display: none;
+}
+#lyrics-lines::before,
+#lyrics-lines::after {
+  content: "";
+  display: block;
+  height: 50%;
+}
+#lyrics-lines li {
+  display: flex;
+  align-items: center;
+  color: #85888e;
+  transition: color 220ms;
+}
+#lyrics-lines li[aria-current] {
+  color: var(--music-text);
+}
+.music .lyric-seek {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 11px 2px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  font: 400 clamp(1rem, 1.35vw, 1.18rem) / 1.55 var(--serif);
+}
+[aria-current] .lyric-seek {
+  font-size: clamp(1.18rem, 1.75vw, 1.55rem);
+  font-weight: 600;
+}
+.lyric-seek small {
+  display: block;
+  font:
+    400 0.83em/1.5 "Helvetica Neue",
+    "Noto Sans CJK TC",
+    sans-serif;
+  margin-top: 3px;
+}
+.lyric-heart svg {
+  width: 18px;
+}
+.lyric-heart[aria-pressed="true"] svg {
+  color: var(--music-text);
+  fill: currentColor;
+}
+#lyrics-lines :focus-visible {
+  outline-offset: -3px;
+}
+@media (max-width: 700px) {
+  .lyrics-open .music-disc[data-distance="0"] {
+    transform: translate(-50%, -50%) translate(0, -52%) rotate(0deg) scale(0.56);
+  }
+  #lyrics-panel {
+    inset: auto 0 0;
+    margin-inline: auto;
+    width: var(--width);
+    height: calc(var(--disc) * 1.08 + var(--space));
+  }
+  .lyrics-heading .eyebrow {
+    font-size: 0.62rem;
+    gap: 7px;
+  }
+  #lyrics-mode {
+    font-size: 0.81rem;
+  }
+  .music .lyric-seek {
+    padding-block: 7px;
+  }
+}

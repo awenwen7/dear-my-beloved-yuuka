@@ -1,0 +1,17 @@
+{
+  "recording": {
+    "id": "september",
+    "title": "September",
+    "artist": "Earth, Wind & Fire",
+    "album": "The Best of Earth, Wind & Fire, Vol. 1",
+    "year": 1978,
+    "language": "en",
+    "type": "vocal",
+    "durationMs": 215160,
+    "audioSha256": "eb41d2657b7ab3a39754a854c84a473a3e1ede682aa416a31ba882ad5e716982"
+  },
+  "embeddedLyrics": false,
+  "status": "pending",
+  "files": {},
+  "releaseReference": "https://music.apple.com/us/song/1456623340"
+}
