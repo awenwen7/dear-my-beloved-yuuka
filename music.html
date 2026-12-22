@@ -13,12 +13,12 @@ layout: null
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="navigation/navigation.css?v=book1">
   {% include_relative navigation/collection-head.html %}
-  <link rel="stylesheet" href="css/music.css">
-  <link rel="stylesheet" href="css/lyrics.css?v=silver4">
-  <script defer src="js/songs.js?v=silver4"></script>
-  <script defer src="js/lrc.js?v=silver4"></script>
-  <script defer src="js/lyrics.js?v=silver4"></script>
-  <script defer src="js/music.js?v=silver4"></script>
+  <link rel="stylesheet" href="css/music.css?v=4b">
+  <link rel="stylesheet" href="css/lyrics.css?v=silver4b">
+  <script defer src="js/songs.js?v=silver4b"></script>
+  <script defer src="js/lrc.js?v=silver4b"></script>
+  <script defer src="js/lyrics.js?v=silver4b"></script>
+  <script defer src="js/music.js?v=silver4b"></script>
 </head>
 <body data-section="music" data-page-title="Music Library" data-nav-color="#292B30">
   {% include_relative navigation/collection-nav.html %}
@@ -50,6 +50,7 @@ layout: null
           </div>
           <p id="lyrics-message" role="status"></p>
           <ol id="lyrics-lines" aria-label="行を選んで再生位置を移動" hidden></ol>
+          <button id="lyrics-return" hidden>再生中の行に戻る</button>
           <p id="lyrics-notice" role="status"></p>
         </section>
       </div>

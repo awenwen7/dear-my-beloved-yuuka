@@ -826,3 +826,26 @@ body[data-section="music"] .side-menu:not(.active) {
     touch-action: pan-y pinch-zoom;
   }
 }
+
+#progress-bar {
+  touch-action: none;
+}
+#progress-bar::-webkit-slider-thumb {
+  transition: transform 150ms;
+}
+#progress-bar::-moz-range-thumb {
+  transition: transform 150ms;
+}
+#progress-bar:is(:hover, :active)::-webkit-slider-thumb {
+  transform: scale(1.35);
+}
+#progress-bar:is(:hover, :active)::-moz-range-thumb {
+  transform: scale(1.35);
+}
+@media (pointer: coarse), (max-width: 700px) {
+  .music #progress-bar {
+    position: relative;
+    height: 44px;
+    margin-block: -9px;
+  }
+}

@@ -152,3 +152,12 @@
     padding-block: 7px;
   }
 }
+#lyrics-return {
+  align-self: center;
+  min-height: 36px;
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  padding-inline: 14px;
+  border: 1px solid var(--music-border);
+  border-radius: 999px;
+}

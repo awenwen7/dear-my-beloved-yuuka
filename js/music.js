@@ -264,6 +264,7 @@
     const duration = audio.duration;
     const ready = Number.isFinite(duration) && duration > 0 && !!current && !audio.error;
     seek.disabled = !ready;
+    if (!ready) scrubbing = false;
     if (!scrubbing) seek.value = ready ? (audio.currentTime * 100) / duration : 0;
     fill(seek);
     const elapsed = ready
@@ -357,25 +358,82 @@
   for (const event of ["playing", "play", "pause"]) audio.addEventListener(event, syncPlayback);
   for (const event of ["durationchange", "timeupdate", "loadedmetadata", "emptied"])
     audio.addEventListener(event, timeline);
-  seek.onpointerdown = () => {
-    scrubbing = true;
-  };
-  seek.oninput = () => {
-    if (!seek.disabled) {
-      audio.currentTime = (audio.duration * seek.value) / 100;
-      lyrics.sync();
-    }
+  // Keep the native range for keyboard and assistive technology. Pointer
+  // capture lets a finger leave the thin track without losing the drag.
+  function seekTo(seconds) {
+    if (seek.disabled || !Number.isFinite(seconds)) return;
+    audio.currentTime = Math.max(0, Math.min(audio.duration, seconds));
+    lyrics.sync();
     timeline();
-  };
-  for (const event of ["change", "pointercancel", "lostpointercapture", "blur"]) {
-    seek.addEventListener(event, () => {
-      scrubbing = false;
-      timeline();
-    });
   }
-  window.addEventListener("pointerup", () => {
+  function preview(event) {
+    const rect = seek.getBoundingClientRect();
+    seek.value = (100 * (event.clientX - rect.left)) / rect.width;
+    timeline();
+  }
+  seek.onpointerdown = (event) => {
+    if (event.button !== 0 || !event.isPrimary || seek.disabled) return;
+    event.preventDefault();
+    seek.focus({ preventScroll: true });
+    seek.setPointerCapture(event.pointerId);
+    scrubbing = true;
+    preview(event);
+  };
+  seek.onpointermove = (event) => {
+    if (scrubbing && seek.hasPointerCapture(event.pointerId)) preview(event);
+  };
+  seek.onpointerup = (event) => {
+    if (!scrubbing || !event.isPrimary) return;
+    preview(event);
     scrubbing = false;
-  });
+    seekTo((audio.duration * seek.value) / 100);
+  };
+  function cancelDrag() {
+    scrubbing = false;
+    timeline();
+  }
+  seek.onpointercancel = seek.onlostpointercapture = cancelDrag;
+  window.addEventListener("blur", cancelDrag);
+  seek.oninput = () => {
+    if (!scrubbing) seekTo((audio.duration * seek.value) / 100);
+  };
+  seek.onkeydown = (event) => {
+    const step = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    if (!scrubbing) seekTo(audio.currentTime + step * (event.shiftKey ? 10 : 5));
+  };
+  for (const event of ["seeking", "seeked"]) audio.addEventListener(event, timeline);
+
+  let scrolling;
+  function stopScroll() {
+    cancelAnimationFrame(scrolling);
+    scrolling = null;
+  }
+  for (const event of ["wheel", "touchstart", "pointerdown", "keydown"])
+    window.addEventListener(event, stopScroll, { capture: true, passive: true });
+  document.querySelector(".jump").onclick = (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    stopScroll();
+    const start = window.scrollY;
+    const top = document.querySelector(".site-header").getBoundingClientRect().bottom;
+    const distance = $("collection").getBoundingClientRect().top - top - 18;
+    const began = performance.now();
+    function move(now) {
+      const fraction = reduced.matches ? 1 : Math.min(1, Math.max(0, (now - began) / 720));
+      window.scrollTo({
+        top: start + (distance * (1 - Math.cos(Math.PI * fraction))) / 2,
+        behavior: "instant",
+      });
+      if (fraction < 1) scrolling = requestAnimationFrame(move);
+      else {
+        scrolling = null;
+        if (location.hash !== "#collection") window.history.pushState(null, "", "#collection");
+      }
+    }
+    move(began);
+  };
 
   // Wheel bursts have a momentum tail. Require both a quiet gap and a
   // completed transition before counting the next gesture.

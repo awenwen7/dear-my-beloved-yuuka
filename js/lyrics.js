@@ -52,7 +52,24 @@ function createMusicLyrics(audio, stage) {
     return data;
   }
 
+  const resume = element("lyrics-return");
+  function readManually() {
+    if (!resume.hidden) return;
+    lines.scrollTo({ top: lines.scrollTop, behavior: "instant" });
+    resume.hidden = false;
+  }
+  lines.addEventListener("wheel", readManually, { passive: true });
+  lines.addEventListener("touchmove", readManually, { passive: true });
+  lines.addEventListener("keydown", (event) => {
+    if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", "Tab"].includes(event.key))
+      readManually();
+  });
+  resume.onclick = () => {
+    resume.hidden = true;
+    center(true);
+  };
   function center(smooth) {
+    if (!resume.hidden) return;
     const row = active?.row || lines.firstElementChild;
     if (!row) return;
     lines.scrollTo({
@@ -104,6 +121,7 @@ function createMusicLyrics(audio, stage) {
       jump.append(sub);
     }
     jump.onclick = () => {
+      resume.hidden = true;
       audio.currentTime = Math.max(0, cue.ms / 1000);
       sync();
       center(false);
@@ -135,6 +153,7 @@ function createMusicLyrics(audio, stage) {
   }
 
   function render() {
+    resume.hidden = true;
     const [key, translation] = mode.value.split("+");
     // Match actual timestamps only. A missing translation must not shift later lines.
     const translated = new Map(texts[translation]?.map((c) => [c.ms, c.text]));
@@ -157,6 +176,7 @@ function createMusicLyrics(audio, stage) {
   mode.onchange = render;
 
   async function refresh() {
+    resume.hidden = true;
     request?.abort();
     request = new AbortController();
     const { signal } = request;
