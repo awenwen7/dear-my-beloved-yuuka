@@ -280,7 +280,21 @@
     syncPlayback();
     timeline();
   }
+  let pendingAudio;
   function start() {
+    if (pendingAudio) {
+      const pending = pendingAudio;
+      enableVolume();
+      pending.then(() => {
+        if (current && current.src && !pendingAudio && pending.track === current) start();
+      });
+      return;
+    }
+    if (current?.download && !current.src) {
+      loadPrivate(current);
+      start();
+      return;
+    }
     if (!current) return;
     enableVolume();
     const request = loadId;
@@ -299,6 +313,27 @@
     if (audio.paused || audio.ended || audio.error) start();
     else audio.pause();
   }
+  function loadPrivate(track) {
+    message.textContent = "読み込み中…";
+    const pending = track
+      .download()
+      .then((url) => {
+        if (pending !== pendingAudio) return URL.revokeObjectURL(url);
+        track.src = url;
+        audio.src = url;
+        audio.load();
+        message.textContent = "";
+      })
+      .catch(() => {
+        if (pending === pendingAudio)
+          message.textContent = "読み込みに失敗しました。再生で再試行してください。";
+      })
+      .finally(() => {
+        if (pending === pendingAudio) pendingAudio = null;
+      });
+    pending.track = track;
+    pendingAudio = pending;
+  }
   function choose(track, autoplay = false, direction = 0) {
     syncLoop();
     const changed = current !== track;
@@ -306,12 +341,18 @@
     if (changed) {
       loadId++;
       audio.pause();
+      pendingAudio = null;
+      if (current?.download && current.src) {
+        URL.revokeObjectURL(current.src);
+        current.src = "";
+      }
       current = track;
       scrubbing = false;
       message.textContent = "";
-      if (track) audio.src = track.src;
+      if (track?.src) audio.src = track.src;
       else audio.removeAttribute("src");
       audio.load();
+      if (track?.download) loadPrivate(track);
     }
     updateInfo(animate);
     layout(animate);
@@ -562,7 +603,8 @@
       list.append(node);
     });
     document.querySelector(".empty").hidden = songs.length > 0;
-    choose(songs.includes(current) ? current : songs[0] || null);
+    choose(songs.find((t) => t.id === current?.id) || songs[0] || null);
+    document.dispatchEvent(new Event("music-list"));
   }
   buttons("type", { all: "All", vocal: "歌入り", instrumental: "インスト（純音楽）" });
   buttons("language", {
@@ -581,6 +623,7 @@
     filter();
     search.focus({ preventScroll: true });
   };
+  document.addEventListener("music-update", filter);
   syncModes();
   syncVolume();
   filter();

@@ -16,6 +16,7 @@ function createMusicLyrics(audio, stage) {
     texts = {};
 
   async function load(song, key, signal) {
+    if (song.readLyrics && song.assets[key]) return parseLrc(await song.readLyrics(key)).cues;
     const path = song.lyrics[key];
     if (!/^[a-z0-9_-]+$/i.test(song.id) || path !== "music/lyrics/" + song.id + "/" + key + ".lrc")
       throw Error("Invalid lyric path");

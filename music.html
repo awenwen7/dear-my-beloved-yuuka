@@ -14,11 +14,13 @@ layout: null
   <link rel="stylesheet" href="navigation/navigation.css?v=book1">
   {% include_relative navigation/collection-head.html %}
   <link rel="stylesheet" href="css/music.css?v=4b">
-  <link rel="stylesheet" href="css/lyrics.css?v=silver4b">
-  <script defer src="js/songs.js?v=silver4b"></script>
-  <script defer src="js/lrc.js?v=silver4b"></script>
-  <script defer src="js/lyrics.js?v=silver4b"></script>
-  <script defer src="js/music.js?v=silver4b"></script>
+  <link rel="stylesheet" href="css/lyrics.css?v=silver5">
+  <script defer src="js/songs.js?v=silver5"></script>
+  <script defer src="js/lrc.js?v=silver5"></script>
+  <script defer src="js/lyrics.js?v=silver5"></script>
+  <script defer src="js/music.js?v=silver5"></script>
+  <link rel="stylesheet" href="music/library/library.css">
+  <script type="module" src="music/library/library.js"></script>
 </head>
 <body data-section="music" data-page-title="Music Library" data-nav-color="#292B30">
   {% include_relative navigation/collection-nav.html %}
@@ -79,7 +81,13 @@ layout: null
       </div>
     </section>
     <section id="collection" aria-labelledby="all-heading">
-      <h2 id="all-heading">♡ 曲一覧 <span>ALL SONGS</span></h2>
+      <div class="library-head"><h2 id="all-heading">♡ 曲一覧 <span>ALL SONGS</span></h2>
+        <div id="music-tools" hidden>
+          <button id="add-track" aria-label="音楽を追加"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+          <button id="edit-tracks" aria-label="編集" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m4 16 13-13 4 4-13 13-5 1zM14 6l4 4"/></svg></button>
+          <button id="music-trash" aria-label="ゴミ箱"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button>
+        </div></div>
+        <p id="music-note" role="status"></p>
       <label class="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
         <input type="search" id="search-input" placeholder="曲名・アーティスト・アルバムを検索" aria-label="曲名・アーティスト・アルバムを検索">
@@ -107,5 +115,21 @@ layout: null
       </button></li>
     </template>
   </main>
+  <dialog id="library" aria-labelledby="lib-title"><h2 id="lib-title"></h2>
+    <form id="music-form">
+      <div class="art"><canvas width="400" height="400"></canvas><label>ジャケット画像<input name="image" type="file" accept="image/*"></label></div>
+      <label>音楽ファイルを選択<input name="mp3" type="file" accept=".mp3,audio/mpeg"></label>
+      <label>曲名<input name="title" maxlength="240" required></label>
+      <label>アーティスト<input name="artist"></label>
+      <label>アルバム<input name="album"></label>
+      <div class="pair"><label>発売年<input name="year" type="number" min="1000" max="9999"></label><label>長さ<input name="lengthLabel" readonly></label></div>
+      <div class="pair"><label>音楽タイプ<select name="type"><option value="vocal">歌入り</option><option value="instrumental">インスト</option></select></label>
+      <label>言語<select name="language"><option value="other">その他</option><option value="ja">日本語</option><option value="en">英語</option><option value="zh">中国語</option><option value="ko">韓国語</option><option value="none">言語なし</option></select></label></div>
+      <details><summary>歌詞（使用許諾のある LRC のみ）</summary></details>
+      <small id="credits"></small>
+    </form>
+    <div id="bin"></div><progress hidden max="100"></progress><p role="status"></p>
+    <footer><button id="cancel-track">キャンセル</button><button id="save-track" form="music-form">曲を追加する</button></footer>
+  </dialog>
 </body>
 </html>
