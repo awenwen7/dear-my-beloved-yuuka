@@ -92,6 +92,7 @@ with sync_playwright() as pw:
   l('#library').wait_for(state='hidden')
   p.wait_for_function('tracks.length==='+str(8+slot))
   assert list(rows.values())[-1]['creator']==slot
+  print("received", [len(v[0] or b"") for v in objects.values()])
   assert any(v[0]==Path('music/21.mp3').read_bytes() for v in objects.values())
   print('PASS add',slot)
   if slot==1:continue

@@ -2,7 +2,12 @@ import { defaultOptions } from "./webp/meta.js";
 export async function cover(file, canvas) {
   if (file.size > 20 * 1024 ** 2) throw Error("画像は20 MB以下にしてください");
   const img = new Image(),
-    url = await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});
+    url = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
   try {
     img.src = url;
     await img.decode();
@@ -16,7 +21,7 @@ export async function cover(file, canvas) {
   } catch {
     throw Error("画像を読み込めません。HEIC は JPEG または PNG に変換してください。");
   } finally {
-    img.src="";
+    img.src = "";
   }
   let blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/webp", 0.9));
   if (blob?.type === "image/webp") return blob;
@@ -89,10 +94,10 @@ export async function inspect(file) {
   } catch {
     // WebKit can initially report an indefinite duration for a local file.
     try {
-      const ctx = new OfflineAudioContext(1,1,44100);
+      const ctx = new OfflineAudioContext(1, 1, 44100);
       const fields = tags(b);
       const decoded = await ctx.decodeAudioData(b.buffer);
-      return {fields, duration: decoded.duration};
+      return { fields, duration: decoded.duration };
     } catch {
       throw Error("MP3 を再生できません");
     }
