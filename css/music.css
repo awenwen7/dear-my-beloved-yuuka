@@ -799,8 +799,12 @@ body {
   top: auto;
   margin-bottom: 28px;
 }
-body[data-section="music"] .side-menu:not(.active) {
-  box-shadow: none;
+/* Match home despite collection.css centering and the home-only memories stylesheet. */
+body[data-section="music"] .side-menu {
+  text-align: left;
+}
+body[data-section="music"] .side-menu .memories-section {
+  margin-top: 60px;
 }
 @media (min-width: 951px) and (max-height: 800px) {
   .music {
