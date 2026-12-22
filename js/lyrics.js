@@ -54,7 +54,9 @@ function createMusicLyrics(audio, stage) {
   }
 
   const resume = element("lyrics-return");
+  let slide;
   function readManually() {
+    cancelAnimationFrame(slide);
     if (!resume.hidden) return;
     lines.scrollTo({ top: lines.scrollTop, behavior: "instant" });
     resume.hidden = false;
@@ -70,13 +72,23 @@ function createMusicLyrics(audio, stage) {
     center(true);
   };
   function center(smooth) {
+    cancelAnimationFrame(slide);
     if (!resume.hidden) return;
     const row = active?.row || lines.firstElementChild;
     if (!row) return;
-    lines.scrollTo({
-      top: row.offsetTop + (row.offsetHeight - lines.clientHeight) / 2,
-      behavior: smooth && !reduced.matches ? "smooth" : "instant",
-    });
+    const start = lines.scrollTop;
+    const target = row.offsetTop + (row.offsetHeight - lines.clientHeight) / 2;
+    if (!smooth || reduced.matches) {
+      lines.scrollTop = target;
+      return;
+    }
+    const began = performance.now();
+    function move(now) {
+      const t = Math.min(1, Math.max(0, (now - began) / 550));
+      lines.scrollTop = start + (target - start) * (1 - Math.cos(Math.PI * t)) / 2;
+      if (t < 1) slide = requestAnimationFrame(move);
+    }
+    slide = requestAnimationFrame(move);
   }
   function sync(smooth = false) {
     if (!opened || !cues.length) return;
@@ -178,6 +190,7 @@ function createMusicLyrics(audio, stage) {
 
   async function refresh() {
     resume.hidden = true;
+    cancelAnimationFrame(slide);
     request?.abort();
     request = new AbortController();
     const { signal } = request;
@@ -255,6 +268,7 @@ function createMusicLyrics(audio, stage) {
     updateButtons();
     if (opened) refresh();
     else {
+      cancelAnimationFrame(slide);
       request?.abort();
       cancelAnimationFrame(frame);
     }
