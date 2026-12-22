@@ -7,6 +7,7 @@ fail=[True]
 out=OUTPUT
 def intercept(route):
  r=route.request
+ if r.url.startswith(("blob:","data:")):return route.continue_()
  path=unquote(urlsplit(r.url).path)
  if r.url.startswith(SITE):
   name=path.removeprefix('/dear-my-beloved-yuuka/')
@@ -97,6 +98,7 @@ with sync_playwright() as pw:
   print('PASS add',slot)
   if slot==1:continue
   l('.row').last.click()
+  p.wait_for_timeout(1000);print(p.evaluate("()=>{const a=document.querySelector('audio');return [a.error?.code,a.paused,a.readyState,a.duration,document.querySelector('#status').textContent]}"))
   p.wait_for_function("document.querySelector('audio').currentTime>.1")
   l('#progress-bar').press('ArrowRight')
   assert p.evaluate("document.querySelector('audio').currentTime")>4
