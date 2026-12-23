@@ -1,0 +1,755 @@
+#box,
+#box * {
+  box-sizing: border-box;
+}
+body[data-section="letters"] {
+  --letter-white: #faf8f5;
+  --letter-pink: #e7b9c3;
+  --letter-mint: #a6cfc3;
+  --letter-oat: #dcd3c9;
+  --letter-ink: #70574c;
+  --letter-muted: color-mix(
+    in srgb,
+    var(--letter-ink) 90%,
+    var(--letter-white)
+  );
+  --letter-tick: color-mix(in srgb, var(--letter-ink) 48%, transparent);
+  --letter-hover: color-mix(in srgb, var(--letter-mint) 36%, transparent);
+  --letter-press: color-mix(in srgb, var(--letter-pink) 50%, transparent);
+  --letter-sub: color-mix(in srgb, var(--letter-oat) 45%, var(--letter-white));
+  --letter-grain: color-mix(in srgb, var(--letter-ink) 4%, transparent);
+  --letter-light: color-mix(in srgb, var(--letter-white) 62%, transparent);
+  --letter-shade: color-mix(in srgb, var(--letter-oat) 22%, transparent);
+  --letter-scrim: color-mix(in srgb, var(--letter-ink) 32%, transparent);
+  padding: 0;
+  margin: 0;
+  color: var(--letter-ink);
+  font-family: "Noto Serif JP", "Yu Mincho", serif;
+  background: var(--letter-white);
+}
+#box {
+  --w: min(42vw, 62dvh, 620px);
+  --gap: calc(var(--w) * 1.38);
+  height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      125deg,
+      var(--letter-shade),
+      transparent 32%,
+      var(--letter-light) 45%,
+      transparent 67%,
+      var(--letter-shade)
+    ),
+    url(grain.svg);
+  background-blend-mode: normal, soft-light;
+}
+#box:before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  background: repeating-linear-gradient(
+    129deg,
+    var(--letter-grain) 0 5%,
+    transparent 6% 14%
+  );
+  filter: blur(28px);
+  mask-image: linear-gradient(155deg, black, transparent 62%);
+}
+#box header,
+#box footer,
+#ruler,
+#box nav,
+#back {
+  position: absolute;
+  text-align: center;
+  z-index: 5;
+}
+#box header {
+  top: 10%;
+  width: 100%;
+}
+#box h1 {
+  font:
+    italic clamp(34px, 6dvh, 68px) / 1.1 Georgia,
+    serif;
+  letter-spacing: -0.03em;
+  margin: 0 0 7px;
+}
+#box small {
+  letter-spacing: 0.26em;
+  font-size: 12px;
+}
+#box small:before,
+#box small:after {
+  content: "";
+  display: inline-block;
+  width: 33px;
+  height: 1px;
+  background: var(--letter-oat);
+  vertical-align: middle;
+  margin: 0 14px;
+}
+#box button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  min-height: 44px;
+  min-width: 44px;
+  cursor: pointer;
+  vertical-align: middle;
+}
+#box button:hover {
+  background: var(--letter-hover);
+}
+#box button:active {
+  scale: 0.96;
+}
+#box button:disabled {
+  opacity: 0.27;
+  cursor: default;
+}
+#box svg.lucide {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.5;
+  vertical-align: middle;
+}
+#box nav,
+#back {
+  top: max(58px, 10%);
+  right: 4%;
+}
+#back {
+  right: auto;
+  left: 4%;
+}
+#stage {
+  position: absolute;
+  inset: 22% 0 29%;
+  perspective: 1600px;
+}
+#stage,
+#ruler {
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+#stage:active,
+#ruler:active {
+  cursor: grabbing;
+}
+.mail {
+  width: var(--w);
+  aspect-ratio: 1.58;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  transition:
+    opacity 0.45s,
+    scale 0.55s;
+}
+.env,
+.layer,
+.texture,
+.shade,
+.flap,
+.fold,
+.sheet,
+.ink {
+  position: absolute;
+  inset: 0;
+}
+.env {
+  border-radius: 3px;
+  box-shadow:
+    0 2px 2px #59452f40,
+    1px 7px 9px -3px #48352335,
+    3px 22px 34px -11px #49351f45;
+  background: var(--paper);
+}
+.texture {
+  overflow: hidden;
+  background: var(--paper);
+}
+.texture canvas {
+  width: 100%;
+  height: 100%;
+}
+.texture:after,
+.shade {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(145deg, #ffffff32, transparent 58%, #311b0812),
+    url(grain.svg);
+  mix-blend-mode: soft-light;
+}
+.fold {
+  filter: drop-shadow(0 -1px 1px #382a2333);
+}
+.fold .texture {
+  clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+}
+.bottom .texture {
+  clip-path: polygon(0 100%, 48% 44%, 52% 44%, 100% 100%);
+}
+.bottom {
+  filter: drop-shadow(0 -1px 1px #fffc) drop-shadow(0 -2px 3px #33231038);
+}
+.flap {
+  transform-origin: top;
+  filter: drop-shadow(0 1px 0 #fffb) drop-shadow(0 4px 4px #34271655);
+}
+.flap .texture {
+  clip-path: polygon(0 0, 100% 0, 53% 58%, 51% 59%, 49% 59%, 47% 58%);
+}
+.trim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #fff0bf;
+  filter: drop-shadow(0 1px #85683166);
+}
+.wax {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 16%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 32% 22%, #fff5, transparent 30%),
+    linear-gradient(140deg, #fff4, transparent 42%, #16030065), var(--wax);
+  border-radius: 47% 53% 46% 55%/51% 45% 55% 49%;
+  box-shadow:
+    inset 2px 3px 3px #fff7,
+    inset -2px -3px 3px #19070070,
+    1px 3px 1px #3a241778,
+    2px 6px 7px #351e1a66;
+  rotate: -10deg;
+}
+.wax:before {
+  content: "";
+  position: absolute;
+  inset: 11%;
+  border-radius: 50%;
+  box-shadow:
+    inset 1px 3px 4px #230f0a88,
+    0 2px 2px #fff6;
+  border: 2px solid #ffebbd66;
+}
+#box .wax svg {
+  width: 46%;
+  height: 46%;
+  color: #f5d596;
+  filter: drop-shadow(0 -2px 1px #341800aa);
+  stroke-width: 1.2;
+}
+.sheet {
+  inset: 4%;
+  background: var(--paper);
+  box-shadow:
+    0 1px 1px #74512155,
+    0 10px 28px #543b2522;
+  overflow: hidden;
+}
+.ink {
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  touch-action: pan-y;
+  user-select: text;
+  cursor: text;
+  background: linear-gradient(
+    transparent 49%,
+    #6744210a 49.9%,
+    #fff7 50%,
+    transparent 51%
+  );
+}
+#box footer {
+  top: 74%;
+  left: 50%;
+  translate: -50% -50%;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+footer div {
+  width: min(320px, 54vw);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#title {
+  font-size: clamp(16px, 2.35dvh, 24px);
+  letter-spacing: 0.12em;
+  font-weight: 500;
+}
+#by {
+  margin-top: 8px;
+  font:
+    italic 16px Georgia,
+    serif;
+  letter-spacing: 0.07em;
+  color: var(--letter-muted);
+}
+#ruler {
+  bottom: 0;
+  width: 100%;
+  height: 15%;
+  font:
+    14px Georgia,
+    serif;
+  letter-spacing: 0.15em;
+}
+#ticks {
+  position: absolute;
+  top: 40%;
+  bottom: 0;
+  width: 100%;
+  mask-image: linear-gradient(90deg, transparent, #000 20% 80%, transparent);
+}
+.tick {
+  position: absolute;
+  left: 50%;
+  height: 100%;
+  background: repeating-linear-gradient(
+      90deg,
+      var(--letter-tick) 0 1px,
+      transparent 1px 10%
+    )
+    top/100% 14px no-repeat;
+  text-align: left;
+}
+.tick span {
+  display: block;
+  border-left: 1px solid var(--letter-muted);
+  padding-top: 28px;
+  height: 24px;
+}
+.tick em {
+  display: block;
+  translate: -50%;
+  text-align: center;
+  font: 12px Georgia;
+  color: var(--letter-muted);
+}
+#ruler:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 31%;
+  height: 36%;
+  width: 2px;
+  background: var(--letter-ink);
+}
+.read #stage {
+  touch-action: auto;
+  cursor: auto;
+}
+.read .mail:not(.selected),
+.read footer,
+.read #ruler,
+.read header {
+  opacity: 0;
+  pointer-events: none;
+  scale: 0.9;
+}
+#box footer,
+#ruler,
+#box header {
+  transition: 0.45s;
+}
+.read .selected {
+  z-index: 4;
+}
+@media (max-width: 760px) {
+  #box {
+    --w: min(76vw, 54dvh);
+    --gap: calc(var(--w) * 1.1);
+  }
+  #box nav,
+  #back {
+    top: 49px;
+  }
+  #box header {
+    top: 15%;
+  }
+  #box footer {
+    top: 72%;
+    gap: 10px;
+  }
+  #stage {
+    top: 24%;
+  }
+}
+@media (max-height: 630px) {
+  #box header {
+    top: 52px;
+  }
+  #box header small {
+    display: none;
+  }
+  #stage {
+    top: 29%;
+  }
+  #box {
+    --w: 50dvh;
+  }
+  #box footer {
+    top: 75%;
+  }
+  #by {
+    margin: 0;
+  }
+  #ticks {
+    top: 44%;
+  }
+  .tick span {
+    padding-top: 17px;
+  }
+}
+.flap {
+  z-index: 2;
+}
+.wax {
+  z-index: 3;
+}
+.sheet {
+  z-index: 1;
+}
+.fold {
+  z-index: 2;
+}
+#box dialog {
+  color: inherit;
+  margin: 0 0 0 auto;
+  padding: 0 26px;
+  width: min(100%, 480px);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  background: var(--letter-white);
+  border: 0;
+  animation: slide 0.35s ease-out;
+}
+#box dialog::backdrop {
+  background: var(--letter-scrim);
+  animation: fade 0.35s;
+}
+#box dialog.away {
+  transform: translateX(100%);
+  transition: 0.25s;
+}
+#box dialog.away::backdrop {
+  opacity: 0;
+  transition: 0.25s;
+}
+@keyframes slide {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+.bar,
+.actions,
+.row,
+.asset {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--letter-oat);
+}
+.bar,
+.actions {
+  background: var(--letter-white);
+  position: sticky;
+  top: 0;
+  z-index: 7;
+  padding: 10px 0;
+}
+.actions {
+  bottom: 0;
+  top: auto;
+  justify-content: flex-end;
+  gap: 8px;
+}
+#box .actions button:last-child,
+#box .active {
+  background: var(--letter-ink);
+  color: var(--letter-white);
+  padding: 0 18px;
+}
+#box dialog h2 {
+  font-size: 20px;
+  font-weight: 500;
+}
+#box dialog label,
+#box dialog small {
+  font: 13px/1.8 sans-serif;
+  color: var(--letter-ink);
+  display: block;
+}
+#box dialog input:not([type="checkbox"]),
+#box dialog textarea,
+#box dialog select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 9px;
+  background: var(--letter-light);
+  border: 1px solid var(--letter-oat);
+  font: 16px serif;
+  color: var(--letter-ink);
+  margin: 4px 0 14px;
+  height: auto;
+  accent-color: var(--letter-ink);
+}
+#box dialog input[type="color"] {
+  min-height: 44px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 14px;
+}
+#box summary {
+  cursor: pointer;
+  padding: 16px 0;
+}
+.row button,
+.asset button:first-child {
+  text-align: left;
+  flex: 1;
+  padding: 14px;
+  overflow-wrap: anywhere;
+}
+.asset span {
+  display: inline-block;
+  width: 38px;
+  height: 32px;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+.asset canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#sample {
+  position: relative;
+  height: 210px;
+  --w: min(68vw, 280px);
+  touch-action: none;
+  cursor: move;
+  background: var(--letter-sub);
+  margin: 15px 0;
+}
+#sample .ink {
+  touch-action: none;
+  pointer-events: none;
+}
+.archived {
+  position: relative;
+  inset: auto;
+  height: 70dvh;
+}
+@media (prefers-reduced-motion: reduce) {
+  #box * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+#box {
+  background-color: var(--letter-white);
+}
+@media (min-width: 761px) and (max-aspect-ratio: 1/1) {
+  #box {
+    --w: 60vw;
+    --gap: calc(var(--w) * 1.16);
+  }
+}
+@media (max-width: 760px) {
+  #box {
+    --gap: calc(var(--w) * 1.015);
+  }
+}
+#sample .mail {
+  pointer-events: none;
+}
+#sample {
+  position: sticky;
+  top: 68px;
+  z-index: 5;
+}
+@media (max-height: 720px) {
+  #sample {
+    position: relative;
+    top: auto;
+  }
+}
+#stage .ink {
+  overscroll-behavior: contain;
+}
+#box .sheet {
+  right: auto;
+  bottom: auto;
+  width: 92%;
+  height: 92%;
+}
+#box .archived {
+  height: 68dvh;
+  width: 100%;
+}
+#box .mail:focus-visible {
+  outline: 2px solid var(--letter-ink);
+  outline-offset: 8px;
+}
+.leaf {
+  position: absolute;
+  inset: 50% 0 0;
+  background: linear-gradient(#38230e30, transparent 30%), var(--paper);
+  transform-origin: top;
+  box-shadow: 0 3px 12px #44341f33;
+  pointer-events: none;
+}
+.sheet .texture canvas {
+  object-fit: cover;
+}
+
+.presets {
+  display: flex;
+  overflow: auto;
+}
+.presets img {
+  width: 62px;
+  height: 52px;
+  object-fit: cover;
+}
+#box .presets button {
+  min-width: 70px;
+}
+#box .row input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--letter-ink);
+}
+#box footer div {
+  max-width: 54vw;
+}
+#box .leaf {
+  overflow: hidden;
+}
+#box .leaf canvas {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 200%;
+  object-fit: cover;
+}
+#box .leaf:has(canvas)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#38230e30, transparent 30%);
+}
+#box .presets button:disabled {
+  font-size: 11px;
+  min-width: 90px;
+  opacity: 0.65;
+}
+
+#box {
+  text-align: left;
+}
+#box footer {
+  margin: 0;
+  color: var(--letter-ink);
+  font: inherit;
+  letter-spacing: normal;
+}
+#box :is(button, input, select, textarea, summary):focus-visible,
+#open-login:focus-visible {
+  outline: 2px solid var(--letter-ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--letter-mint);
+}
+#box button:active {
+  background: var(--letter-press);
+  color: var(--letter-ink);
+}
+#box .actions button:last-child:hover,
+#box button.active:hover {
+  background: var(--letter-muted);
+}
+#box .actions button:last-child:active,
+#box button.active:active {
+  background: var(--letter-ink);
+  color: var(--letter-white);
+}
+#box header small:before {
+  background: var(--letter-pink);
+}
+#box header small:after {
+  background: var(--letter-mint);
+}
+#box #ruler:after {
+  box-shadow: 0 0 0 1px var(--letter-pink);
+}
+#open-login {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  transform: translateX(-50%);
+  color: var(--letter-white);
+  background: var(--letter-ink);
+  padding: 12px 24px;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+#notice,
+#letter-status {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 55px;
+  max-width: 80%;
+  font-size: 13px;
+  z-index: 9;
+  margin: 0;
+}
+#letter-status:not(:empty) {
+  padding: 6px 12px;
+  background: var(--letter-white);
+  border-bottom: 2px solid var(--letter-pink);
+}
+#box dialog.letter-prompt {
+  margin: auto;
+  width: min(90vw, 410px);
+  height: auto;
+  padding: 20px 24px;
+  border: 1px solid var(--letter-oat);
+  animation: fade 0.2s;
+}
+#box .letter-prompt p {
+  white-space: pre-line;
+  line-height: 1.9;
+}
+#box .letter-prompt .actions {
+  border: 0;
+  padding-bottom: 0;
+}
