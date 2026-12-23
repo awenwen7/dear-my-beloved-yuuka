@@ -41,6 +41,7 @@ const languageMenu = document.getElementById("language-menu");
     ===================================== */
 
 function openSideMenu() {
+  updateCurrentLink();
   sideMenu.classList.add("active");
   menuOverlay.classList.add("active");
 
@@ -112,17 +113,33 @@ updateLanguageCheck();
    ACTIVE MENU LINK
 ===================================== */
 
-const currentPath = window.location.pathname;
-const currentHash = window.location.hash;
+const menuLinks = [...sideMenu.querySelectorAll(".menu-link")];
 
-document.querySelectorAll(".menu-link").forEach((link) => {
-  const linkURL = new URL(link.href, window.location.href);
+function updateCurrentLink() {
+  const { pathname, hash } = window.location;
+  const file = pathname.split("/").pop();
+  const home = !file || file === "index.html";
+  const section = file.replace(/^records-/, "").replace(/\.html$/, "");
+  const current = home
+    ? menuLinks.find((link) => hash && link.hash === hash) ||
+      menuLinks.find((link) => link.hash === "#home")
+    : menuLinks.find((link) => link.dataset.collection === section) ||
+      menuLinks.find((link) => link.dataset.collection === document.body.dataset.section);
 
-  // 標示目前所在頁面
-  if (linkURL.pathname === currentPath && (linkURL.hash === "" || linkURL.hash === currentHash)) {
-    link.classList.add("active");
-    link.setAttribute("aria-current", "page");
+  for (const link of menuLinks) {
+    link.classList.toggle("active", link === current);
+    if (link === current) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
   }
+}
+
+updateCurrentLink();
+window.addEventListener("hashchange", updateCurrentLink);
+window.addEventListener("popstate", updateCurrentLink);
+window.addEventListener("pageshow", updateCurrentLink);
+
+menuLinks.forEach((link) => {
+  const linkURL = new URL(link.href, window.location.href);
 
   link.addEventListener("click", (event) => {
     if (link.dataset.collection) {
@@ -155,6 +172,7 @@ document.querySelectorAll(".menu-link").forEach((link) => {
       if (!target) return;
 
       history.pushState(null, "", linkURL.hash);
+      updateCurrentLink();
 
       const offset = linkURL.hash === "#osaka-weather" ? 125 : 66;
 

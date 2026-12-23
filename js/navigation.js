@@ -420,21 +420,14 @@ document.querySelectorAll(".menu-link").forEach(link => {
    ACTIVE MENU LINK
 ===================================== */
 
+// Nested game pages belong to the Games entry.
 const currentPath = window.location.pathname;
-const currentHash = window.location.hash;
+const gamesURL = new URL(navRoot + "games.html", window.location.href);
+const gameDirectory = new URL("games/", gamesURL).pathname;
 
 document.querySelectorAll(".menu-link").forEach(link => {
-
     const linkURL = new URL(link.href, window.location.href);
-
-    // 標示目前所在頁面
-    if (
-        linkURL.pathname === currentPath &&
-        (
-            linkURL.hash === "" ||
-            linkURL.hash === currentHash
-        )
-    ) {
+    if (linkURL.pathname === gamesURL.pathname && currentPath.startsWith(gameDirectory)) {
         link.classList.add("active");
         link.setAttribute("aria-current", "page");
     }

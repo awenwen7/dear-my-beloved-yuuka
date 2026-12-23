@@ -16,8 +16,13 @@
 #login,
 #aboutModal {
   font-family: "Noto Serif JP", serif;
-  text-align: center;
   letter-spacing: normal;
+}
+.site-header,
+#account,
+#login,
+#aboutModal {
+  text-align: center;
 }
 #account,
 #login {

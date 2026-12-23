@@ -192,6 +192,7 @@
 ========================================= */
 
 .side-menu {
+    box-sizing: border-box;
     position: fixed;
     top: 0;
     left: 0;
@@ -367,6 +368,7 @@
 }
 
 .menu-link {
+    box-sizing: border-box;
     display: block;
     width: 100%;
 
