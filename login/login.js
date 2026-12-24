@@ -164,7 +164,116 @@ async function activate(auth, signal) {
   showPrivate();
 }
 
+
+// Keep email-link credentials isolated from the normal tab session.
+function emailLink() {
+  const hash = new URLSearchParams(location.hash.slice(1));
+  const query = new URLSearchParams(location.search);
+  const type = hash.get("type") || query.get("type");
+  if (!["invite", "recovery"].includes(type) &&
+      ![hash, query].some(p => p.has("error_code") || p.has("error"))) return null;
+  const token = hash.get("access_token");
+  history.replaceState(history.state, "", location.pathname);
+  return { token: ["invite", "recovery"].includes(type) ? token : null };
+}
+let link = emailLink();
+
+async function setupPassword() {
+  const original = el("sign-in");
+  const form = original.cloneNode(false);
+  const note = el("login-note");
+  const tip = login.querySelector(".session-tip");
+  const error = el("login-error");
+  const previous = [note.textContent, tip.textContent];
+  const controller = new AbortController();
+  const { signal } = controller;
+  const token = link.token;
+  original.replaceWith(form);
+  note.textContent = "リンクを確認しています…";
+  tip.textContent = "";
+  error.textContent = "";
+  login.addEventListener("close", () => {
+    controller.abort();
+    form.reset();
+    form.replaceWith(original);
+    [note.textContent, tip.textContent] = previous;
+    error.textContent = "";
+    link = null;
+  }, { once: true });
+  login.showModal();
+
+  function expired() {
+    form.reset();
+    form.replaceChildren();
+    note.textContent = "リンクを確認できませんでした。";
+    tip.textContent = "接続を確認し、新しい再設定メールのリンクを開いてください。";
+    error.textContent = "";
+  }
+  if (!configured || !token) return expired();
+  try {
+    const opts = { token, signal };
+    const [user, [member]] = await Promise.all([
+      request("/auth/v1/user", opts),
+      request("/rest/v1/duo_members?select=slot", opts),
+    ]);
+    if (signal.aborted) return;
+    if (!user.email || ![1, 2].includes(member?.slot)) return expired();
+    note.textContent = "パスワードを設定する";
+    tip.textContent = user.email + " ご自身のアカウントか確認してください。";
+  } catch {
+    if (!signal.aborted) expired();
+    return;
+  }
+  function field(title) {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "password";
+    input.autocomplete = "new-password";
+    input.required = true;
+    label.append(title, input);
+    form.append(label);
+    return input;
+  }
+  const first = field("新しいパスワード");
+  const second = field("パスワードの確認");
+  const save = document.createElement("button");
+  save.type = "submit";
+  save.className = "access-btn";
+  save.textContent = "パスワードを設定する";
+  form.append(save);
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    if (save.disabled || signal.aborted) return;
+    if (first.value !== second.value) {
+      error.textContent = "パスワードが一致しません。";
+      second.focus();
+      return;
+    }
+    save.disabled = true;
+    error.textContent = "";
+    try {
+      await createRequest(expired)("/auth/v1/user", {
+        method: "PUT", token, signal, body: { password: first.value },
+      });
+      if (signal.aborted) return;
+      form.reset();
+      request("/auth/v1/logout?scope=local", { method: "POST", token }).catch(() => {});
+      login.close();
+      login.addEventListener("close", () => {
+        openLogin();
+        el("login-note").textContent = "設定しました。新しいパスワードでログインしてください。";
+      }, { once: true });
+    } catch {
+      if (!signal.aborted && save.isConnected) {
+        error.textContent = "設定できませんでした。接続を確認し、別の長いパスワードでお試しください。";
+        save.disabled = false;
+      }
+    }
+  };
+}
+
 async function restore() {
+  if (link) return;
   if (!configured || session || restoring) return;
   let auth;
   try {
@@ -234,6 +343,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (session) el("account").showModal();
     else openLogin();
   };
-  restore();
+  if (link) setupPassword();
+  else restore();
 });
 document.addEventListener("visibilitychange", tick);
