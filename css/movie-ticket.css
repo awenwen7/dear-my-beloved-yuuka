@@ -1,0 +1,645 @@
+:root {
+  --bg: #e8e7e2;
+  --paper: #f8f7f2;
+  --ticket: #f1f0ea;
+  --ink: #292a29;
+  --gray: #777873;
+  --line: #d4d3cc;
+  --berry: #a97878;
+  --sage: #8d9a91;
+  --gold: #c5a66e;
+}
+
+.ticket {
+  display: flex;
+  position: relative;
+  min-height: 190px;
+  background: var(--ticket);
+  border: 1px solid #d4d2ca;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(40, 38, 34, 0.08);
+  cursor: pointer;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+
+.ticket:focus-visible {
+  outline: 2px solid var(--berry);
+  outline-offset: 4px;
+}
+
+.ticket:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 13px 25px rgba(40, 38, 34, 0.14);
+}
+
+/* Poster */
+
+.poster {
+  width: 34%;
+  min-width: 100px;
+  aspect-ratio: 2 / 3;
+  position: relative;
+  overflow: hidden;
+  background: #b8b8b4;
+  flex-shrink: 0;
+}
+
+.poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.poster-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  text-align: center;
+  color: white;
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
+  background: linear-gradient(145deg, #555653, #292a29);
+}
+
+/* Main ticket */
+
+.ticket-main {
+  flex: 1;
+  padding: 17px 15px;
+  min-width: 0;
+}
+
+.ticket-top {
+  color: var(--gray);
+  font-family: "Playfair Display", serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.movie-title {
+  color: #343532;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.3px;
+}
+
+.movie-meta {
+  color: #696963;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+}
+
+.ticket-bottom {
+  margin-top: 17px;
+  padding-top: 9px;
+  border-top: 1px dashed #c9c6bd;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Vintage movie date stamp */
+
+.ticket-date {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  width: fit-content;
+  min-width: 155px;
+  padding: 10px 14px;
+
+  color: #765d4b;
+  background: #f1eae0;
+
+  border: 1px solid #9e856f;
+  outline: 1px solid #c8b6a2;
+  outline-offset: -5px;
+
+  text-align: center;
+  white-space: nowrap;
+}
+
+.date-stamp-label {
+  font-family: "Courier New", monospace;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  color: #987d68;
+}
+
+.date-stamp-main {
+  font-family: "Courier New", monospace;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #715b4c;
+}
+
+.date-stamp-footer {
+  font-family: "Courier New", monospace;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: #987d68;
+}
+
+.ticket-number {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transform: translateY(24px);
+}
+
+/* Right ticket stub */
+
+.ticket-stub {
+  width: 74px;
+  flex-shrink: 0;
+  background: #555653;
+  color: #f1f0ea;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  padding: 14px 5px;
+  border-left: 1px dashed rgba(241, 240, 234, 0.8);
+}
+
+.ticket-stub::before,
+.ticket-stub::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.ticket-stub::before {
+  top: -6px;
+}
+
+.ticket-stub::after {
+  bottom: -6px;
+}
+
+.stub-label {
+  font-family: "Playfair Display", serif;
+  font-size: 9px;
+  letter-spacing: 1px;
+  writing-mode: vertical-rl;
+}
+
+.ticket-stub .stub-label:last-child {
+  transform: translateY(5px);
+}
+
+.stub-heart {
+  color: #d8b8b1;
+  font-size: 16px;
+}
+
+.stub-barcode {
+  width: 43px;
+  height: 28px;
+  background: repeating-linear-gradient(
+    90deg,
+    #f1f0ea 0 2px,
+    transparent 2px 4px,
+    #f1f0ea 4px 5px,
+    transparent 5px 7px
+  );
+}
+
+.rotated-heart {
+  display: inline-block;
+  transform: rotate(90deg);
+}
+
+/* Stub colors by movie genre */
+
+.ticket-stub.stub-animation {
+  background: #657783;
+}
+
+.ticket-stub.stub-drama {
+  background: #936d69;
+}
+
+.ticket-stub.stub-romance {
+  background: #9a7478;
+}
+
+.ticket-stub.stub-comedy {
+  background: #927d51;
+}
+
+.ticket-stub.stub-adventure {
+  background: #687c68;
+}
+
+.ticket-stub.stub-fantasy {
+  background: #7d708c;
+}
+
+.ticket-stub.stub-horror {
+  background: #795d5a;
+}
+
+.ticket-stub.stub-scifi {
+  background: #60777a;
+}
+
+.ticket-stub.stub-mystery {
+  background: #77718e;
+}
+
+.ticket-stub.stub-suspense {
+  background: #786a78;
+}
+
+.ticket-stub.stub-documentary {
+  background: #718477;
+}
+
+.ticket-stub.stub-action {
+  background: #a16f5d;
+}
+
+.ticket-stub.stub-thriller {
+  background: #815f62;
+}
+
+.ticket-stub.stub-family {
+  background: #a38a60;
+}
+
+/* Right perforated edge */
+
+.ticket::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 11px;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+  background: radial-gradient(
+      circle at 100% 50%,
+      var(--bg) 0 5px,
+      transparent 5.5px
+    )
+    right top / 11px 22px repeat-y;
+}
+
+@media (max-width: 650px) {
+  .ticket {
+    min-height: 175px;
+  }
+
+  .poster-placeholder {
+    min-height: 175px;
+  }
+
+  .ticket-main {
+    padding: 14px 12px;
+  }
+
+  .movie-title {
+    font-size: 14px;
+  }
+
+  .ticket-stub {
+    width: 64px;
+  }
+
+  .section-heading {
+    gap: 10px;
+  }
+
+  .section-heading h2 {
+    font-size: 15px;
+    letter-spacing: 1px;
+  }
+}
+@media (max-width: 380px) {
+  .category-btn {
+    padding: 9px 11px;
+  }
+
+  .category-btn .jp {
+    font-size: 10px;
+  }
+
+  .category-btn .en {
+    font-size: 8px;
+  }
+
+  .poster {
+    min-width: 86px;
+  }
+
+  .ticket-stub {
+    width: 58px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+/* Movie genre tags */
+
+.movie-genre {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  margin-top: 9px;
+}
+
+.genre-tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 5px 13px;
+  margin-right: 9px;
+  margin-bottom: 6px;
+
+  border: 1px solid currentColor;
+  border-radius: 5px;
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+/* Vintage movie genre colors */
+
+.genre-animation {
+  color: #657783;
+  background: #e6e8e5;
+  border-color: #aab5b5;
+}
+
+.genre-drama {
+  color: #936d69;
+  background: #eee5df;
+  border-color: #c5a49b;
+}
+
+.genre-romance {
+  color: #9a7478;
+  background: #efe5e2;
+  border-color: #c7a6a2;
+}
+
+.genre-comedy {
+  color: #927d51;
+  background: #eeeadd;
+  border-color: #c5b78e;
+}
+
+.genre-adventure {
+  color: #687c68;
+  background: #e7e9df;
+  border-color: #aab69f;
+}
+
+.genre-fantasy {
+  color: #7d708c;
+  background: #eae6eb;
+  border-color: #b8aabd;
+}
+
+.genre-horror {
+  color: #795d5a;
+  background: #eae3de;
+  border-color: #b6a09a;
+}
+
+.genre-scifi {
+  color: #60777a;
+  background: #e3e9e7;
+  border-color: #a5b5b2;
+}
+
+.genre-mystery {
+  color: #716b7d;
+  background: #e8e5e8;
+  border-color: #b3aab8;
+}
+
+.genre-suspense {
+  color: #78666d;
+  background: #ebe4e4;
+  border-color: #b9a5a6;
+}
+
+.genre-documentary {
+  color: #6d7c6d;
+  background: #e5e9e1;
+  border-color: #aab5a5;
+}
+
+.genre-action {
+  color: #946b55;
+  background: #eee5dc;
+  border-color: #c5a58e;
+}
+
+.genre-thriller {
+  color: #795d5e;
+  background: #eae2df;
+  border-color: #b8a09d;
+}
+
+.genre-family {
+  color: #917c55;
+  background: #eee9dc;
+  border-color: #c5b58f;
+}
+
+.genre-default {
+  color: #80766b;
+  background: #ebe7e0;
+  border-color: #bdb3a7;
+}
+/* Movie ticket information layout */
+
+.movie-title {
+  color: #343532;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+/* Divider under Japanese title */
+.movie-meta {
+  border-top: 1px solid #d4d0c8;
+  margin-top: 8px;
+  padding-top: 7px;
+  color: #696963;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  line-height: 1.8;
+}
+
+.movie-meta > div {
+  display: block;
+}
+
+/* Genre labels aligned to the left */
+.movie-genre {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  gap: 4px;
+  margin: 7px 0 0 0;
+  text-align: left;
+}
+/* Additional movie genre colors */
+
+.genre-mystery {
+  color: #77718e;
+  background: #ebe8f2;
+}
+
+.genre-suspense {
+  color: #786a78;
+  background: #ede7ed;
+}
+
+.genre-documentary {
+  color: #718477;
+  background: #e8eee8;
+}
+
+.genre-action {
+  color: #a16f5d;
+  background: #f2e7df;
+}
+
+.genre-thriller {
+  color: #815f62;
+  background: #eee3e3;
+}
+
+.genre-family {
+  color: #a38a60;
+  background: #f2eedc;
+}
+/* Mobile ticket adjustments */
+
+@media (max-width: 650px) {
+  .ticket {
+    align-items: stretch;
+    min-height: 175px;
+  }
+
+  .poster {
+    width: 31%;
+    min-width: 86px;
+  }
+
+  .ticket-main {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    padding: 13px 10px;
+  }
+
+  .movie-title {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .movie-meta {
+    font-size: 10px;
+    line-height: 1.7;
+  }
+
+  .movie-genre {
+    gap: 5px;
+  }
+
+  .genre-tag {
+    padding: 4px 8px;
+    margin: 0;
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+
+  .ticket-bottom {
+    position: relative;
+    justify-content: flex-start;
+    padding-right: 25px;
+    margin-top: 12px;
+  }
+
+  .ticket-date {
+    min-width: 0;
+    padding: 8px 9px;
+    gap: 4px;
+    max-width: 100%;
+  }
+
+  .date-stamp-label,
+  .date-stamp-footer {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .date-stamp-main {
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  .ticket-number {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transform: none;
+  }
+}
+.ticket {
+  font-family: "Noto Serif JP", serif;
+  color: var(--ink);
+}
